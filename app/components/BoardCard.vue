@@ -157,7 +157,7 @@
     >
       <div class="flex justify-between tracking-widest">
         <span>0110 ·· 1001</span>
-        <span>an5on / audrye</span>
+        <span>an5on</span>
         <span>101 · 01</span>
       </div>
       <div class="mt-0.5 flex justify-between tracking-widest opacity-80">
@@ -184,7 +184,6 @@ export interface BoardItem {
   alt?: string;
   aspect?: "portrait" | "landscape" | "square";
   variant?: "code" | "quote" | "note";
-  tone?: "tint" | "accent" | "dark" | "surface";
   eyebrow?: string;
   title?: string;
   body?: string;

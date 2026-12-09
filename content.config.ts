@@ -60,7 +60,6 @@ export default defineContentConfig({
         alt: z.string().optional(),
         aspect: z.enum(["portrait", "landscape", "square"]).default("portrait"),
         variant: z.enum(["code", "quote", "note"]).optional(),
-        tone: z.enum(["tint", "accent", "dark", "surface"]).optional(),
         eyebrow: z.string().optional(),
         title: z.string().optional(),
         body: z.string().optional(),

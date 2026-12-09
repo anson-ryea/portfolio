@@ -4,7 +4,6 @@
     <defs>
       <filter
         id="doom-melt-filter"
-        ref="filterRef"
         filterUnits="objectBoundingBox"
         primitiveUnits="userSpaceOnUse"
         color-interpolation-filters="sRGB"
@@ -50,7 +49,6 @@ import type { PersonaMode } from "~/stores/persona";
 
 const personaStore = usePersonaStore();
 
-const filterRef = ref<SVGFilterElement | null>(null);
 const feImageRef = ref<SVGFEImageElement | null>(null);
 const feDispRef = ref<SVGFEDisplacementMapElement | null>(null);
 const fallbackCanvasRef = ref<HTMLCanvasElement | null>(null);
@@ -146,11 +144,7 @@ function buildMeltClipPolygon(y: Float32Array, cols: number): string {
   return `polygon(${points.join(", ")})`;
 }
 
-async function runViewTransitionMelt(
-  target: PersonaMode,
-  commit: () => void,
-  token: number,
-): Promise<void> {
+async function runViewTransitionMelt(commit: () => void, token: number): Promise<void> {
   const docEl = document.documentElement;
   const vw = Math.max(1, window.innerWidth);
   const vh = Math.max(1, window.innerHeight);
@@ -269,11 +263,7 @@ async function runViewTransitionMelt(
   }
 }
 
-async function runFallbackCanvasMelt(
-  _target: PersonaMode,
-  commit: () => void,
-  token: number,
-): Promise<void> {
+async function runFallbackCanvasMelt(commit: () => void, token: number): Promise<void> {
   const style = getComputedStyle(document.documentElement);
   const oldCanvas = style.getPropertyValue("--bg-canvas").trim() || "#1a1f20";
   const oldSurface = style.getPropertyValue("--bg-surface").trim() || "#202627";
@@ -350,7 +340,7 @@ async function runFallbackCanvasMelt(
   }
 }
 
-async function runDoomMelt(target: PersonaMode, commit: () => void) {
+async function runDoomMelt(_target: PersonaMode, commit: () => void) {
   const token = ++activeToken;
   if (activeRaf) {
     cancelAnimationFrame(activeRaf);
@@ -358,9 +348,9 @@ async function runDoomMelt(target: PersonaMode, commit: () => void) {
   }
 
   if (typeof document.startViewTransition === "function") {
-    await runViewTransitionMelt(target, commit, token);
+    await runViewTransitionMelt(commit, token);
   } else {
-    await runFallbackCanvasMelt(target, commit, token);
+    await runFallbackCanvasMelt(commit, token);
   }
 }
 

@@ -5,8 +5,13 @@
 </template>
 
 <script setup lang="ts">
-const route = useRoute();
+import { isAudryeHostname } from "~/stores/persona";
+
+const requestUrl = useRequestURL();
+const isAudryeHost = isAudryeHostname(requestUrl.hostname);
 const { pt, personaStore, themeStore } = usePersonaContent();
+
+personaStore.initFromHost(requestUrl.hostname);
 
 const themeColor = computed(() => {
   if (personaStore.isAudrye) {
@@ -16,6 +21,9 @@ const themeColor = computed(() => {
 });
 
 useHead({
+  htmlAttrs: {
+    "data-persona": () => personaStore.persona,
+  },
   titleTemplate: (titleChunk) => {
     const brand = pt("info.name");
     return titleChunk ? `${titleChunk} · ${brand}` : brand;
@@ -25,6 +33,14 @@ useHead({
       name: "theme-color",
       content: themeColor,
     },
+    ...(isAudryeHost
+      ? [
+          {
+            name: "robots",
+            content: "noindex, nofollow, noarchive, nosnippet",
+          },
+        ]
+      : []),
   ],
 });
 
@@ -39,16 +55,6 @@ useSeoMeta({
 
 onMounted(() => {
   themeStore.init();
-  const mirrorParam = typeof route.query.mirror === "string" ? route.query.mirror : null;
-  personaStore.initFromLocation(mirrorParam, route.path);
+  personaStore.initFromHost(window.location.hostname);
 });
-
-watch(
-  () => route.query.mirror,
-  (mirror) => {
-    if (mirror === "audrye" || mirror === "anson") {
-      personaStore.switchPersona(mirror, { animate: false });
-    }
-  },
-);
 </script>

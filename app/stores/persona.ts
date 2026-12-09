@@ -4,12 +4,15 @@ export type PersonaTransitionRunner = (
   commit: () => void,
 ) => void | Promise<void>;
 
-const STORAGE_KEY = "portfolio-persona";
+export function isAudryeHostname(hostname?: string | null): boolean {
+  if (!hostname) return false;
+  const clean = hostname.toLowerCase().split(":")[0] ?? "";
+  return clean.startsWith("audrye.");
+}
 
 export const usePersonaStore = defineStore("persona", () => {
   const persona = ref<PersonaMode>("anson");
   const isTransitioning = ref(false);
-  const transitionTarget = ref<PersonaMode>("anson");
   const initialized = ref(false);
 
   let transitionRunner: PersonaTransitionRunner | null = null;
@@ -27,10 +30,7 @@ export const usePersonaStore = defineStore("persona", () => {
 
   function commitPersona(target: PersonaMode) {
     persona.value = target;
-    if (import.meta.client) {
-      localStorage.setItem(STORAGE_KEY, target);
-      applyToDom(target);
-    }
+    applyToDom(target);
   }
 
   function switchPersona(target: PersonaMode, options: { animate?: boolean } = {}) {
@@ -49,7 +49,6 @@ export const usePersonaStore = defineStore("persona", () => {
       return;
     }
 
-    transitionTarget.value = target;
     isTransitioning.value = true;
 
     void Promise.resolve(transitionRunner(target, () => commitPersona(target))).finally(() => {
@@ -61,37 +60,23 @@ export const usePersonaStore = defineStore("persona", () => {
     switchPersona(isAudrye.value ? "anson" : "audrye", { animate: true });
   }
 
-  function initFromLocation(queryMirror?: string | null, pathname?: string) {
-    if (queryMirror === "audrye" || queryMirror === "anson") {
-      commitPersona(queryMirror);
-      initialized.value = true;
-      return;
-    }
-
-    if (pathname && (pathname === "/audrye" || pathname.endsWith("/audrye"))) {
-      commitPersona("audrye");
-      initialized.value = true;
-      return;
-    }
-
-    if (!import.meta.client || initialized.value) return;
+  /**
+   * Initializes persona purely from the request/window hostname (SSR- and hydration-safe).
+   * In-place toggles stay session-only so refreshing always returns to the domain's persona.
+   */
+  function initFromHost(hostname?: string | null) {
+    if (initialized.value) return;
     initialized.value = true;
-
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === "audrye" || saved === "anson") {
-      persona.value = saved;
-    }
-    applyToDom(persona.value);
+    persona.value = isAudryeHostname(hostname) ? "audrye" : "anson";
   }
 
   return {
     persona,
     isAudrye,
     isTransitioning,
-    transitionTarget,
     registerTransitionRunner,
     switchPersona,
     togglePersona,
-    initFromLocation,
+    initFromHost,
   };
 });

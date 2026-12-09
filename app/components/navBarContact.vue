@@ -21,20 +21,9 @@
           <span>{{ pt("info.academicEmailAddress") }}</span>
           <Icon name="solar:square-academic-cap-2-linear" class="size-3.5 text-ink-muted" />
         </NuxtLink>
-
-        <NuxtLink
-          :to="pt('info.cvUrl')"
-          external
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-secondary px-3 py-1.5 uppercase sm:hidden"
-        >
-          <span>{{ $t("nav.cv") }}</span>
-          <Icon name="solar:import-linear" class="size-3.5 text-ink-muted" />
-        </NuxtLink>
       </div>
 
-      <div class="flex items-center gap-1.5">
+      <div class="flex flex-wrap items-center gap-1.5">
         <NuxtLink
           :to="pt('info.githubUrl')"
           external
@@ -74,6 +63,17 @@
           class="btn-secondary size-8 justify-center p-0 text-ink-muted hover:text-ink"
         >
           <Icon name="simple-icons:instagram" class="size-3.5" />
+        </NuxtLink>
+
+        <NuxtLink
+          :to="pt('info.cvUrl')"
+          external
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-secondary h-8 px-3 py-0 uppercase sm:hidden"
+        >
+          <span>{{ $t("nav.cv") }}</span>
+          <Icon name="solar:import-linear" class="size-3.5 text-ink-muted" />
         </NuxtLink>
       </div>
     </div>

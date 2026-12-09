@@ -88,7 +88,6 @@ function readPalette() {
   const muted = parseHexColor(style.getPropertyValue("--ink-muted") || "#868c8f");
   const accent = parseHexColor(style.getPropertyValue("--accent") || "#1d4ed8");
   return {
-    surfaceHex,
     surface,
     elevated,
     ink,

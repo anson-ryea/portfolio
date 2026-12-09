@@ -58,7 +58,7 @@ export default defineNuxtConfig({
       ],
       script: [
         {
-          innerHTML: `(function(){try{var d=document.documentElement;var t=localStorage.getItem('portfolio-theme');var dark=t==='dark'||((!t||t==='system')&&window.matchMedia('(prefers-color-scheme: dark)').matches);d.classList.toggle('dark',dark);var q=new URLSearchParams(window.location.search).get('mirror');var path=window.location.pathname;var p=q==='audrye'||q==='anson'?q:(path==='/audrye'||path.endsWith('/audrye')?'audrye':localStorage.getItem('portfolio-persona'));if(p==='audrye'){d.setAttribute('data-persona','audrye');}else{d.setAttribute('data-persona','anson');}}catch(e){}})();`,
+          innerHTML: `(function(){try{var d=document.documentElement;var t=localStorage.getItem('portfolio-theme');var dark=t==='dark'||((!t||t==='system')&&window.matchMedia('(prefers-color-scheme: dark)').matches);d.classList.toggle('dark',dark);var h=window.location.hostname.toLowerCase();d.setAttribute('data-persona',h.indexOf('audrye.')===0?'audrye':'anson');}catch(e){}})();`,
           tagPosition: "head",
         },
       ],
@@ -80,7 +80,7 @@ export default defineNuxtConfig({
       name: "Anson Ng",
       logo: "/favicon-96x96.png",
       url: "https://www.an5on.com",
-      image: "/anson/portrait.jpg",
+      image: "/anson/hero.webp",
       sameAs: ["https://www.linkedin.com/in/an5on/"],
       jobTitle: "Undergraduate Student studying Computer Science",
     },
