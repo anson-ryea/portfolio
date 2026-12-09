@@ -70,7 +70,10 @@
         <div class="flex flex-wrap items-center gap-2">
           <NuxtLink :to="`mailto:${pt('info.emailAddress')}`" external class="btn-primary">
             <span>{{ $t("footer.contact.title") }}</span>
-            <Icon name="solar:arrow-right-up-linear" class="size-4 opacity-80" />
+            <span class="btn-door size-4" aria-hidden="true">
+              <Icon name="solar:arrow-right-up-linear" class="btn-door-front size-4 opacity-80" />
+              <Icon name="solar:arrow-right-up-linear" class="btn-door-back size-4 opacity-80" />
+            </span>
           </NuxtLink>
           <NuxtLink
             :to="pt('info.cvUrl')"
@@ -80,7 +83,10 @@
             class="btn-secondary"
           >
             <span>{{ $t("nav.cv").toUpperCase() }}</span>
-            <Icon name="solar:import-linear" class="size-4 text-ink-muted" />
+            <span class="btn-door-down size-4" aria-hidden="true">
+              <Icon name="solar:import-linear" class="btn-door-down-front size-4 text-ink-muted" />
+              <Icon name="solar:import-linear" class="btn-door-down-back size-4 text-ink-muted" />
+            </span>
           </NuxtLink>
         </div>
       </div>

@@ -15,8 +15,24 @@
   --ink-muted: #868c8f;
   --btn-primary-from: #2b62e8;
   --btn-primary-to: #1644bd;
+  --btn-primary-hover: #1450eb;
   --btn-primary-border: #123699;
+  --btn-primary-hover-border: #0f38b8;
   --btn-primary-ink: #ffffff;
+  --btn-primary-sheen: rgba(255, 255, 255, 0.22);
+  --btn-primary-bevel: rgba(255, 255, 255, 0.28);
+  --btn-primary-bevel-hover: rgba(255, 255, 255, 0.34);
+  --btn-primary-shade: rgba(0, 0, 0, 0.18);
+  --btn-primary-shadow: rgba(13, 44, 122, 0.3);
+  --btn-primary-glow: rgba(22, 68, 189, 0.42);
+  --btn-primary-glow-hover: rgba(20, 80, 235, 0.5);
+  --btn-primary-press: rgba(0, 0, 0, 0.24);
+  --btn-secondary-hover-bg: #f4f3ef;
+  --btn-secondary-hover-border: rgba(32, 37, 39, 0.32);
+  --btn-secondary-bevel: rgba(255, 255, 255, 0.72);
+  --btn-secondary-shadow: rgba(0, 0, 0, 0.08);
+  --btn-secondary-glow-hover: rgba(0, 0, 0, 0.18);
+  --btn-secondary-press: rgba(0, 0, 0, 0.14);
   --accent: #1d4ed8;
   --accent-soft: color-mix(in srgb, #1d4ed8 7%, transparent);
   --board-tint: #dcd9f8;
@@ -38,8 +54,24 @@
   --ink-muted: #6e777a;
   --btn-primary-from: #3b74f6;
   --btn-primary-to: #1d4ed8;
+  --btn-primary-hover: #2563eb;
   --btn-primary-border: #1e40af;
+  --btn-primary-hover-border: #3b82f6;
   --btn-primary-ink: #ffffff;
+  --btn-primary-sheen: rgba(255, 255, 255, 0.2);
+  --btn-primary-bevel: rgba(255, 255, 255, 0.26);
+  --btn-primary-bevel-hover: rgba(255, 255, 255, 0.34);
+  --btn-primary-shade: rgba(0, 0, 0, 0.26);
+  --btn-primary-shadow: rgba(0, 0, 0, 0.42);
+  --btn-primary-glow: rgba(37, 99, 235, 0.36);
+  --btn-primary-glow-hover: rgba(59, 130, 246, 0.48);
+  --btn-primary-press: rgba(0, 0, 0, 0.34);
+  --btn-secondary-hover-bg: #282f31;
+  --btn-secondary-hover-border: rgba(236, 235, 230, 0.28);
+  --btn-secondary-bevel: rgba(255, 255, 255, 0.1);
+  --btn-secondary-shadow: rgba(0, 0, 0, 0.28);
+  --btn-secondary-glow-hover: rgba(0, 0, 0, 0.48);
+  --btn-secondary-press: rgba(0, 0, 0, 0.36);
   --accent: #60a5fa;
   --accent-soft: color-mix(in srgb, #60a5fa 11%, transparent);
   --board-tint: #252842;
@@ -60,8 +92,24 @@
   --ink-muted: #8a8478;
   --btn-primary-from: #fbc9dc;
   --btn-primary-to: #f2a4c3;
+  --btn-primary-hover: #f5b0cb;
   --btn-primary-border: #df84a9;
+  --btn-primary-hover-border: #cf6b94;
   --btn-primary-ink: #46192c;
+  --btn-primary-sheen: rgba(255, 255, 255, 0.38);
+  --btn-primary-bevel: rgba(255, 255, 255, 0.52);
+  --btn-primary-bevel-hover: rgba(255, 255, 255, 0.65);
+  --btn-primary-shade: rgba(122, 42, 75, 0.14);
+  --btn-primary-shadow: rgba(145, 58, 94, 0.2);
+  --btn-primary-glow: rgba(229, 127, 169, 0.36);
+  --btn-primary-glow-hover: rgba(229, 127, 169, 0.5);
+  --btn-primary-press: rgba(70, 25, 44, 0.2);
+  --btn-secondary-hover-bg: #f7f5ec;
+  --btn-secondary-hover-border: rgba(35, 33, 29, 0.3);
+  --btn-secondary-bevel: rgba(255, 255, 255, 0.72);
+  --btn-secondary-shadow: rgba(35, 33, 29, 0.08);
+  --btn-secondary-glow-hover: rgba(35, 33, 29, 0.18);
+  --btn-secondary-press: rgba(35, 33, 29, 0.14);
   --accent: #e57fa9;
   --accent-soft: color-mix(in srgb, #f4a4c4 14%, transparent);
   --board-tint: #f6dce8;
@@ -82,8 +130,24 @@
   --ink-muted: #807a6d;
   --btn-primary-from: #f9c3d9;
   --btn-primary-to: #eea1c1;
+  --btn-primary-hover: #f5b3ce;
   --btn-primary-border: #d77da3;
+  --btn-primary-hover-border: #f7b2ce;
   --btn-primary-ink: #381323;
+  --btn-primary-sheen: rgba(255, 255, 255, 0.32);
+  --btn-primary-bevel: rgba(255, 255, 255, 0.45);
+  --btn-primary-bevel-hover: rgba(255, 255, 255, 0.58);
+  --btn-primary-shade: rgba(56, 19, 35, 0.2);
+  --btn-primary-shadow: rgba(0, 0, 0, 0.34);
+  --btn-primary-glow: rgba(247, 178, 206, 0.28);
+  --btn-primary-glow-hover: rgba(247, 178, 206, 0.42);
+  --btn-primary-press: rgba(56, 19, 35, 0.26);
+  --btn-secondary-hover-bg: #2b2923;
+  --btn-secondary-hover-border: rgba(242, 239, 230, 0.28);
+  --btn-secondary-bevel: rgba(255, 255, 255, 0.09);
+  --btn-secondary-shadow: rgba(0, 0, 0, 0.28);
+  --btn-secondary-glow-hover: rgba(0, 0, 0, 0.46);
+  --btn-secondary-press: rgba(0, 0, 0, 0.34);
   --accent: #f7b2ce;
   --accent-soft: color-mix(in srgb, #f7b2ce 13%, transparent);
   --board-tint: #35242d;
@@ -227,6 +291,109 @@
     @apply translate-y-1.5 opacity-0;
   }
 
+  .btn-primary {
+    @apply inline-flex w-fit items-center gap-2 rounded-none border border-btn-primary-border px-5 py-2 text-sm font-medium text-btn-primary-ink;
+    background-color: var(--btn-primary-to);
+    background-image: linear-gradient(180deg, var(--btn-primary-sheen), transparent 62%);
+    box-shadow:
+      inset 0 1px 0 var(--btn-primary-bevel),
+      inset 0 -1px 0 var(--btn-primary-shade),
+      0 1px 2px var(--btn-primary-shadow),
+      0 5px 12px -4px var(--btn-primary-glow);
+    transition:
+      background-color 0.18s cubic-bezier(0.25, 0.1, 0.25, 1),
+      border-color 0.18s cubic-bezier(0.25, 0.1, 0.25, 1),
+      box-shadow 0.18s cubic-bezier(0.25, 0.1, 0.25, 1),
+      color 0.18s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--btn-primary-hover);
+    border-color: var(--btn-primary-hover-border);
+    box-shadow:
+      inset 0 1px 0 var(--btn-primary-bevel-hover),
+      inset 0 -1px 0 var(--btn-primary-shade),
+      0 2px 4px var(--btn-primary-shadow),
+      0 9px 20px -6px var(--btn-primary-glow-hover);
+  }
+
+  .btn-primary:active {
+    box-shadow:
+      inset 0 1px 2px var(--btn-primary-press),
+      inset 0 -1px 0 transparent;
+    transition-duration: 0.14s;
+  }
+
+  .btn-secondary {
+    @apply inline-flex w-fit items-center gap-2 rounded-none border border-grid-strong px-5 py-2 text-sm font-medium text-ink;
+    background-color: var(--bg-canvas);
+    background-image: linear-gradient(180deg, var(--bg-surface), transparent);
+    box-shadow:
+      inset 0 1px 0 var(--btn-secondary-bevel),
+      0 1px 2px var(--btn-secondary-shadow);
+    transition:
+      background-color 0.18s cubic-bezier(0.25, 0.1, 0.25, 1),
+      border-color 0.18s cubic-bezier(0.25, 0.1, 0.25, 1),
+      box-shadow 0.18s cubic-bezier(0.25, 0.1, 0.25, 1),
+      color 0.18s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+
+  .btn-secondary:hover {
+    background-color: var(--btn-secondary-hover-bg);
+    border-color: var(--btn-secondary-hover-border);
+    box-shadow:
+      inset 0 1px 0 var(--btn-secondary-bevel),
+      0 2px 4px var(--btn-secondary-shadow),
+      0 6px 14px -6px var(--btn-secondary-glow-hover);
+  }
+
+  .btn-secondary:active {
+    box-shadow: inset 0 1px 2px var(--btn-secondary-press);
+    transition-duration: 0.14s;
+  }
+
+  .btn-door,
+  .btn-door-down {
+    @apply relative inline-flex shrink-0 items-center justify-center overflow-hidden;
+  }
+
+  .btn-door-front,
+  .btn-door-back,
+  .btn-door-down-front,
+  .btn-door-down-back {
+    transition: transform 0.32s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .btn-door-back {
+    @apply absolute inset-0;
+    transform: translate(-115%, 115%);
+  }
+
+  .btn-door-down-back {
+    @apply absolute inset-0;
+    transform: translateY(-115%);
+  }
+
+  .btn-primary:hover .btn-door-front,
+  .btn-secondary:hover .btn-door-front {
+    transform: translate(115%, -115%);
+  }
+
+  .btn-primary:hover .btn-door-back,
+  .btn-secondary:hover .btn-door-back {
+    transform: translate(0, 0);
+  }
+
+  .btn-primary:hover .btn-door-down-front,
+  .btn-secondary:hover .btn-door-down-front {
+    transform: translateY(115%);
+  }
+
+  .btn-primary:hover .btn-door-down-back,
+  .btn-secondary:hover .btn-door-down-back {
+    transform: translateY(0);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
@@ -238,13 +405,30 @@
     .drawer-leave-active {
       @apply duration-75;
     }
-  }
-  .btn-primary {
-    @apply inline-flex w-fit items-center gap-2 rounded-none border border-btn-primary-border bg-linear-to-b from-btn-primary-from to-btn-primary-to px-5 py-2 text-sm font-medium text-btn-primary-ink shadow-xs inset-shadow-2xs inset-shadow-white/35 transition hover:brightness-105 active:scale-98 active:brightness-95;
-  }
 
-  .btn-secondary {
-    @apply inline-flex w-fit items-center gap-2 rounded-none border border-grid-strong bg-linear-to-b from-surface to-canvas px-5 py-2 text-sm font-medium text-ink shadow-xs inset-shadow-2xs inset-shadow-white/60 transition hover:to-elevated active:scale-98 dark:inset-shadow-white/10;
+    .btn-door-front,
+    .btn-door-back,
+    .btn-door-down-front,
+    .btn-door-down-back {
+      transition: none;
+    }
+
+    .btn-primary:hover .btn-door-front,
+    .btn-secondary:hover .btn-door-front,
+    .btn-primary:hover .btn-door-down-front,
+    .btn-secondary:hover .btn-door-down-front {
+      transform: none;
+    }
+
+    .btn-primary:hover .btn-door-back,
+    .btn-secondary:hover .btn-door-back {
+      transform: translate(-115%, 115%);
+    }
+
+    .btn-primary:hover .btn-door-down-back,
+    .btn-secondary:hover .btn-door-down-back {
+      transform: translateY(-115%);
+    }
   }
 }
 
