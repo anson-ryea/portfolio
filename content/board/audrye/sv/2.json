@@ -1,0 +1,14 @@
+{
+  "locale": "sv",
+  "persona": "audrye",
+  "order": 2,
+  "kind": "photo",
+  "aspect": "portrait",
+  "caption": "Mjuk eftermiddag",
+  "alt": "Audrye — vardagsoutfit (lägg till din bild på public/audrye/board/1.webp).",
+  "pathToImage": "/audrye/board/1.webp",
+  "x": 41,
+  "y": 4,
+  "w": 21,
+  "z": 4
+}

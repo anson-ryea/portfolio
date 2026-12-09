@@ -12,7 +12,6 @@
     "orcidUrl": "https://orcid.org/0009-0006-1931-6912",
     "cvUrl": "https://2t0fcvq2h12wbdah.public.blob.vercel-storage.com/cv/resume.pdf",
     "anson": {
-      "role": "Datavetenskapsstudent · PL-forskning",
       "firstName": "Anson",
       "middleName": "Cheuk-nam",
       "lastName": "Ng",
@@ -21,13 +20,11 @@
       "url": "an5on.com"
     },
     "audrye": {
-      "role": "Datavetenskapsstudent · Mjukare spegelbild",
       "firstName": "Audrye",
-      "middleName": "",
       "lastName": "Ng",
       "name": "@:info.audrye.firstName @:info.audrye.lastName",
       "fullName": "@:info.audrye.firstName @:info.audrye.lastName",
-      "url": "audrye.mirror"
+      "url": "audrye"
     }
   },
   "nav": {
@@ -40,13 +37,7 @@
   },
   "mirror": {
     "transitionToAudrye": "Kliver genom spegeln…",
-    "transitionToAnson": "Återvänder till Anson…",
-    "anson": {
-      "placeholderHint": "Bildplats för Anson"
-    },
-    "audrye": {
-      "placeholderHint": "Bildplats för Audrye"
-    }
+    "placeholderHint": "Bildplats"
   },
   "locales": {
     "en": "engelska",
@@ -58,7 +49,9 @@
         "label": "intro"
       }
     },
-    "polaroidsLabel": "polaroider",
+    "boardLabel": "anslagstavla",
+    "boardReset": "återställ",
+    "boardCloseNote": "klicka för att stänga",
     "currentStatus": {
       "label": "nuvarande-status",
       "title": "Nuvarande status"
@@ -71,8 +64,6 @@
         "title": "Hej, jag heter @:info.anson.firstName{'.'}",
         "description": "Inget mer än en vanlig människa."
       },
-      "polaroids": "Polaroider",
-      "polaroidsDescription": "Ögonblick fångade längs vägen — klicka på en bild för att vända den.",
       "currentStatus": {
         "description": "Vad gör jag för närvarande?"
       }
@@ -85,15 +76,12 @@
         "title": "Hej, jag heter @:info.audrye.firstName{'.'}",
         "description": "Den mjukare sidan av spegeln."
       },
-      "polaroids": "Audryes polaroider",
-      "polaroidsDescription": "Vardagsoutfits och ögonblick på andra sidan spegeln — klicka för att vända.",
       "currentStatus": {
         "description": "Vad Audrye arbetar med just nu."
       }
     }
   },
   "about": {
-    "biography": "biografi",
     "education": {
       "label": "utbildning",
       "scholarships": "stipendier",
@@ -106,7 +94,7 @@
     },
     "audrye": {
       "title": "Om Audrye",
-      "description": "Samma passion för typsystem och programmeringsspråk—berättad genom en varmare och mjukare spegelbild."
+      "description": "Jag är en datavetenskapsstudent med en brinnande passion för typsystem och programmeringsspråk."
     }
   },
   "footer": {
@@ -119,8 +107,7 @@
     },
     "copyright": {
       "description": "Alla rättigheter förbehållna ©",
-      "madeWith": "Skapad med",
-      "credit": "Designad och utvecklad av @:info.anson.name"
+      "madeWith": "Skapad med"
     },
     "anson": {
       "contact": {

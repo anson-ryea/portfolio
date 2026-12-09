@@ -1,0 +1,14 @@
+{
+  "locale": "en",
+  "persona": "anson",
+  "order": 2,
+  "kind": "photo",
+  "aspect": "portrait",
+  "caption": "Hong Kong",
+  "alt": "A close-up of a bar counter taken at Darkside, Hong Kong, featuring two cups of Hong Kong-themed cocktails.",
+  "pathToImage": "/anson/board/1.webp",
+  "x": 41,
+  "y": 4,
+  "w": 21,
+  "z": 4
+}

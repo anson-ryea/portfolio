@@ -10,7 +10,7 @@
           class="btn-primary px-3 py-1.5"
         >
           <span>{{ pt("info.emailAddress") }}</span>
-          <Icon name="solar:letter-linear" class="size-3.5 opacity-85" />
+          <Icon name="solar:plain-linear" class="size-3.5 opacity-85" />
         </NuxtLink>
 
         <NuxtLink

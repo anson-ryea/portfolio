@@ -113,31 +113,19 @@
       </ConsoleLikePane>
     </IndexSection>
 
-    <!-- Flat Editorial Gallery: 4 Polaroid Prints -->
+    <!-- Editorial Artifact Board: Photos & Memos -->
     <IndexSection>
-      <ConsoleLikePane :pane-name="`${$t('index.polaroidsLabel')}/`">
-        <div class="space-y-4">
-          <div class="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 class="section-subtitle">{{ pt("index.polaroids") }}</h2>
-            <p class="font-serif text-sm leading-snug text-ink-muted">
-              {{ pt("index.polaroidsDescription") }}
-            </p>
-          </div>
-
-          <!-- 4-Column Flat Gallery Strip -->
-          <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            <ImagePolaroid
-              v-for="polaroid in polaroids"
-              :key="polaroid.id"
-              :src="polaroid.pathToImage"
-              :caption="polaroid.caption"
-              :alt="polaroid.alt"
-              :width="352"
-              sizes="180px sm:220px"
-              class="aspect-3/4 w-full"
-            />
-          </div>
-        </div>
+      <ConsoleLikePane :pane-name="`${$t('index.boardLabel')}/`">
+        <ArtifactBoard ref="boardRef" :items="boardItems" @dirty-change="boardIsDirty = $event" />
+        <template v-if="boardIsDirty" #right-info>
+          <button
+            type="button"
+            class="font-mono text-xs text-ink-muted underline decoration-grid-strong underline-offset-3 transition hover:text-ink hover:decoration-ink"
+            @click="boardRef?.resetLayout()"
+          >
+            {{ $t("index.boardReset") }}
+          </button>
+        </template>
       </ConsoleLikePane>
     </IndexSection>
 
@@ -217,12 +205,11 @@ const { data: presentEducation } = await useLazyAsyncData(
 const { data: intro } = await useAsyncData(
   () => `biography-intro-${locale.value}-${activePersona.value}`,
   async () => {
-    const slug = `intro-${activePersona.value}`;
     const doc = await queryCollection("biography")
-      .path(`/biography/${locale.value}/${slug}`)
+      .path(`/biography/${activePersona.value}/${locale.value}/intro`)
       .first();
     if (doc) return doc;
-    return queryCollection("biography").path(`/biography/${locale.value}/intro-anson`).first();
+    return queryCollection("biography").path(`/biography/anson/${locale.value}/intro`).first();
   },
   {
     watch: [locale, activePersona],
@@ -231,18 +218,21 @@ const { data: intro } = await useAsyncData(
 
 const introVars = computed(() => ({ fullName: pt("info.fullName") }));
 
-const { data: allLocalePolaroids } = await useLazyAsyncData(
-  () => `polaroids-${locale.value}`,
+const boardRef = ref<{ resetLayout: () => void } | null>(null);
+const boardIsDirty = ref(false);
+
+const { data: allLocaleBoardItems } = await useLazyAsyncData(
+  () => `board-${locale.value}`,
   () => {
-    return queryCollection("polaroids").where("locale", "=", locale.value).all();
+    return queryCollection("board").where("locale", "=", locale.value).order("order", "ASC").all();
   },
   {
     watch: [locale],
   },
 );
 
-const polaroids = computed(() => {
-  const list = allLocalePolaroids.value ?? [];
+const boardItems = computed(() => {
+  const list = allLocaleBoardItems.value ?? [];
   const target = activePersona.value;
   return list.filter((item) => (item.persona ?? "anson") === target);
 });

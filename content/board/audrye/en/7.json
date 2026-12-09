@@ -1,0 +1,14 @@
+{
+  "locale": "en",
+  "persona": "audrye",
+  "order": 7,
+  "kind": "photo",
+  "aspect": "portrait",
+  "caption": "Living Authentically",
+  "alt": "Audrye — living authentically (drop your photo at public/audrye/board/3.webp).",
+  "pathToImage": "/audrye/board/3.webp",
+  "x": 79,
+  "y": 60,
+  "w": 18,
+  "z": 7
+}

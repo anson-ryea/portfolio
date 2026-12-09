@@ -1,0 +1,14 @@
+{
+  "locale": "sv",
+  "persona": "audrye",
+  "order": 7,
+  "kind": "photo",
+  "aspect": "portrait",
+  "caption": "Att leva autentiskt",
+  "alt": "Audrye — att leva autentiskt (lägg till din bild på public/audrye/board/3.webp).",
+  "pathToImage": "/audrye/board/3.webp",
+  "x": 79,
+  "y": 60,
+  "w": 18,
+  "z": 7
+}

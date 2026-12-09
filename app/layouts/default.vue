@@ -44,11 +44,13 @@
               </div>
             </FooterSection>
 
-            <FooterSection>
+            <FooterSection padding-class="px-2 py-2 sm:px-9 sm:py-6">
               <div
-                class="relative z-10 flex touch-manipulation flex-col items-center py-2 select-none"
+                class="relative z-10 flex touch-manipulation flex-col items-center py-0 select-none sm:py-2"
                 @mousedown="if ($event.detail > 1) $event.preventDefault();"
-                @dblclick.prevent="personaStore.togglePersona()"
+                @dblclick.prevent
+                @pointerdown.capture="handleSignaturePointerDown"
+                @pointerup.capture="handleSignaturePointerUp"
               >
                 <ClientOnly>
                   <CanvasUiGlassObject
@@ -64,7 +66,7 @@
                     :aria-label="pt('info.firstName') + $t('dictionary.logoAlt')"
                   />
                   <template #fallback>
-                    <div class="flex h-28 items-center justify-center sm:h-36 md:h-44">
+                    <div class="flex h-24 items-center justify-center sm:h-32 md:h-40">
                       <SignatureMark
                         class="h-14 sm:h-20"
                         :tone="personaStore.isAudrye ? 'accent' : 'ink'"
@@ -130,6 +132,51 @@ const { pt, assets, personaStore } = usePersonaContent();
 const SECRET_WORD = "audrye";
 let keyBuffer = "";
 let bufferResetTimer: ReturnType<typeof setTimeout> | null = null;
+
+// Unified mouse + touch double-tap detector for the 3D glass signature.
+// Native `dblclick` is suppressed on mobile browsers by OrbitControls' `touch-action: none`
+// and `preventDefault()` on touch events, whereas pointer events fire reliably on both.
+let sigDownX = 0;
+let sigDownY = 0;
+let sigDownTime = 0;
+let sigLastTapTime = 0;
+let sigLastTapX = 0;
+let sigLastTapY = 0;
+
+function handleSignaturePointerDown(event: PointerEvent) {
+  if (!event.isPrimary) return;
+  if (event.pointerType === "mouse" && event.button !== 0) return;
+  sigDownX = event.clientX;
+  sigDownY = event.clientY;
+  sigDownTime = performance.now();
+}
+
+function handleSignaturePointerUp(event: PointerEvent) {
+  if (!event.isPrimary) return;
+  if (event.pointerType === "mouse" && event.button !== 0) return;
+
+  const now = performance.now();
+  const moveDist = Math.hypot(event.clientX - sigDownX, event.clientY - sigDownY);
+  const holdDuration = now - sigDownTime;
+
+  // Ignore 3D orbit drags and long presses
+  if (moveDist > 16 || holdDuration > 350) {
+    sigLastTapTime = 0;
+    return;
+  }
+
+  const sinceLastTap = now - sigLastTapTime;
+  const tapDist = Math.hypot(event.clientX - sigLastTapX, event.clientY - sigLastTapY);
+
+  if (sigLastTapTime > 0 && sinceLastTap <= 400 && tapDist <= 48) {
+    sigLastTapTime = 0;
+    personaStore.togglePersona();
+  } else {
+    sigLastTapTime = now;
+    sigLastTapX = event.clientX;
+    sigLastTapY = event.clientY;
+  }
+}
 
 function handleKeydown(event: KeyboardEvent) {
   if (event.metaKey || event.ctrlKey || event.altKey) return;

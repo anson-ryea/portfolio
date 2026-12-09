@@ -19,6 +19,9 @@
   --btn-primary-ink: #ffffff;
   --accent: #1d4ed8;
   --accent-soft: color-mix(in srgb, #1d4ed8 7%, transparent);
+  --board-tint: #dcd9f8;
+  --board-tint-border: #bdb8eb;
+  --board-tint-ink: #1f1d45;
   --dot: #1d4ed8;
   --dot-muted: #a3a7a9;
 }
@@ -39,6 +42,9 @@
   --btn-primary-ink: #ffffff;
   --accent: #60a5fa;
   --accent-soft: color-mix(in srgb, #60a5fa 11%, transparent);
+  --board-tint: #252842;
+  --board-tint-border: #3d426b;
+  --board-tint-ink: #d9deff;
   --dot: #60a5fa;
   --dot-muted: #555f62;
 }
@@ -58,6 +64,9 @@
   --btn-primary-ink: #46192c;
   --accent: #e57fa9;
   --accent-soft: color-mix(in srgb, #f4a4c4 14%, transparent);
+  --board-tint: #f6dce8;
+  --board-tint-border: #e5b7cc;
+  --board-tint-ink: #471c30;
   --dot: #f4a4c4;
   --dot-muted: #afa99b;
 }
@@ -77,6 +86,9 @@
   --btn-primary-ink: #381323;
   --accent: #f7b2ce;
   --accent-soft: color-mix(in srgb, #f7b2ce 13%, transparent);
+  --board-tint: #35242d;
+  --board-tint-border: #593b4b;
+  --board-tint-ink: #f7d9e7;
   --dot: #f7b2ce;
   --dot-muted: #6c675b;
 }
@@ -105,6 +117,9 @@
   --color-btn-primary-ink: var(--btn-primary-ink);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
+  --color-board-tint: var(--board-tint);
+  --color-board-tint-border: var(--board-tint-border);
+  --color-board-tint-ink: var(--board-tint-ink);
   --color-dot: var(--dot);
   --color-dot-muted: var(--dot-muted);
 }

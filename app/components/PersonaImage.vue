@@ -7,6 +7,7 @@
     :alt="alt"
     :loading="loading"
     :decoding="decoding"
+    :draggable="draggable"
     :class="imgClass"
     @error="handleError"
   />
@@ -25,6 +26,7 @@
     :placeholder="placeholder"
     :loading="loading"
     :decoding="decoding"
+    :draggable="draggable"
     :class="imgClass"
     @error="handleError"
   />
@@ -36,14 +38,10 @@
     :class="fallbackClass"
   >
     <div
-      class="relative z-10 flex max-w-full flex-col items-center gap-1.5 rounded-xs border border-grid bg-surface/92 px-3 py-2.5"
+      class="relative z-10 flex max-w-full flex-col items-center rounded-xs border border-grid bg-surface/92 px-3 py-1.5"
     >
-      <SignatureMark class="h-5 sm:h-6" tone="accent" :label="alt || 'Audrye'" />
       <p class="font-mono text-2xs tracking-wide text-accent">
-        {{ pt("mirror.placeholderHint") }}
-      </p>
-      <p v-if="src" class="font-mono text-2xs leading-tight break-all text-ink-muted">
-        public{{ src }}
+        {{ $t("mirror.placeholderHint") }}
       </p>
     </div>
   </div>
@@ -63,6 +61,7 @@ const props = withDefaults(
     placeholder?: boolean | string | number[];
     loading?: "lazy" | "eager";
     decoding?: "async" | "sync" | "auto";
+    draggable?: boolean;
     imgClass?: string;
     fallbackClass?: string;
   }>(),
@@ -78,6 +77,7 @@ const props = withDefaults(
     placeholder: undefined,
     loading: undefined,
     decoding: undefined,
+    draggable: undefined,
     imgClass: "",
     fallbackClass: "",
   },
@@ -86,8 +86,6 @@ const props = withDefaults(
 const emit = defineEmits<{
   fallbackChange: [isFallback: boolean];
 }>();
-
-const { pt } = usePersonaContent();
 
 const nativeImgRef = ref<HTMLImageElement | null>(null);
 const imgRef = ref<{ $el?: HTMLImageElement } | HTMLImageElement | null>(null);

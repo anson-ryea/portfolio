@@ -1,0 +1,14 @@
+{
+  "locale": "sv",
+  "persona": "audrye",
+  "order": 3,
+  "kind": "photo",
+  "aspect": "portrait",
+  "caption": "Gyllene timmen",
+  "alt": "Audrye — porträtt i gyllene ljus (lägg till din bild på public/audrye/board/4.webp).",
+  "pathToImage": "/audrye/board/4.webp",
+  "x": 72,
+  "y": 4,
+  "w": 24,
+  "z": 4
+}

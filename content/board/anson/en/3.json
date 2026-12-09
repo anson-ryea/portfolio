@@ -1,0 +1,14 @@
+{
+  "locale": "en",
+  "persona": "anson",
+  "order": 3,
+  "kind": "photo",
+  "aspect": "portrait",
+  "caption": "Iceland",
+  "alt": "Still the best place I have ever visited.",
+  "pathToImage": "/anson/board/4.webp",
+  "x": 72,
+  "y": 4,
+  "w": 24,
+  "z": 4
+}
