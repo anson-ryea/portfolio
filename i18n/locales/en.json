@@ -4,7 +4,6 @@
     "description": "Anson is a dedicated BSc Computer Science student at the Chinese University of Hong Kong, with a passion for Programming Languages, Type Systems, and thoughtful interface design."
   },
   "info": {
-    "emailAddress": "hej{'@'}an5on.com",
     "academicEmailAddress": "anson.c{'@'}link.cuhk.edu.hk",
     "githubUrl": "https://github.com/anson-ryea",
     "instagramUrl": "https://www.instagram.com/anson_ryea/",
@@ -17,6 +16,7 @@
       "lastName": "Ng",
       "name": "@:info.anson.firstName @:info.anson.lastName",
       "fullName": "@:info.anson.firstName @:info.anson.middleName @:info.anson.lastName",
+      "emailAddress": "hej{'@'}an5on.com",
       "url": "an5on.com"
     },
     "audrye": {
@@ -24,6 +24,7 @@
       "lastName": "Ng",
       "name": "@:info.audrye.firstName @:info.audrye.lastName",
       "fullName": "@:info.audrye.firstName @:info.audrye.lastName",
+      "emailAddress": "audrye{'@'}an5on.com",
       "url": "audrye"
     }
   },
