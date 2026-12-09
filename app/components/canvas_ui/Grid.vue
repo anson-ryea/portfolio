@@ -37,12 +37,19 @@ export interface GridOptions {
 }
 
 export interface GridElements {
-  /** Canvas with layoutsubtree that hosts the HTML content. */
+  /** Canvas with content="drawable" / layoutsubtree that hosts the HTML content. */
   source: HTMLCanvasElement;
   /** The element inside the source canvas that gets captured. */
   content: HTMLElement;
   /** Canvas the WebGL effect renders to. */
   output: HTMLCanvasElement;
+}
+
+export interface GridHooks {
+  /** Allow HTML-in-Canvas capture (set false when explicitly in DOM fallback mode). */
+  useHtmlInCanvas?: boolean;
+  /** Called if HTML-in-Canvas painting throws or never paints so the wrapper falls back to DOM mode. */
+  onNativeError?: () => void;
 }
 
 export interface GridInstance {
@@ -320,7 +327,11 @@ export function supportsHtmlInCanvas(): boolean {
   );
 }
 
-export function createGrid(elements: GridElements, options: GridOptions = {}): GridInstance | null {
+export function createGrid(
+  elements: GridElements,
+  options: GridOptions = {},
+  hooks?: GridHooks,
+): GridInstance | null {
   const config = {
     ...DEFAULTS,
     ...definedOptions(options),
@@ -339,23 +350,70 @@ export function createGrid(elements: GridElements, options: GridOptions = {}): G
   const sourceCtx = source.getContext("2d") as ElementImageContext | null;
   const paintable = source as PaintableCanvas;
   const htmlInCanvas = Boolean(
+    hooks?.useHtmlInCanvas !== false &&
     sourceCtx &&
     typeof sourceCtx.drawElementImage === "function" &&
     typeof paintable.requestPaint === "function",
   );
 
   let contentDirty = false;
+  let hasPainted = false;
+  let nativeFailed = false;
+  let paintWatchdog: ReturnType<typeof setTimeout> | null = null;
   let wake = () => {};
 
+  function clearPaintWatchdog() {
+    if (paintWatchdog !== null) {
+      clearTimeout(paintWatchdog);
+      paintWatchdog = null;
+    }
+  }
+
+  function failNative() {
+    if (nativeFailed) return;
+    nativeFailed = true;
+    clearPaintWatchdog();
+    hooks?.onNativeError?.();
+  }
+
+  function requestNativePaint() {
+    if (!htmlInCanvas || nativeFailed) return;
+    try {
+      paintable.requestPaint!();
+    } catch {
+      failNative();
+    }
+  }
+
+  const onPaint = () => {
+    if (nativeFailed) return;
+    try {
+      sourceCtx!.reset();
+      sourceCtx!.drawElementImage!(content, 0, 0);
+      hasPainted = true;
+      clearPaintWatchdog();
+      contentDirty = true;
+      wake();
+    } catch {
+      failNative();
+    }
+  };
+
+  const onContentLoad = () => {
+    requestNativePaint();
+  };
+
   if (htmlInCanvas) {
-    paintable.onpaint = () => {
-      try {
-        sourceCtx!.reset();
-        sourceCtx!.drawElementImage!(content, 0, 0);
-        contentDirty = true;
-        wake();
-      } catch {}
-    };
+    source.addEventListener("paint", onPaint);
+    content.addEventListener("load", onContentLoad, true);
+    content.addEventListener("error", onContentLoad, true);
+    if (document.visibilityState === "visible") {
+      paintWatchdog = setTimeout(() => {
+        if (!hasPainted && document.visibilityState === "visible") {
+          failNative();
+        }
+      }, 800);
+    }
   }
 
   function compile(type: number, text: string): WebGLShader {
@@ -488,7 +546,7 @@ export function createGrid(elements: GridElements, options: GridOptions = {}): G
         source.width = cssWidth * scale;
         source.height = cssHeight * scale;
       }
-      paintable.requestPaint!();
+      requestNativePaint();
     }
   }
 
@@ -739,7 +797,12 @@ export function createGrid(elements: GridElements, options: GridOptions = {}): G
         gl!.deleteShader(pass.fragmentShader);
       }
       gl!.deleteBuffer(quad);
-      if (htmlInCanvas) paintable.onpaint = null;
+      clearPaintWatchdog();
+      if (htmlInCanvas) {
+        source.removeEventListener("paint", onPaint);
+        content.removeEventListener("load", onContentLoad, true);
+        content.removeEventListener("error", onContentLoad, true);
+      }
     },
   };
 }
@@ -758,6 +821,26 @@ const native = ref(false);
 let instance: GridInstance | null = null;
 let disposed = false;
 
+async function fallbackToDom() {
+  if (disposed || !native.value) return;
+  instance?.destroy();
+  instance = null;
+  native.value = false;
+  await nextTick();
+  if (disposed) return;
+  if (sourceEl.value && contentEl.value && outputEl.value) {
+    instance = createGrid(
+      {
+        source: sourceEl.value,
+        content: contentEl.value,
+        output: outputEl.value,
+      },
+      props,
+      { useHtmlInCanvas: false },
+    );
+  }
+}
+
 onMounted(async () => {
   native.value = supportsHtmlInCanvas();
   await nextTick();
@@ -770,21 +853,12 @@ onMounted(async () => {
         output: outputEl.value,
       },
       props,
+      native.value
+        ? { useHtmlInCanvas: true, onNativeError: () => void fallbackToDom() }
+        : { useHtmlInCanvas: false },
     );
     if (native.value && !instance) {
-      native.value = false;
-      await nextTick();
-      if (disposed) return;
-      if (sourceEl.value && contentEl.value && outputEl.value) {
-        instance = createGrid(
-          {
-            source: sourceEl.value,
-            content: contentEl.value,
-            output: outputEl.value,
-          },
-          props,
-        );
-      }
+      await fallbackToDom();
     }
   }
 });
@@ -806,12 +880,14 @@ watch(
   <div style="position: relative">
     <canvas
       ref="sourceEl"
+      content="drawable"
       layoutsubtree="true"
       :style="native ? 'position: absolute; inset: 0; width: 100%; height: 100%' : 'display: none'"
     >
       <div
         v-if="native"
         ref="contentEl"
+        drawable
         style="position: relative; width: 100%; height: 100%; overflow: auto"
       >
         <slot />

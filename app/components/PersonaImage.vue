@@ -1,7 +1,7 @@
 <template>
   <img
-    v-if="!hasError && src && isAudryeSlot"
-    :key="`audrye-${src}`"
+    v-if="!hasError && src && (isAudryeSlot || useNativeFallback)"
+    :key="`native-${src}`"
     ref="nativeImgRef"
     :src="src"
     :alt="alt"
@@ -9,7 +9,7 @@
     :decoding="decoding"
     :draggable="draggable"
     :class="imgClass"
-    @error="handleError"
+    @error="handleNativeError"
   />
   <NuxtImg
     v-else-if="!hasError && src"
@@ -28,7 +28,7 @@
     :decoding="decoding"
     :draggable="draggable"
     :class="imgClass"
-    @error="handleError"
+    @error="handleNuxtError"
   />
   <div
     v-else
@@ -90,6 +90,7 @@ const emit = defineEmits<{
 const nativeImgRef = ref<HTMLImageElement | null>(null);
 const imgRef = ref<{ $el?: HTMLImageElement } | HTMLImageElement | null>(null);
 const hasError = ref(false);
+const useNativeFallback = ref(false);
 const isAudryeSlot = computed(() => Boolean(props.src?.startsWith("/audrye/")));
 
 function setFallback(value: boolean) {
@@ -97,10 +98,8 @@ function setFallback(value: boolean) {
   emit("fallbackChange", value);
 }
 
-function checkImageBroken() {
-  const el =
-    nativeImgRef.value ??
-    (imgRef.value instanceof HTMLImageElement ? imgRef.value : imgRef.value?.$el);
+function checkNativeImageBroken() {
+  const el = nativeImgRef.value;
   if (el && el.complete && el.naturalWidth === 0) {
     setFallback(true);
   }
@@ -109,17 +108,28 @@ function checkImageBroken() {
 watch(
   () => props.src,
   async () => {
+    useNativeFallback.value = false;
     setFallback(false);
     await nextTick();
-    checkImageBroken();
+    checkNativeImageBroken();
   },
 );
 
 onMounted(() => {
-  checkImageBroken();
+  checkNativeImageBroken();
 });
 
-function handleError() {
+async function handleNuxtError() {
+  if (!useNativeFallback.value) {
+    useNativeFallback.value = true;
+    await nextTick();
+    checkNativeImageBroken();
+    return;
+  }
+  setFallback(true);
+}
+
+function handleNativeError() {
   setFallback(true);
 }
 </script>

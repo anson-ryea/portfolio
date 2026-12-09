@@ -18,6 +18,7 @@
             sizes="xs:100vw sm:100vw md:1024px lg:1024px"
             quality="75"
             preload
+            loading="eager"
             fetchpriority="high"
             :placeholder="[32, 21, 50, 10]"
             img-class="absolute inset-0 z-0 h-full w-full object-cover object-right saturate-80 transition duration-500 hover:saturate-100"
