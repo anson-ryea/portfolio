@@ -1,96 +1,273 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
+@custom-variant dark (&:where(.dark, .dark *));
 @layer theme, base, components, utilities;
 
-@theme {
+:root {
+  color-scheme: light;
+  --bg-canvas: #efeee9;
+  --bg-surface: #f4f3ef;
+  --bg-elevated: #eae9e3;
+  --border-grid: #e1e0d9;
+  --border-strong: #c9c7be;
+  --ink-primary: #202527;
+  --ink-secondary: #53595c;
+  --ink-muted: #868c8f;
+  --btn-primary-from: #2b62e8;
+  --btn-primary-to: #1644bd;
+  --btn-primary-border: #123699;
+  --btn-primary-ink: #ffffff;
+  --accent: #1d4ed8;
+  --accent-soft: color-mix(in srgb, #1d4ed8 7%, transparent);
+  --dot: #1d4ed8;
+  --dot-muted: #a3a7a9;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-canvas: #1a1f20;
+  --bg-surface: #202627;
+  --bg-elevated: #282f31;
+  --border-grid: #2c3335;
+  --border-strong: #424c4f;
+  --ink-primary: #ecebe6;
+  --ink-secondary: #a4abae;
+  --ink-muted: #6e777a;
+  --btn-primary-from: #3b74f6;
+  --btn-primary-to: #1d4ed8;
+  --btn-primary-border: #1e40af;
+  --btn-primary-ink: #ffffff;
+  --accent: #60a5fa;
+  --accent-soft: color-mix(in srgb, #60a5fa 11%, transparent);
+  --dot: #60a5fa;
+  --dot-muted: #555f62;
+}
+
+:root[data-persona="audrye"] {
+  --bg-canvas: #f2efe5;
+  --bg-surface: #f7f5ec;
+  --bg-elevated: #ece8dc;
+  --border-grid: #e2ddd0;
+  --border-strong: #cbc4b3;
+  --ink-primary: #23211d;
+  --ink-secondary: #57534a;
+  --ink-muted: #8a8478;
+  --btn-primary-from: #fbc9dc;
+  --btn-primary-to: #f2a4c3;
+  --btn-primary-border: #df84a9;
+  --btn-primary-ink: #46192c;
+  --accent: #e57fa9;
+  --accent-soft: color-mix(in srgb, #f4a4c4 14%, transparent);
+  --dot: #f4a4c4;
+  --dot-muted: #afa99b;
+}
+
+.dark[data-persona="audrye"] {
+  --bg-canvas: #1b1a17;
+  --bg-surface: #22201c;
+  --bg-elevated: #2b2923;
+  --border-grid: #343129;
+  --border-strong: #4b473c;
+  --ink-primary: #f2efe6;
+  --ink-secondary: #b9b3a4;
+  --ink-muted: #807a6d;
+  --btn-primary-from: #f9c3d9;
+  --btn-primary-to: #eea1c1;
+  --btn-primary-border: #d77da3;
+  --btn-primary-ink: #381323;
+  --accent: #f7b2ce;
+  --accent-soft: color-mix(in srgb, #f7b2ce 13%, transparent);
+  --dot: #f7b2ce;
+  --dot-muted: #6c675b;
+}
+
+@theme inline {
   --font-sans: "DM Sans", sans-serif;
   --font-serif: "Fraunces", serif;
   --font-mono: "Geist Mono", monospace;
   --font-handwritten: "Reenie Beanie", cursive;
   --font-pixel: "Array", sans-serif;
+
   --text-2xs: 0.625rem;
-  --text-2xs--line-height: calc(0.625 / 0.625);
+  --text-2xs--line-height: 1;
+
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-grid: var(--border-grid);
+  --color-grid-strong: var(--border-strong);
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-btn-primary-from: var(--btn-primary-from);
+  --color-btn-primary-to: var(--btn-primary-to);
+  --color-btn-primary-border: var(--btn-primary-border);
+  --color-btn-primary-ink: var(--btn-primary-ink);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-dot: var(--dot);
+  --color-dot-muted: var(--dot-muted);
 }
 
 @layer base {
   html {
-    @apply scroll-smooth cursor-none;
+    @apply scroll-smooth bg-canvas text-ink antialiased transition-colors duration-200;
+    font-feature-settings:
+      "cv02" 1,
+      "cv03" 1,
+      "cv04" 1,
+      "cv11" 1;
+  }
+
+  body {
+    @apply min-h-dvh bg-canvas font-sans text-sm text-ink selection:bg-accent-soft selection:text-accent;
+  }
+
+  html.has-custom-cursor,
+  html.has-custom-cursor a,
+  html.has-custom-cursor button,
+  html.has-custom-cursor [role="button"] {
+    cursor: none;
   }
 
   p {
-    @apply text-gray-600;
-  }
-
-  a {
-    @apply cursor-none;
-  }
-
-  button {
-    @apply cursor-none;
+    @apply text-ink-secondary;
   }
 }
 
 @layer components {
-  /* Typography roles preserve the existing scale independently of heading levels. */
-  .section-title {
-    @apply text-4xl sm:text-5xl lg:text-6xl xl:text-7xl tracking-tight;
+  .editorial-title {
+    @apply text-4xl leading-none font-light tracking-tighter text-ink sm:text-5xl;
   }
 
   .section-subtitle {
-    @apply text-3xl sm:text-4xl lg:text-5xl xl:text-6xl tracking-tight;
+    @apply text-2xl leading-tight font-normal tracking-tight text-ink sm:text-3xl;
   }
 
   .section-description {
-    @apply text-2xl sm:text-3xl lg:text-4xl xl:text-5xl tracking-tight;
-  }
-
-  .subsection-title {
-    @apply text-xl sm:text-2xl lg:text-3xl xl:text-4xl tracking-tight;
-  }
-
-  .group-title {
-    @apply text-lg sm:text-xl lg:text-2xl xl:text-3xl tracking-tight;
+    @apply font-serif text-base leading-snug text-ink-muted sm:text-lg;
   }
 
   .entry-title {
-    @apply text-black;
+    @apply text-base leading-tight font-medium tracking-tight text-ink;
+  }
+
+  .editorial-prose {
+    @apply max-w-none font-serif text-sm leading-relaxed text-ink-secondary sm:text-base;
+  }
+
+  .editorial-prose p {
+    @apply m-0 break-inside-avoid-column pb-4 last:pb-0;
+  }
+
+  .editorial-prose a {
+    @apply text-ink underline decoration-grid-strong underline-offset-4 transition-colors hover:decoration-ink;
+  }
+
+  .editorial-prose em {
+    @apply font-normal text-ink italic;
+  }
+
+  :root[data-persona="audrye"] .editorial-prose em {
+    @apply text-accent italic;
+  }
+
+  .signature-mask,
+  .favicon-mask {
+    mask-repeat: no-repeat;
+    -webkit-mask-repeat: no-repeat;
+    mask-position: center;
+    -webkit-mask-position: center;
+    mask-size: contain;
+    -webkit-mask-size: contain;
+  }
+
+  .signature-mask {
+    mask-image: url("/info/signature.svg");
+    -webkit-mask-image: url("/info/signature.svg");
+  }
+
+  .favicon-mask {
+    mask-image: url("/favicon.svg");
+    -webkit-mask-image: url("/favicon.svg");
   }
 
   .page-enter-active,
   .page-leave-active {
-    transition: all 0.4s;
+    @apply transition duration-200;
   }
 
   .page-enter-from,
   .page-leave-to {
-    opacity: 0;
-    filter: blur(1rem);
+    @apply opacity-0 blur-xs;
   }
 
-  .slide-up-enter-active,
-  .slide-up-leave-active {
-    @apply transition duration-200 ease-out;
+  .drawer-enter-active,
+  .drawer-leave-active {
+    @apply transition duration-150 ease-out;
   }
 
-  .slide-up-enter-from,
-  .slide-up-leave-to {
-    @apply opacity-0 translate-y-full;
+  .drawer-enter-from,
+  .drawer-leave-to {
+    @apply translate-y-1.5 opacity-0;
   }
 
-  .slide-up-enter-to,
-  .slide-up-leave-from {
-    @apply opacity-100 translate-y-0;
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    .page-enter-active,
+    .page-leave-active,
+    .drawer-enter-active,
+    .drawer-leave-active {
+      @apply duration-75;
+    }
+  }
+  .btn-primary {
+    @apply inline-flex w-fit items-center gap-2 rounded-none border border-btn-primary-border bg-linear-to-b from-btn-primary-from to-btn-primary-to px-5 py-2 text-sm font-medium text-btn-primary-ink shadow-xs inset-shadow-2xs inset-shadow-white/35 transition hover:brightness-105 active:scale-98 active:brightness-95;
   }
 
-  .bg-side {
-    @apply bg-stone-50;
+  .btn-secondary {
+    @apply inline-flex w-fit items-center gap-2 rounded-none border border-grid-strong bg-linear-to-b from-surface to-canvas px-5 py-2 text-sm font-medium text-ink shadow-xs inset-shadow-2xs inset-shadow-white/60 transition hover:to-elevated active:scale-98 dark:inset-shadow-white/10;
   }
 }
 
-@utility btn-light {
-  @apply w-fit rounded border border-gray-100 bg-white px-4 py-2 text-sm font-medium text-gray-600 transition hover:brightness-97 active:scale-95;
+@keyframes doom-melt-hold {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
-@utility btn-dark {
-  @apply w-fit rounded border border-gray-800 bg-black px-4 py-2 text-sm font-medium text-white transition hover:brightness-110 active:scale-95;
+html.persona-melting,
+html.persona-melting * {
+  transition: none !important;
+}
+
+html.persona-melting::view-transition-group(root) {
+  animation: none;
+}
+
+html.persona-melting::view-transition-old(root),
+html.persona-melting::view-transition-new(root) {
+  width: 100%;
+  height: 100%;
+  object-fit: none;
+  object-position: top left;
+  mix-blend-mode: normal;
+}
+
+html.persona-melting::view-transition-old(root) {
+  z-index: 2;
+  animation: doom-melt-hold 2.5s linear forwards;
+  clip-path: var(--melt-clip, none);
+  filter: url("#doom-melt-filter");
+}
+
+html.persona-melting::view-transition-new(root) {
+  z-index: 1;
+  animation: doom-melt-hold 2.5s linear forwards;
 }

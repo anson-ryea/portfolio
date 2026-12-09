@@ -1,6 +1,6 @@
 <template>
   <div class="w-full h-full relative text-neutral-900 dark:bg-neutral-900 dark:text-neutral-50">
-    <NuxtImg class="absolute w-full h-full object-cover object-right" src="/index/hero.webp" />
+    <NuxtImg class="absolute w-full h-full object-cover object-right" src="/anson/hero.webp" />
     <div class="absolute bottom-16 left-8">
       <NuxtImg class="h-16 md:h-24 lg:h-32" src="/info/signature.svg" />
     </div>

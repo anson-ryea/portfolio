@@ -5,7 +5,7 @@
     class="pointer-events-none fixed top-0 left-0 z-9999 w-fit"
   >
     <motion.div
-      class="h-2 w-2 border border-gray-300 bg-blue-700 -top-1 -left-1 shadow-lg shadow-blue-300"
+      class="-top-1 -left-1 h-2.5 w-2.5 border border-surface/90 bg-dot shadow-md shadow-accent/35"
       :style="{ x: positionX, y: positionY }"
       :initial="{
         scaleX: 0,
@@ -13,25 +13,25 @@
         borderRadius: isHoveringTextElement ? '2px' : '9999px',
       }"
       :animate="{
-        scaleX: isHoveringTextElement ? 0.5 : 1,
-        scaleY: isHoveringTextElement ? 2 : 1,
+        scaleX: isHoveringTextElement ? 0.45 : isHoveringLink ? 1.25 : 1,
+        scaleY: isHoveringTextElement ? 2 : isHoveringLink ? 1.25 : 1,
         borderRadius: isHoveringTextElement ? '2px' : '9999px',
-        borderTopWidth: isHoveringTextElement ? '0.5px' : '1px',
-        borderBottomWidth: isHoveringTextElement ? '0.5px' : '1px',
-        borderLeftWidth: isHoveringTextElement ? '2px' : '1px',
-        borderRightWidth: isHoveringTextElement ? '2px' : '1px',
       }"
     />
     <motion.div
       v-if="cursorText"
-      class="ml-1 -mt-1 flex w-fit items-center rounded bg-black p-1 font-mono text-xs uppercase text-white shadow"
+      class="mt-1 ml-2 flex w-fit max-w-64 items-center gap-1 truncate rounded-xs border border-grid bg-ink px-1.5 py-0.5 font-mono text-xs text-surface shadow-sm"
       :style="{ x: labelPositionX, y: labelPositionY }"
       :initial="{ opacity: 0 }"
       :animate="{ opacity: 1 }"
       :transition="{ ease: 'easeOut', duration: 0.05 }"
     >
-      <Icon v-if="isHoveringLink" name="solar:arrow-left-up-linear" class="h-4 w-4 bg-white" />
-      <span>{{ cursorText }}</span>
+      <Icon
+        v-if="isHoveringLink"
+        name="solar:arrow-right-up-linear"
+        class="size-3.5 shrink-0 text-surface"
+      />
+      <span class="truncate">{{ cursorText }}</span>
     </motion.div>
   </motion.div>
 </template>
@@ -101,7 +101,6 @@ function trackPointerMove(event: PointerEvent) {
       animate(labelPositionX, position.x, { type: "tween", ease: "easeOut", duration: 0.05 });
       animate(labelPositionY, position.y, { type: "tween", ease: "easeOut", duration: 0.05 });
     } else {
-      // A newly visible label should start at the pointer, not trail from a stale position.
       labelPositionX.jump(position.x);
       labelPositionY.jump(position.y);
     }
@@ -147,6 +146,7 @@ function updateCursorAvailability() {
     return;
   }
 
+  document.documentElement.classList.add("has-custom-cursor");
   window.addEventListener("pointermove", trackPointerMove, { passive: true });
   window.addEventListener("pointerover", handlePointerOver, { passive: true });
   window.addEventListener("pointerout", handlePointerOut, { passive: true });
@@ -155,6 +155,7 @@ function updateCursorAvailability() {
 }
 
 function stopTrackingPointer() {
+  document.documentElement.classList.remove("has-custom-cursor");
   window.removeEventListener("pointermove", trackPointerMove);
   window.removeEventListener("pointerover", handlePointerOver);
   window.removeEventListener("pointerout", handlePointerOut);

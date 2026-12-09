@@ -52,6 +52,7 @@ export default defineContentConfig({
       source: "polaroids/*/*.json",
       schema: z.object({
         locale: z.enum(["en", "sv"]),
+        persona: z.enum(["anson", "audrye"]).default("anson"),
         caption: z.string(),
         alt: z.string(),
         pathToImage: z.string().editor({ input: "media" }),

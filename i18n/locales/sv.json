@@ -1,71 +1,117 @@
 {
   "nuxtSiteConfig": {
-    "name": "@:info.name",
-    "description": "Anson är en engagerad student i kandidatexamen i datavetenskap vid Chinese University of Hong Kong, med en passion för att leverera enastående användarupplevelse (UX)-design. Drivs av ett starkt intresse för mjukvaruutveckling och UX-design, är han engagerad i att skapa innovativa och användarcentrerade lösningar. För närvarande är han öppen för nya möjligheter att tillämpa sina färdigheter och bidra till betydelsefulla projekt."
+    "name": "@:info.anson.name",
+    "description": "Anson är en engagerad datavetenskapsstudent vid Chinese University of Hong Kong med en passion för programmeringsspråk, typsystem och genomtänkt användarupplevelse."
   },
   "info": {
-    "role": "Datavetenskapsstudent / UI-designer",
-    "firstName": "Anson",
-    "middleName": "Cheuk-nam",
-    "lastName": "Ng",
-    "name": "@:info.firstName @:info.lastName",
-    "fullName": "@:info.firstName @:info.middleName @:info.lastName",
     "emailAddress": "hej{'@'}an5on.com",
     "academicEmailAddress": "anson.c{'@'}link.cuhk.edu.hk",
-    "url": "an5on.com",
     "githubUrl": "https://github.com/anson-ryea",
     "instagramUrl": "https://www.instagram.com/anson_ryea/",
     "linkedinUrl": "https://www.linkedin.com/in/an5on/",
-    "orcidUrl": "https://orcid.org/0009-0006-1931-6912"
+    "orcidUrl": "https://orcid.org/0009-0006-1931-6912",
+    "cvUrl": "https://2t0fcvq2h12wbdah.public.blob.vercel-storage.com/cv/resume.pdf",
+    "anson": {
+      "role": "Datavetenskapsstudent · PL-forskning",
+      "firstName": "Anson",
+      "middleName": "Cheuk-nam",
+      "lastName": "Ng",
+      "name": "@:info.anson.firstName @:info.anson.lastName",
+      "fullName": "@:info.anson.firstName @:info.anson.middleName @:info.anson.lastName",
+      "url": "an5on.com"
+    },
+    "audrye": {
+      "role": "Datavetenskapsstudent · Mjukare spegelbild",
+      "firstName": "Audrye",
+      "middleName": "",
+      "lastName": "Ng",
+      "name": "@:info.audrye.firstName @:info.audrye.lastName",
+      "fullName": "@:info.audrye.firstName @:info.audrye.lastName",
+      "url": "audrye.mirror"
+    }
   },
   "nav": {
     "home": "hem",
     "about": "om",
     "contact": "kontakt",
-    "cv": "cv"
+    "cv": "cv",
+    "toggleTheme": "Växla ljust eller mörkt läge",
+    "switchLanguage": "Byt språk"
+  },
+  "mirror": {
+    "transitionToAudrye": "Kliver genom spegeln…",
+    "transitionToAnson": "Återvänder till Anson…",
+    "anson": {
+      "placeholderHint": "Bildplats för Anson"
+    },
+    "audrye": {
+      "placeholderHint": "Bildplats för Audrye"
+    }
   },
   "locales": {
     "en": "engelska",
     "sv": "svenska"
   },
   "index": {
-    "hero": {
-      "alt": "Jag själv promenerar i en bambuskog i Kyoto, Japan."
-    },
     "greeting": {
-      "title": "Hej, jag heter @:info.firstName{'.'}",
-      "description": "Inget mer än en vanlig människa.",
       "intro": {
         "label": "intro"
       }
     },
-    "portrait": {
-      "label": "porträtt",
-      "alt": "Ett nyligen taget slumpmässigt foto på gymmet.",
-      "caption": "Detta är jag!"
-    },
-    "polaroids": "polaroider",
+    "polaroidsLabel": "polaroider",
     "currentStatus": {
       "label": "nuvarande-status",
-      "title": "Nuvarande status",
-      "description": "Vad gör jag för närvarande?"
+      "title": "Nuvarande status"
+    },
+    "anson": {
+      "hero": {
+        "alt": "Jag själv promenerar i en bambuskog i Kyoto, Japan."
+      },
+      "greeting": {
+        "title": "Hej, jag heter @:info.anson.firstName{'.'}",
+        "description": "Inget mer än en vanlig människa."
+      },
+      "polaroids": "Polaroider",
+      "polaroidsDescription": "Ögonblick fångade längs vägen — klicka på en bild för att vända den.",
+      "currentStatus": {
+        "description": "Vad gör jag för närvarande?"
+      }
+    },
+    "audrye": {
+      "hero": {
+        "alt": "Audrye i sin favoritoutfit — speglat porträtt."
+      },
+      "greeting": {
+        "title": "Hej, jag heter @:info.audrye.firstName{'.'}",
+        "description": "Den mjukare sidan av spegeln."
+      },
+      "polaroids": "Audryes polaroider",
+      "polaroidsDescription": "Vardagsoutfits och ögonblick på andra sidan spegeln — klicka för att vända.",
+      "currentStatus": {
+        "description": "Vad Audrye arbetar med just nu."
+      }
     }
   },
   "about": {
-    "title": "Om mig",
-    "description": "Jag är en datavetenskapsstudent med en brinnande passion för typsystem och programmeringsspråk.",
     "biography": "biografi",
     "education": {
       "label": "utbildning",
       "scholarships": "stipendier",
       "gpa": "gpa"
     },
-    "experiences": "erfarenheter"
+    "experiences": "erfarenheter",
+    "anson": {
+      "title": "Om mig",
+      "description": "Jag är en datavetenskapsstudent med en brinnande passion för typsystem och programmeringsspråk."
+    },
+    "audrye": {
+      "title": "Om Audrye",
+      "description": "Samma passion för typsystem och programmeringsspråk—berättad genom en varmare och mjukare spegelbild."
+    }
   },
   "footer": {
     "contact": {
-      "title": "Kontakta mig",
-      "description": "Skicka mig ett e-postmeddelande."
+      "title": "Kontakta mig"
     },
     "version": {
       "majorLabel": "iteration",
@@ -74,7 +120,17 @@
     "copyright": {
       "description": "Alla rättigheter förbehållna ©",
       "madeWith": "Skapad med",
-      "credit": "Designad och utvecklad av @:info.name"
+      "credit": "Designad och utvecklad av @:info.anson.name"
+    },
+    "anson": {
+      "contact": {
+        "description": "Hör gärna av dig om programmeringsspråk, forskning eller design."
+      }
+    },
+    "audrye": {
+      "contact": {
+        "description": "Säg hej om programmeringsspråk, design eller favoritoutfits."
+      }
     }
   },
   "dictionary": {

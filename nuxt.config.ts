@@ -40,11 +40,26 @@ export default defineNuxtConfig({
         { rel: "manifest", href: "/site.webmanifest" },
       ],
       meta: [
-        { name: "theme-color", content: "oklch(54.6% 0.245 262.881)" },
+        {
+          name: "theme-color",
+          media: "(prefers-color-scheme: light)",
+          content: "#f2f1ec",
+        },
+        {
+          name: "theme-color",
+          media: "(prefers-color-scheme: dark)",
+          content: "#191e1f",
+        },
         {
           "http-equiv": "origin-trial",
           content:
             "AiN4XsVqeaWOe9Hud1K93J6VX6Zp/QPho3eC+R5NyALOULW914qRnYlOI+KBzpan9cLxxWqDfd+kO393gqN5NwEAAABmeyJvcmlnaW4iOiJodHRwczovL3d3dy5hbjVvbi5jb206NDQzIiwiZmVhdHVyZSI6IkhUTUxJbkNhbnZhcyIsImV4cGlyeSI6MTc5MjQ1NDQwMCwiaXNTdWJkb21haW4iOnRydWV9",
+        },
+      ],
+      script: [
+        {
+          innerHTML: `(function(){try{var d=document.documentElement;var t=localStorage.getItem('portfolio-theme');var dark=t==='dark'||((!t||t==='system')&&window.matchMedia('(prefers-color-scheme: dark)').matches);d.classList.toggle('dark',dark);var q=new URLSearchParams(window.location.search).get('mirror');var path=window.location.pathname;var p=q==='audrye'||q==='anson'?q:(path==='/audrye'||path.endsWith('/audrye')?'audrye':localStorage.getItem('portfolio-persona'));if(p==='audrye'){d.setAttribute('data-persona','audrye');}else{d.setAttribute('data-persona','anson');}}catch(e){}})();`,
+          tagPosition: "head",
         },
       ],
     },
@@ -65,7 +80,7 @@ export default defineNuxtConfig({
       name: "Anson Ng",
       logo: "/favicon-96x96.png",
       url: "https://www.an5on.com",
-      image: "/portrait.jpg",
+      image: "/anson/portrait.jpg",
       sameAs: ["https://www.linkedin.com/in/an5on/"],
       jobTitle: "Undergraduate Student studying Computer Science",
     },

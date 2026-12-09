@@ -1,33 +1,40 @@
 <template>
   <div
-    class="group relative bg-gray-50 bg-[url('/bg/contour.svg')] flex flex-col justify-around items-center rounded border border-dashed border-gray-300 font-serif"
+    role="button"
+    tabindex="0"
+    :aria-pressed="isFlipped"
+    class="group relative flex flex-col items-center justify-around overflow-hidden rounded-xs border border-grid bg-canvas font-serif transition-colors duration-200 hover:border-grid-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     @click="isFlipped = !isFlipped"
+    @keydown.enter.prevent="isFlipped = !isFlipped"
+    @keydown.space.prevent="isFlipped = !isFlipped"
   >
+    <!-- Front Flat Editorial Print (zero tilt, zero drop shadow) -->
     <div
-      class="grid grid-rows-1 group-hover:grid-rows-5 group-hover:p-2 group-hover:shadow-xl [@media(hover:none)]:grid-rows-5 [@media(hover:none)]:p-2 [@media(hover:none)]:shadow-xl bg-gray-100 absolute rounded shadow-lg h-full w-full transition-[padding,box-shadow,transform,opacity,grid-template-rows] border border-gray-300 overflow-hidden contain-[layout_paint]"
-      :class="{ 'rotate-y-180! opacity-0': isFlipped }"
-      :style="{
-        transform: `rotateZ(${rotateDegree}deg)`,
-      }"
+      class="absolute inset-0 z-10 flex h-full w-full flex-col bg-surface p-2 transition duration-300"
+      :class="{ 'pointer-events-none rotate-y-180 opacity-0': isFlipped }"
     >
-      <NuxtImg
-        :src="src"
-        :alt="alt"
-        :width="width"
-        :sizes="sizes"
-        :quality="quality"
-        class="object-cover w-full max-h-full row-span-4"
-        :class="imgClass"
-        loading="lazy"
-        decoding="async"
-      />
+      <div class="relative flex-1 overflow-hidden bg-elevated">
+        <PersonaImage
+          :src="src"
+          :alt="alt"
+          :width="width"
+          :sizes="sizes"
+          :quality="quality"
+          loading="lazy"
+          decoding="async"
+          :img-class="`h-full w-full object-cover saturate-85 transition duration-300 group-hover:saturate-100 ${imgClass || ''}`"
+        />
+      </div>
       <span
-        class="text-center font-handwritten text-gray-600 text-xl lg:text-2xl xl:text-3xl my-auto hidden group-hover:block [@media(hover:none)]:block"
-        >{{ caption }}</span
+        class="mt-1.5 block truncate px-0.5 text-center font-handwritten text-lg leading-tight text-ink-secondary sm:text-xl"
       >
+        {{ caption }}
+      </span>
     </div>
+
+    <!-- Back Handwritten Note -->
     <p
-      class="max-w-4/5 text-center font-handwritten text-gray-600 md:text-lg lg:text-xl xl:text-2xl"
+      class="relative z-0 max-w-4/5 px-3 text-center font-handwritten text-lg leading-snug text-ink-secondary sm:text-xl"
     >
       {{ alt }}
     </p>
@@ -35,25 +42,33 @@
 </template>
 
 <script setup lang="ts">
-const props = defineProps({
-  src: String,
-  alt: String,
-  caption: String,
-  imgClass: String,
-  width: Number,
-  sizes: String,
-  quality: {
-    type: Number,
-    default: 75,
+const props = withDefaults(
+  defineProps<{
+    src?: string;
+    alt?: string;
+    caption?: string;
+    imgClass?: string;
+    width?: number;
+    sizes?: string;
+    quality?: number;
+  }>(),
+  {
+    src: "",
+    alt: "",
+    caption: "",
+    imgClass: "",
+    width: undefined,
+    sizes: undefined,
+    quality: 75,
   },
-});
-const { src, alt, caption, imgClass, width, sizes, quality } = props;
+);
 
 const isFlipped = ref(false);
 
-const rotateDegree = ref(0);
-
-onMounted(() => {
-  rotateDegree.value = Math.ceil(Math.random() * 6 - 3);
-});
+watch(
+  () => props.src,
+  () => {
+    isFlipped.value = false;
+  },
+);
 </script>
