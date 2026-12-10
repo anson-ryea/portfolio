@@ -95,6 +95,7 @@ export default defineNuxtConfig({
   },
   sitemap: {
     zeroRuntime: true,
+    xsl: false,
   },
   schemaOrg: {
     identity: {
