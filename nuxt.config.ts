@@ -1,7 +1,23 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import tailwindcss from "@tailwindcss/vite";
 import { wgslVitePlugin } from "vgpu/client";
-import pkg from "./package.json" with { type: "json" };
+
+function getBuildNumber(date = new Date()): string {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Hong_Kong",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    })
+      .formatToParts(date)
+      .map((part) => [part.type, part.value]),
+  );
+  return `${parts.year}${parts.month}${parts.day}.${parts.hour}${parts.minute}`;
+}
 
 export default defineNuxtConfig({
   devServer: { host: "localhost" },
@@ -93,7 +109,7 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     public: {
-      __APP_VERSION__: pkg.version,
+      buildNumber: getBuildNumber(),
     },
   },
   future: {

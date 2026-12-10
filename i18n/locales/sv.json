@@ -102,8 +102,7 @@
       "title": "Kontakta mig"
     },
     "version": {
-      "majorLabel": "iteration",
-      "patchLabel": "uppdatering"
+      "buildLabel": "bygge"
     },
     "copyright": {
       "description": "Alla rättigheter förbehållna ©",

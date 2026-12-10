@@ -87,8 +87,7 @@
             >
               <div class="space-y-0.5">
                 <p class="text-ink-muted capitalize">
-                  {{ $t("footer.version.majorLabel") }} {{ iteration }} ·
-                  {{ $t("footer.version.patchLabel") }} {{ minor }}
+                  {{ $t("footer.version.buildLabel") }} {{ buildNumber }}
                 </p>
                 <p class="text-ink-muted">
                   {{ $t("footer.copyright.description") }} {{ year }} {{ pt("info.name") }}
@@ -125,9 +124,7 @@
 
 <script setup lang="ts">
 const runtimeConfig = useRuntimeConfig();
-const version = runtimeConfig.public.__APP_VERSION__.split(".");
-const iteration = version[0];
-const minor = version.slice(1, 3).join(".");
+const buildNumber = runtimeConfig.public.buildNumber;
 const year = ref(new Date().getFullYear());
 
 const { pt, assets, personaStore } = usePersonaContent();

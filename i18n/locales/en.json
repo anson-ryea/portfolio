@@ -102,8 +102,7 @@
       "title": "Get in touch"
     },
     "version": {
-      "majorLabel": "iteration",
-      "patchLabel": "patch"
+      "buildLabel": "build"
     },
     "copyright": {
       "description": "All rights reserved ©",
