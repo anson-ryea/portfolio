@@ -58,7 +58,7 @@
     },
     "anson": {
       "hero": {
-        "alt": "Jag själv promenerar i en bambuskog i Kyoto, Japan."
+        "alt": "Ett foto av mig i Shanghai, Kina."
       },
       "greeting": {
         "title": "Hej, jag heter @:info.anson.firstName{'.'}",
@@ -70,11 +70,11 @@
     },
     "audrye": {
       "hero": {
-        "alt": "Audrye i sin favoritoutfit — speglat porträtt."
+        "alt": "Körsbärsblommor i Göteborg, Sverige."
       },
       "greeting": {
         "title": "Hej, jag heter @:info.audrye.firstName{'.'}",
-        "description": "Den mjukare sidan av spegeln."
+        "description": "Inget mer än en vanlig människa."
       },
       "currentStatus": {
         "description": "Vad Audrye arbetar med just nu."

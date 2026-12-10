@@ -58,7 +58,7 @@
     },
     "anson": {
       "hero": {
-        "alt": "A photo of myself walking in a bamboo forest in Kyoto, Japan."
+        "alt": "A photo of myself in Shanghai, China."
       },
       "greeting": {
         "title": "Hello, I'm @:info.anson.firstName{'.'}",
@@ -70,11 +70,11 @@
     },
     "audrye": {
       "hero": {
-        "alt": "Audrye in her favourite outfit — mirrored hero portrait."
+        "alt": "Cherry blossoms in Gothenburg, Sweden."
       },
       "greeting": {
         "title": "Hello, I'm @:info.audrye.firstName{'.'}",
-        "description": "The softer side of the mirror."
+        "description": "Nothing more than an ordinary human."
       },
       "currentStatus": {
         "description": "What Audrye is currently working on."
