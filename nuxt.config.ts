@@ -164,10 +164,10 @@ export default defineNuxtConfig({
     cssLayer: "base",
   },
   image: {
-    provider: "ipx",
     format: ["avif", "webp"],
-    ipx: {
-      maxAge: 60 * 60 * 24 * 30,
+    vercel: {
+      minimumCacheTTL: 60 * 60 * 24 * 30,
+      formats: ["image/avif", "image/webp"],
     },
     screens: {
       xs: 375,

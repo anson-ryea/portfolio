@@ -17,6 +17,7 @@
   <NuxtPicture
     v-else-if="!hasError && src"
     :key="`nuxt-${src}`"
+    ref="pictureRef"
     :src="src"
     :preset="preset"
     :format="format"
@@ -102,6 +103,7 @@ const emit = defineEmits<{
 }>();
 
 const nativeImgRef = ref<HTMLImageElement | null>(null);
+const pictureRef = ref<{ $el?: Element } | null>(null);
 const hasError = ref(false);
 const useNativeFallback = ref(false);
 
@@ -126,6 +128,15 @@ function checkNativeImageBroken() {
   }
 }
 
+function checkPictureBroken() {
+  if (useNativeFallback.value || hasError.value) return;
+  const root = pictureRef.value?.$el;
+  const img = root instanceof Element ? root.querySelector("img") : null;
+  if (img && img.complete && img.naturalWidth === 0) {
+    void handleNuxtError();
+  }
+}
+
 watch(
   () => props.src,
   async () => {
@@ -133,11 +144,13 @@ watch(
     setFallback(false);
     await nextTick();
     checkNativeImageBroken();
+    checkPictureBroken();
   },
 );
 
 onMounted(() => {
   checkNativeImageBroken();
+  checkPictureBroken();
 });
 
 async function handleNuxtError() {

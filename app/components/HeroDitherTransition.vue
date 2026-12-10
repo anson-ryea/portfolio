@@ -350,20 +350,30 @@ function loadHeroImage(src: string) {
     return;
   }
 
-  const img = new Image();
-  img.crossOrigin = "anonymous";
-  img.decoding = "async";
-  img.onload = () => {
-    if (token !== loadToken) return;
-    loadedImg = img;
-    scheduleDraw();
-  };
-  img.onerror = () => {
-    if (token !== loadToken) return;
-    loadedImg = null;
-    scheduleDraw();
-  };
-  img.src = $img(src, { width: 256, quality: 60, format: "webp" });
+  const optimizedSrc = $img(src, { width: 375, quality: 60, format: "webp" });
+
+  function tryLoad(url: string, fallbackUrl?: string) {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.decoding = "async";
+    img.onload = () => {
+      if (token !== loadToken) return;
+      loadedImg = img;
+      scheduleDraw();
+    };
+    img.onerror = () => {
+      if (token !== loadToken) return;
+      if (fallbackUrl && fallbackUrl !== url) {
+        tryLoad(fallbackUrl);
+        return;
+      }
+      loadedImg = null;
+      scheduleDraw();
+    };
+    img.src = url;
+  }
+
+  tryLoad(optimizedSrc, src);
 }
 
 watch(
