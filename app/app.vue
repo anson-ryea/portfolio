@@ -1,4 +1,5 @@
 <template>
+  <PageLoaderOverlay />
   <NuxtLayout>
     <NuxtPage />
   </NuxtLayout>

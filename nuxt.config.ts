@@ -38,6 +38,7 @@ export default defineNuxtConfig({
           href: "/apple-touch-icon.png",
         },
         { rel: "manifest", href: "/site.webmanifest" },
+        { rel: "preload", as: "image", href: "/info/signature.svg" },
       ],
       meta: [
         {
@@ -60,6 +61,11 @@ export default defineNuxtConfig({
         {
           innerHTML: `(function(){try{var d=document.documentElement;var t=localStorage.getItem('portfolio-theme');var dark=t==='dark'||((!t||t==='system')&&window.matchMedia('(prefers-color-scheme: dark)').matches);d.classList.toggle('dark',dark);var h=window.location.hostname.toLowerCase();d.setAttribute('data-persona',h.indexOf('audrye.')===0?'audrye':'anson');}catch(e){}})();`,
           tagPosition: "head",
+        },
+      ],
+      noscript: [
+        {
+          innerHTML: "<style>.page-loader-overlay{display:none!important}</style>",
         },
       ],
     },
