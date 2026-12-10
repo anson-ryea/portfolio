@@ -168,6 +168,7 @@
 
 <script setup lang="ts">
 import { motion } from "motion-v";
+import type { BoardItem } from "~/types/board";
 
 const { t, locale } = useI18n();
 const { pt, assets, personaStore } = usePersonaContent();
@@ -238,10 +239,10 @@ const { data: allLocaleBoardItems } = await useLazyAsyncData(
   },
 );
 
-const boardItems = computed(() => {
+const boardItems = computed<BoardItem[]>(() => {
   const list = allLocaleBoardItems.value ?? [];
   const target = activePersona.value;
-  return list.filter((item) => (item.persona ?? "anson") === target);
+  return list.filter((item) => (item.persona ?? "anson") === target) as BoardItem[];
 });
 
 const currentDate = ref(Date.now());

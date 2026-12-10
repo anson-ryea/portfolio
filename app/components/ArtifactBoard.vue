@@ -16,7 +16,7 @@
         v-for="item in items"
         :key="item.id"
         role="group"
-        :aria-label="item.caption || item.title || item.eyebrow || 'Board artifact'"
+        :aria-label="getBoardItemLabel(item)"
         class="absolute cursor-grab touch-none select-none active:cursor-grabbing"
         :style="cardStyle(item)"
         @dragstart.prevent
@@ -45,7 +45,7 @@
 </template>
 
 <script setup lang="ts">
-import type { BoardItem } from "~/components/BoardCard.vue";
+import { getBoardItemLabel, type BoardItem } from "~/types/board";
 
 const props = defineProps<{
   items: BoardItem[];
@@ -108,10 +108,7 @@ watch(
 );
 
 function mobileSpanClass(item: BoardItem): string {
-  if (item.kind === "memo") {
-    return "col-span-2";
-  }
-  return "col-span-1";
+  return item.kind === "photo" ? "col-span-1" : "col-span-2";
 }
 
 function cardStyle(item: BoardItem) {
