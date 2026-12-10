@@ -1,0 +1,14 @@
+{
+  "locale": "sv",
+  "persona": "anson",
+  "order": 7,
+  "kind": "photo",
+  "aspect": "portrait",
+  "caption": "Singapore",
+  "alt": "Ett av de första försöken att importera RAW-filer till Lightroom.",
+  "pathToImage": "/anson/board/7.webp",
+  "x": 79,
+  "y": 60,
+  "w": 18,
+  "z": 7
+}

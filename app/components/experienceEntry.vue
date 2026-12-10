@@ -1,17 +1,18 @@
 <template>
-  <div class="max-md:space-y-2 md:flex md:divide-x md:divide-gray-300 md:divide-dashed">
-    <div class="flex flex-col max-md:space-y-2 md:justify-between md:w-36 lg:w-48 xl:w-64 md:pr-4">
-      <div class="max-md:flex text-balance">
-        <span class="font-mono text-xs text-gray-600"
-          >{{ startDateString }} ~ {{ endDateString }}</span
-        >
-        <span class="font-mono text-xs text-gray-600 md:hidden">&nbsp;·&nbsp;</span>
-        <p class="max-md:text-xs font-mono text-black">
+  <div class="group flex flex-col gap-5 md:flex-row md:gap-0 md:divide-x md:divide-grid">
+    <!-- Left Timeline Column -->
+    <div class="flex flex-col gap-3 md:w-44 md:shrink-0 md:justify-between md:pr-6 lg:w-48">
+      <div class="space-y-0.5 text-balance">
+        <span class="block font-mono text-xs text-ink-muted">
+          {{ startDateString }} ~ {{ endDateString }}
+        </span>
+        <p class="text-xs font-normal text-ink">
           {{ experience.location }}
         </p>
       </div>
+
       <div class="flex flex-wrap gap-1">
-        <TagText v-if="isPresent" class="bg-blue-100! text-blue-950!">
+        <TagText v-if="isPresent" class="border-grid-strong! bg-elevated! text-ink! capitalize">
           {{ $t("dictionary.present") }}
         </TagText>
         <TagText v-for="tag in experience.tags" :key="tag">
@@ -19,25 +20,52 @@
         </TagText>
       </div>
     </div>
-    <div class="md:pl-4 space-y-2 flex-1">
-      <div class="rounded-full bg-gray-100 p-2 w-fit">
-        <NuxtImg
-          :src="experience.pathToLogo"
-          :alt="experience.company + $t('dictionary.logoAlt')"
-          class="h-12 w-12"
-          width="48"
-        />
-      </div>
-      <div>
-        <h3 class="entry-title font-medium">
+
+    <!-- Right Content Column -->
+    <div class="flex-1 space-y-2.5 md:pl-7">
+      <img
+        v-if="isSvgLogo"
+        :src="experience.pathToLogo"
+        :alt="experience.company + $t('dictionary.logoAlt')"
+        width="40"
+        height="40"
+        loading="lazy"
+        decoding="async"
+        class="h-10 w-10 object-contain opacity-80 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0"
+      />
+      <NuxtImg
+        v-else
+        :src="experience.pathToLogo"
+        :alt="experience.company + $t('dictionary.logoAlt')"
+        preset="logo"
+        width="40"
+        height="40"
+        densities="x1 x2"
+        loading="lazy"
+        decoding="async"
+        class="h-10 w-10 object-contain opacity-80 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0"
+      />
+
+      <div class="space-y-0.5">
+        <h3 class="entry-title">
           {{ experience.title }}
         </h3>
-        <p>{{ experience.company }}</p>
+        <p class="text-sm text-ink-muted">
+          {{ experience.company }}
+        </p>
       </div>
-      <p class="text-gray-600 font-serif">
+
+      <p
+        v-if="experience.description"
+        class="font-serif text-sm leading-relaxed text-ink-secondary sm:text-base"
+      >
         {{ experience.description }}
       </p>
-      <ul v-if="experience.highlights" class="text-gray-600 list-disc list-inside font-serif">
+
+      <ul
+        v-if="experience.highlights?.length"
+        class="list-inside list-disc space-y-1.5 font-serif text-sm leading-relaxed text-ink-secondary sm:text-base"
+      >
         <li v-for="highlight in experience.highlights" :key="highlight">
           {{ highlight }}
         </li>
@@ -56,6 +84,8 @@ const props = defineProps<{
 }>();
 
 const { experience } = toRefs(props);
+
+const isSvgLogo = computed(() => experience.value.pathToLogo?.toLowerCase().endsWith(".svg"));
 
 const isPresent = computed(() => {
   const currentDate = new Date();

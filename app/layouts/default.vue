@@ -1,77 +1,214 @@
 <template>
-  <div>
-    <slot />
-    <footer class="flex justify-around">
+  <div class="relative min-h-dvh bg-canvas text-ink transition-colors duration-200">
+    <!-- Constrained flat editorial column -->
+    <div class="relative z-10 mx-auto w-full max-w-5xl px-0 sm:px-5 lg:px-8">
       <div
-        class="flex min-w-0 flex-col md:mx-8 lg:mx-12 xl:mx-20 flex-1 bg-white border-x border-gray-300 border-dashed divide-y divide-gray-300 divide-dashed"
+        class="flex min-h-dvh w-full flex-col border-x border-grid bg-surface transition-colors duration-200"
       >
-        <FooterSection class="flex justify-between gap-3 items-center">
-          <div>
-            <h2 class="entry-title font-medium">
-              {{ $t("footer.contact.title") }}
-            </h2>
-            <p class="font-medium text-gray-500">
-              {{ $t("footer.contact.description") }}
-            </p>
-          </div>
-          <NuxtLink
-            :to="`mailto:${$t('info.emailAddress')}`"
-            external
-            class="flex shrink-0 btn-light items-center gap-2"
-          >
-            {{ $t("info.emailAddress") }}
-            <Icon name="solar:plain-2-broken" class="h-4 w-4 bg-gray-600" />
-          </NuxtLink>
-        </FooterSection>
-        <FooterSection>
-          <CanvasUiGlassObject
-            class="mx-auto h-24 sm:h-36 md:h-56"
-            src="/info/signature.svg"
-            :y-offset="-0.5"
-            :scale="5"
-            :depth="0.05"
-            tint="#FDF0FF"
-            role="img"
-            :aria-label="$t('info.firstName') + $t('dictionary.logoAlt')"
-          />
-        </FooterSection>
-        <FooterSection
-          class="flex flex-col md:flex-row md:items-end md:justify-between text-gray-600 font-mono text-sm text-center pb-12"
-        >
-          <div class="md:text-left">
-            <p class="capitalize">
-              {{ $t("footer.version.majorLabel") }} {{ iteration }}
-              {{ $t("footer.version.patchLabel") }} {{ minor }}
-            </p>
-            <p>{{ $t("footer.copyright.description") }} {{ year }} {{ $t("info.name") }}</p>
-          </div>
-          <div class="md:text-right">
-            <p>
-              {{ $t("footer.copyright.madeWith") }} <span class="text-green-600">Nuxt</span>
-              {{ $t("dictionary.and") }}
-              <span class="text-sky-400">Tailwind CSS</span>
-            </p>
-            <NuxtLink
-              external
-              to="/sitemap.xml"
-              class="flex justify-center md:justify-end items-center underline"
+        <div class="flex-1">
+          <slot />
+        </div>
+
+        <footer class="border-t border-grid pb-12">
+          <div class="divide-y divide-grid">
+            <FooterSection
+              class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center"
+              dot-variant="accent"
             >
-              <Icon name="solar:arrow-left-up-linear" class="h-4 w-4" />
-              <span>Sitemap</span>
-            </NuxtLink>
+              <div>
+                <h2 class="entry-title">
+                  {{ $t("footer.contact.title") }}
+                </h2>
+                <p class="max-w-md font-serif text-sm leading-snug text-ink-muted">
+                  {{ pt("footer.contact.description") }}
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <NuxtLink
+                  :to="`mailto:${pt('info.emailAddress')}`"
+                  external
+                  class="btn-primary shrink-0"
+                >
+                  <span>{{ pt("info.emailAddress") }}</span>
+                  <span class="btn-door size-4" aria-hidden="true">
+                    <Icon name="solar:plain-linear" class="btn-door-front size-4 opacity-80" />
+                    <Icon name="solar:plain-linear" class="btn-door-back size-4 opacity-80" />
+                  </span>
+                </NuxtLink>
+                <NuxtLink
+                  :to="`mailto:${pt('info.academicEmailAddress')}`"
+                  external
+                  class="btn-secondary shrink-0"
+                  :title="pt('info.academicEmailAddress')"
+                >
+                  <span>{{ pt("info.academicEmailAddress") }}</span>
+                  <Icon name="solar:square-academic-cap-2-linear" class="size-4 text-ink-muted" />
+                </NuxtLink>
+              </div>
+            </FooterSection>
+
+            <FooterSection padding-class="px-2 py-2 sm:px-9 sm:py-6">
+              <div
+                class="relative z-10 flex touch-manipulation flex-col items-center py-0 select-none sm:py-2"
+                @mousedown="if ($event.detail > 1) $event.preventDefault();"
+                @dblclick.prevent
+                @pointerdown.capture="handleSignaturePointerDown"
+                @pointerup.capture="handleSignaturePointerUp"
+              >
+                <ClientOnly>
+                  <CanvasUiGlassObject
+                    class="mx-auto h-24 w-full max-w-lg sm:h-32 md:h-40"
+                    :src="assets.signature"
+                    :y-offset="-0.45"
+                    :scale="4.8"
+                    :depth="0.05"
+                    :tint="assets.glassTint"
+                    :highlight="assets.glassHighlight"
+                    :environment-intensity="assets.glassEnvironmentIntensity"
+                    role="img"
+                    :aria-label="pt('info.firstName') + $t('dictionary.logoAlt')"
+                  />
+                  <template #fallback>
+                    <div class="flex h-24 items-center justify-center sm:h-32 md:h-40">
+                      <SignatureMark
+                        class="h-14 sm:h-20"
+                        :tone="personaStore.isAudrye ? 'accent' : 'ink'"
+                        :label="pt('info.firstName') + $t('dictionary.logoAlt')"
+                      />
+                    </div>
+                  </template>
+                </ClientOnly>
+              </div>
+            </FooterSection>
+
+            <FooterSection
+              class="flex flex-col gap-2 text-center font-mono text-xs text-ink-muted md:flex-row md:items-end md:justify-between md:text-left"
+              :bottom-dots="false"
+            >
+              <div class="space-y-0.5">
+                <p class="text-ink-muted capitalize">
+                  {{ $t("footer.version.buildLabel") }} {{ buildNumber }}
+                </p>
+                <p class="text-ink-muted">
+                  {{ $t("footer.copyright.description") }} {{ year }} {{ pt("info.name") }}
+                </p>
+              </div>
+              <div class="space-y-0.5 md:text-right">
+                <p class="text-ink-muted">
+                  {{ $t("footer.copyright.madeWith") }}
+                  <span class="text-ink">Nuxt</span>
+                  {{ $t("dictionary.and") }}
+                  <span class="text-ink">Tailwind CSS</span>
+                </p>
+                <NuxtLink
+                  external
+                  to="/sitemap.xml"
+                  class="inline-flex items-center justify-center gap-1 text-ink-secondary underline decoration-grid-strong underline-offset-3 transition hover:text-ink hover:decoration-ink md:justify-end"
+                >
+                  <span>Sitemap</span>
+                  <Icon name="solar:arrow-right-up-linear" class="size-3.5" />
+                </NuxtLink>
+              </div>
+            </FooterSection>
           </div>
-        </FooterSection>
+        </footer>
       </div>
-    </footer>
-    <NavBar class="fixed bottom-2 left-1/2 -translate-x-1/2 w-95/100 md:w-fit z-100" />
+    </div>
+
+    <!-- Flush hairline bottom bar aligned to the max-w-5xl column -->
+    <NavBar class="fixed inset-x-0 bottom-0 z-100 mx-auto w-full max-w-5xl px-0 sm:px-5 lg:px-8" />
     <CursorAnimated />
+    <MirrorTransitionOverlay />
   </div>
 </template>
 
 <script setup lang="ts">
 const runtimeConfig = useRuntimeConfig();
-const version = runtimeConfig.public.__APP_VERSION__.split(".");
-const iteration = version[0];
-const minor = version.slice(1, 3).join(".");
+const buildNumber = runtimeConfig.public.buildNumber;
 const year = ref(new Date().getFullYear());
+
+const { pt, assets, personaStore } = usePersonaContent();
+
+const SECRET_WORD = "audrye";
+let keyBuffer = "";
+let bufferResetTimer: ReturnType<typeof setTimeout> | null = null;
+
+// Unified mouse + touch double-tap detector for the 3D glass signature.
+// Native `dblclick` is suppressed on mobile browsers by OrbitControls' `touch-action: none`
+// and `preventDefault()` on touch events, whereas pointer events fire reliably on both.
+let sigDownX = 0;
+let sigDownY = 0;
+let sigDownTime = 0;
+let sigLastTapTime = 0;
+let sigLastTapX = 0;
+let sigLastTapY = 0;
+
+function handleSignaturePointerDown(event: PointerEvent) {
+  if (!event.isPrimary) return;
+  if (event.pointerType === "mouse" && event.button !== 0) return;
+  sigDownX = event.clientX;
+  sigDownY = event.clientY;
+  sigDownTime = performance.now();
+}
+
+function handleSignaturePointerUp(event: PointerEvent) {
+  if (!event.isPrimary) return;
+  if (event.pointerType === "mouse" && event.button !== 0) return;
+
+  const now = performance.now();
+  const moveDist = Math.hypot(event.clientX - sigDownX, event.clientY - sigDownY);
+  const holdDuration = now - sigDownTime;
+
+  // Ignore 3D orbit drags and long presses
+  if (moveDist > 16 || holdDuration > 350) {
+    sigLastTapTime = 0;
+    return;
+  }
+
+  const sinceLastTap = now - sigLastTapTime;
+  const tapDist = Math.hypot(event.clientX - sigLastTapX, event.clientY - sigLastTapY);
+
+  if (sigLastTapTime > 0 && sinceLastTap <= 400 && tapDist <= 48) {
+    sigLastTapTime = 0;
+    personaStore.togglePersona();
+  } else {
+    sigLastTapTime = now;
+    sigLastTapX = event.clientX;
+    sigLastTapY = event.clientY;
+  }
+}
+
+function handleKeydown(event: KeyboardEvent) {
+  if (event.metaKey || event.ctrlKey || event.altKey) return;
+  const target = event.target as HTMLElement | null;
+  if (
+    target &&
+    (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)
+  ) {
+    return;
+  }
+
+  if (event.key.length !== 1) return;
+
+  keyBuffer = (keyBuffer + event.key.toLowerCase()).slice(-SECRET_WORD.length);
+
+  if (bufferResetTimer) clearTimeout(bufferResetTimer);
+  bufferResetTimer = setTimeout(() => {
+    keyBuffer = "";
+  }, 2500);
+
+  if (keyBuffer === SECRET_WORD) {
+    keyBuffer = "";
+    personaStore.togglePersona();
+  }
+}
+
+onMounted(() => {
+  window.addEventListener("keydown", handleKeydown);
+});
+
+onUnmounted(() => {
+  window.removeEventListener("keydown", handleKeydown);
+  if (bufferResetTimer) clearTimeout(bufferResetTimer);
+});
 </script>

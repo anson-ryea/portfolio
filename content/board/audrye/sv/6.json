@@ -1,0 +1,14 @@
+{
+  "locale": "sv",
+  "persona": "audrye",
+  "order": 6,
+  "kind": "photo",
+  "aspect": "landscape",
+  "caption": "island 🇮🇸",
+  "alt": "landskap som en målning",
+  "pathToImage": "/audrye/board/6.webp",
+  "x": 64,
+  "y": 56,
+  "w": 21,
+  "z": 5
+}

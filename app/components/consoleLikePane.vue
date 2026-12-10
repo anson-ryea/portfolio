@@ -1,13 +1,13 @@
 <template>
-  <div class="flex flex-col justify-between space-y-4">
+  <div class="flex flex-col justify-between gap-5">
     <slot />
     <div
-      class="flex justify-between border-b border-gray-300 font-mono text-xs sm:text-sm text-gray-400 pb-1"
+      class="flex flex-wrap items-center justify-between gap-2 border-t border-grid pt-2 font-mono text-xs text-ink-muted"
     >
-      <p>
-        @{{ $t("info.url") }}:~/<span class="text-blue-400 font-medium">{{ paneName }}</span>
+      <p class="text-ink-muted">
+        @{{ assets.domainLabel }}:~/<span class="text-accent">{{ paneName }}</span>
       </p>
-      <div>
+      <div class="text-ink-muted tabular-nums">
         <slot name="right-info" />
       </div>
     </div>
@@ -15,7 +15,9 @@
 </template>
 
 <script setup lang="ts">
-defineProps({
-  paneName: String,
-});
+defineProps<{
+  paneName?: string;
+}>();
+
+const { assets } = usePersonaContent();
 </script>

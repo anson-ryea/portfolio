@@ -1,0 +1,14 @@
+{
+  "locale": "sv",
+  "persona": "anson",
+  "order": 3,
+  "kind": "photo",
+  "aspect": "portrait",
+  "caption": "Island",
+  "alt": "Fortfarande den bästa platsen jag någonsin har besökt.",
+  "pathToImage": "/anson/board/3.webp",
+  "x": 72,
+  "y": 4,
+  "w": 24,
+  "z": 4
+}

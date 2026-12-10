@@ -1,17 +1,18 @@
 <template>
-  <div class="max-md:space-y-2 md:flex md:divide-x md:divide-gray-300 md:divide-dashed">
-    <div class="flex flex-col max-md:space-y-2 md:justify-between md:w-36 lg:w-48 xl:w-64 md:pr-4">
-      <div class="max-md:flex text-balance">
-        <span class="font-mono text-xs text-gray-600"
-          >{{ startDateString }} ~ {{ endDateString }}</span
-        >
-        <span class="font-mono text-xs text-gray-600 md:hidden">&nbsp;·&nbsp;</span>
-        <p class="max-md:text-xs font-mono text-black">
+  <div class="group flex flex-col gap-5 md:flex-row md:gap-0 md:divide-x md:divide-grid">
+    <!-- Left Timeline Column -->
+    <div class="flex flex-col gap-3 md:w-44 md:shrink-0 md:justify-between md:pr-6 lg:w-48">
+      <div class="space-y-0.5 text-balance">
+        <span class="block font-mono text-xs text-ink-muted">
+          {{ startDateString }} ~ {{ endDateString }}
+        </span>
+        <p class="text-xs font-normal text-ink">
           {{ education.location }}
         </p>
       </div>
+
       <div class="flex flex-wrap gap-1">
-        <TagText v-if="isPresent" class="bg-blue-100! text-blue-950!">
+        <TagText v-if="isPresent" class="border-grid-strong! bg-elevated! text-ink! capitalize">
           {{ $t("dictionary.present") }}
         </TagText>
         <TagText v-for="tag in education.tags" :key="tag">
@@ -19,94 +20,105 @@
         </TagText>
       </div>
     </div>
-    <div class="md:pl-4 space-y-4 flex-1">
-      <div class="space-y-2">
-        <div class="flex items-center gap-2">
-          <div class="rounded-full bg-gray-100 p-2 w-fit">
-            <NuxtImg
-              :src="education.pathToLogo"
-              :alt="education.school + $t('dictionary.logoAlt')"
-              class="h-12 w-12"
-              width="48"
-            />
-          </div>
+
+    <!-- Right Content Column -->
+    <div class="flex-1 space-y-5 md:pl-7">
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center gap-4">
+          <img
+            v-if="isSvgLogo"
+            :src="education.pathToLogo"
+            :alt="education.school + $t('dictionary.logoAlt')"
+            width="40"
+            height="40"
+            loading="lazy"
+            decoding="async"
+            class="h-10 w-10 object-contain opacity-80 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0"
+          />
+          <NuxtImg
+            v-else
+            :src="education.pathToLogo"
+            :alt="education.school + $t('dictionary.logoAlt')"
+            preset="logo"
+            width="40"
+            height="40"
+            densities="x1 x2"
+            loading="lazy"
+            decoding="async"
+            class="h-10 w-10 object-contain opacity-80 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0"
+          />
+
           <div
             v-if="education.gpa"
-            class="rounded-lg bg-gray-100 p-2 overflow-hidden h-16 w-24 space-y-1"
+            class="flex h-11 min-w-24 flex-col justify-between rounded-xs border border-grid bg-canvas/50 px-2.5 py-1.5"
           >
-            <div class="flex justify-between items-start">
-              <div class="h-1 w-1 bg-blue-600 rounded-full" />
-              <span class="text-center text-2xs font-mono text-blue-600 uppercase">{{
-                $t("about.education.gpa")
-              }}</span>
-            </div>
-            <span class="block text-center font-serif text-2xl">
+            <span class="text-2xs tracking-wide text-ink-muted uppercase">
+              {{ $t("about.education.gpa") }}
+            </span>
+            <span class="block font-mono text-sm leading-none font-normal text-ink tabular-nums">
               {{ education.gpa
-              }}<span class="text-xs text-gray-600">/{{ education.maxGpa.toFixed(1) }}</span>
+              }}<span class="text-xs text-ink-muted">/{{ education.maxGpa.toFixed(1) }}</span>
             </span>
           </div>
         </div>
-        <div>
-          <h3 class="entry-title font-medium">
+
+        <div class="space-y-0.5">
+          <h3 class="entry-title">
             {{ education.degree }}
           </h3>
-          <p>{{ education.school }}</p>
+          <p class="text-sm text-ink-muted">
+            {{ education.school }}
+          </p>
         </div>
-        <p v-if="education.description" class="text-gray-600 font-serif">
+
+        <p
+          v-if="education.description"
+          class="font-serif text-sm leading-relaxed text-ink-secondary sm:text-base"
+        >
           {{ education.description }}
         </p>
-        <ul class="text-gray-600 list-disc list-inside font-serif">
+
+        <ul
+          v-if="education.highlights?.length"
+          class="list-inside list-disc space-y-1 font-serif text-sm leading-relaxed text-ink-secondary sm:text-base"
+        >
           <li v-for="highlight in education.highlights" :key="highlight">
             {{ highlight }}
           </li>
         </ul>
       </div>
-      <div v-if="education.scholarships" class="relative group">
-        <div
-          class="absolute w-full h-full bg-stone-100 rounded group-hover:-translate-x-2 group-hover:-translate-y-2 transition invisible group-hover:visible [@media(hover:none)]:visible [@media(hover:none)]:-translate-x-2 [@media(hover:none)]:-translate-y-2"
-        />
-        <div
-          class="absolute w-full h-full bg-stone-100 rounded group-hover:translate-x-2 group-hover:translate-y-2 transition invisible group-hover:visible [@media(hover:none)]:visible [@media(hover:none)]:translate-x-2 [@media(hover:none)]:translate-y-2"
-        />
-        <div
-          class="relative bg-stone-50 rounded border border-gray-300 from-blue-100/20 bg-linear-to-b overflow-hidden group-hover:shadow-lg transition group-hover:border-yellow-700"
-        >
-          <div
-            class="absolute bg-[url('/bg/geometric.svg')] mask-b-to-20% w-full h-full top-0 left-0 group-hover:scale-102 transition [@media(hover:none)]:scale-102"
-          />
-          <div class="relative space-y-2 p-4 z-10">
-            <h4 class="group-title font-sans text-yellow-700 capitalize font-medium">
-              {{ $t("about.education.scholarships") }}
-              <em class="text-gray-400 font-serif font-light tracking-wide">
-                {{ scholarshipsCountString }}
-              </em>
-            </h4>
-            <ul
-              class="text-gray-600 list-inside font-serif divide-y divide-gray-300 group-hover:divide-yellow-700 transition [@media(hover:none)]:divide-yellow-700"
-            >
+
+      <!-- Flat Hairline Scholarships Table -->
+      <div v-if="education.scholarships?.length" class="border-t border-grid pt-4">
+        <div class="mb-2 flex items-baseline justify-between gap-2">
+          <h4 class="text-xs font-medium text-ink capitalize">
+            {{ $t("about.education.scholarships") }}
+          </h4>
+          <span class="font-mono text-xs text-ink-muted tabular-nums">
+            {{ scholarshipsCountString }}
+          </span>
+        </div>
+
+        <ul class="divide-y divide-grid/80 font-serif text-sm text-ink-secondary">
+          <li
+            v-for="year in scholarshipsGroupByYear?.keys()"
+            :key="year"
+            class="flex divide-x divide-grid/80"
+          >
+            <span class="w-14 shrink-0 py-1.5 pr-3 font-mono text-xs text-ink-muted tabular-nums">
+              {{ year }}
+            </span>
+            <ul class="flex-1 divide-y divide-grid/50 pl-4">
               <li
-                v-for="year in scholarshipsGroupByYear?.keys()"
-                :key="year"
-                class="flex divide-x divide-dashed divide-gray-300 group-hover:divide-yellow-700 transition [@media(hover:none)]:divide-yellow-700"
+                v-for="scholarship in scholarshipsGroupByYear?.get(year)"
+                :key="scholarship.name"
+                class="py-1.5 text-ink-secondary"
               >
-                <span
-                  class="pr-4 py-2 font-mono text-gray-400 group-hover:text-yellow-700 transition [@media(hover:none)]:text-yellow-700"
-                >
-                  {{ year }}
-                </span>
-                <ul class="flex-1 divide-y divide-gray-300 pl-4">
-                  <li
-                    v-for="scholarship in scholarshipsGroupByYear?.get(year)"
-                    :key="scholarship.name"
-                    class="py-2"
-                  >
-                    {{ scholarship.name }}
-                  </li>
-                </ul>
+                {{ scholarship.name }}
               </li>
             </ul>
-          </div>
-        </div>
+          </li>
+        </ul>
       </div>
     </div>
   </div>
@@ -122,6 +134,8 @@ const props = defineProps<{
 }>();
 
 const { education } = toRefs(props);
+
+const isSvgLogo = computed(() => education.value.pathToLogo?.toLowerCase().endsWith(".svg"));
 
 const isPresent = computed(() => {
   const currentDate = new Date();
@@ -148,7 +162,7 @@ const endDateString = computed(() => {
 });
 
 const scholarshipsCountString = computed(() => {
-  return education.value.scholarships.length.toLocaleString("en-US", {
+  return (education.value.scholarships?.length ?? 0).toLocaleString("en-US", {
     minimumIntegerDigits: 2,
     useGrouping: false,
   });

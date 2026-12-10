@@ -1,53 +1,85 @@
 <template>
   <div
-    class="border border-gray-300 rounded-t bg-gray-100/60 backdrop-blur-sm shadow px-2 py-2 space-y-1 font-medium font-mono text-sm text-gray-600"
-    name="fade"
+    class="border-t border-x border-grid bg-surface/95 px-4 py-3 text-sm text-ink-secondary backdrop-blur-md sm:px-6"
   >
-    <NuxtLink
-      key="email"
-      :to="`mailto:${$t('info.emailAddress')}`"
-      external
-      class="flex items-center gap-2 col-span-1 w-full justify-center btn-light px-2 py-1"
-    >
-      {{ $t("info.emailAddress") }}
-      <Icon name="solar:plain-2-broken" class="h-4 w-4 bg-gray-600 pointer-events-none" />
-    </NuxtLink>
-    <NuxtLink
-      key="email"
-      :to="`mailto:${$t('info.academicEmailAddress')}`"
-      external
-      class="flex items-center gap-2 col-span-1 w-full justify-center btn-light px-2 py-1"
-    >
-      {{ $t("info.academicEmailAddress") }}
-      <Icon
-        name="solar:square-academic-cap-2-broken"
-        class="h-4 w-4 bg-gray-600 pointer-events-none"
-      />
-    </NuxtLink>
-    <div class="grid grid-cols-3 gap-1">
-      <NuxtLink
-        :to="$t('info.orcidUrl')"
-        external
-        class="flex items-center col-span-1 w-full btn-light justify-center px-2 py-1"
-      >
-        <Icon name="simple-icons:orcid" class="h-4 w-4 bg-gray-600 pointer-events-none" />
-      </NuxtLink>
-      <NuxtLink
-        :to="$t('info.githubUrl')"
-        external
-        class="flex items-center col-span-1 w-full btn-light justify-center px-2 py-1"
-      >
-        <Icon name="simple-icons:github" class="h-4 w-4 bg-gray-600 pointer-events-none" />
-      </NuxtLink>
-      <NuxtLink
-        :to="$t('info.linkedinUrl')"
-        external
-        class="flex items-center col-span-1 w-full btn-light justify-center px-2 py-1"
-      >
-        <Icon name="simple-icons:linkedin" class="h-4 w-4 bg-gray-600 pointer-events-none" />
-      </NuxtLink>
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex flex-wrap items-center gap-2">
+        <NuxtLink
+          :to="`mailto:${pt('info.emailAddress')}`"
+          external
+          class="btn-primary px-3 py-1.5"
+        >
+          <span>{{ pt("info.emailAddress") }}</span>
+          <Icon name="solar:plain-linear" class="size-3.5 opacity-85" />
+        </NuxtLink>
+
+        <NuxtLink
+          :to="`mailto:${pt('info.academicEmailAddress')}`"
+          external
+          class="btn-secondary px-3 py-1.5"
+        >
+          <span>{{ pt("info.academicEmailAddress") }}</span>
+          <Icon name="solar:square-academic-cap-2-linear" class="size-3.5 text-ink-muted" />
+        </NuxtLink>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <NuxtLink
+          :to="pt('info.githubUrl')"
+          external
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub"
+          class="btn-secondary size-8 justify-center p-0 text-ink-muted hover:text-ink"
+        >
+          <Icon name="simple-icons:github" class="size-3.5" />
+        </NuxtLink>
+        <NuxtLink
+          :to="pt('info.linkedinUrl')"
+          external
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+          class="btn-secondary size-8 justify-center p-0 text-ink-muted hover:text-ink"
+        >
+          <Icon name="simple-icons:linkedin" class="size-3.5" />
+        </NuxtLink>
+        <NuxtLink
+          :to="pt('info.orcidUrl')"
+          external
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="ORCID"
+          class="btn-secondary size-8 justify-center p-0 text-ink-muted hover:text-ink"
+        >
+          <Icon name="simple-icons:orcid" class="size-3.5" />
+        </NuxtLink>
+        <NuxtLink
+          :to="pt('info.instagramUrl')"
+          external
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram"
+          class="btn-secondary size-8 justify-center p-0 text-ink-muted hover:text-ink"
+        >
+          <Icon name="simple-icons:instagram" class="size-3.5" />
+        </NuxtLink>
+
+        <NuxtLink
+          :to="pt('info.cvUrl')"
+          external
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-secondary h-8 px-3 py-0 uppercase sm:hidden"
+        >
+          <span>{{ $t("nav.cv") }}</span>
+          <Icon name="solar:import-linear" class="size-3.5 text-ink-muted" />
+        </NuxtLink>
+      </div>
     </div>
   </div>
 </template>
 
-<script lang="ts" setup></script>
+<script lang="ts" setup>
+const { pt } = usePersonaContent();
+</script>

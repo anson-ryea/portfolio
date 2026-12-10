@@ -1,122 +1,195 @@
 <template>
-  <motion.div :initial="{ opacity: 0, scale: 0 }" :animate="{ opacity: 1, scale: 1 }">
-    <transition name="slide-up">
-      <component :is="currentExpandedComponent" v-show="currentExpandedComponent" />
-    </transition>
-    <div
-      class="flex items-center max-md:justify-between md:space-x-8 border border-gray-300 rounded bg-gray-100/60 backdrop-blur-sm shadow px-4 font-medium text-sm font-mono text-gray-600 py-1 h-8"
-      :class="{ 'border-t-0! rounded-t-none!': isExpanded.contact || isExpanded.locale }"
-    >
-      <NuxtLinkLocale to="/" :aria-label="$t('nav.home')" class="max-md:min-w-fit">
-        <NuxtImg
-          src="/favicon.svg"
-          alt="Logo"
-          class="h-10 w-10 items-center hover:invert transition"
-        />
-      </NuxtLinkLocale>
-      <div class="flex flex-col items-center">
-        <NuxtLinkLocale to="/" class="capitalize">
-          {{ $t("nav.home") }}
-        </NuxtLinkLocale>
-        <transition name="slide-up">
-          <div
-            v-show="currentRouteName?.toString().startsWith('index')"
-            class="h-0.5 w-4 bg-blue-600 rounded"
-          />
-        </transition>
-      </div>
-      <div class="flex flex-col items-center">
-        <NuxtLinkLocale to="/about" class="capitalize">
-          {{ $t("nav.about") }}
-        </NuxtLinkLocale>
-        <transition name="slide-up">
-          <div
-            v-show="currentRouteName?.toString().startsWith('about')"
-            class="h-0.5 w-4 bg-blue-600 rounded"
-          />
-        </transition>
-      </div>
-      <button
-        class="flex flex-col items-center"
-        :aria-expanded="isExpanded.contact"
-        @click="toggleContact"
+  <div ref="navRoot">
+    <nav aria-label="Primary navigation">
+      <Transition name="drawer">
+        <div v-if="currentExpandedComponent">
+          <component :is="currentExpandedComponent" />
+        </div>
+      </Transition>
+
+      <div
+        class="relative flex items-center justify-between border-t border-x border-grid bg-surface/95 px-4 py-2 text-sm text-ink-secondary backdrop-blur-md transition-colors duration-200 sm:px-6"
       >
-        <span class="capitalize">{{ $t("nav.contact") }}</span>
-        <transition name="slide-up">
-          <div v-show="isExpanded.contact" class="h-0.5 w-4 bg-blue-600 rounded" />
-        </transition>
-      </button>
-      <div class="flex flex-col items-center">
-        <NuxtLink
-          to="https://2t0fcvq2h12wbdah.public.blob.vercel-storage.com/cv/resume.pdf"
-          external
-          class="flex items-center gap-1 uppercase"
-        >
-          {{ $t("nav.cv") }}
-          <Icon name="solar:import-broken" class="h-4 w-4 bg-gray-600" />
-        </NuxtLink>
+        <GridCornerDots :top="true" :bottom="false" variant="muted" />
+
+        <!-- Left: single-letter A + primary route links -->
+        <div class="flex items-center gap-1 sm:gap-2">
+          <NuxtLinkLocale
+            to="/"
+            :aria-label="$t('nav.home')"
+            class="flex size-7 shrink-0 touch-manipulation items-center justify-center rounded-xs select-none transition hover:bg-elevated"
+            @mousedown="if ($event.detail > 1) $event.preventDefault();"
+            @click="handleSignatureClick"
+          >
+            <span
+              class="favicon-mask inline-block size-4.5 transition-colors duration-200"
+              :class="personaStore.isAudrye ? 'bg-accent' : 'bg-ink'"
+              aria-hidden="true"
+            />
+          </NuxtLinkLocale>
+
+          <div class="mx-1 h-3.5 w-px shrink-0 bg-grid" aria-hidden="true" />
+
+          <NuxtLinkLocale
+            to="/"
+            class="rounded-xs px-2 py-1 capitalize transition hover:bg-elevated hover:text-ink"
+            :class="{ 'bg-elevated text-ink': isHomeRoute }"
+          >
+            {{ $t("nav.home") }}
+          </NuxtLinkLocale>
+
+          <NuxtLinkLocale
+            to="/about"
+            class="rounded-xs px-2 py-1 capitalize transition hover:bg-elevated hover:text-ink"
+            :class="{ 'bg-elevated text-ink': isAboutRoute }"
+          >
+            {{ $t("nav.about") }}
+          </NuxtLinkLocale>
+
+          <button
+            type="button"
+            class="rounded-xs px-2 py-1 capitalize transition hover:bg-elevated hover:text-ink"
+            :class="{ 'bg-elevated text-ink': isExpanded.contact }"
+            :aria-expanded="isExpanded.contact"
+            @click="togglePanel('contact')"
+          >
+            {{ $t("nav.contact") }}
+          </button>
+
+          <NuxtLink
+            :to="pt('info.cvUrl')"
+            external
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden items-center gap-1 rounded-xs px-2 py-1 uppercase transition hover:bg-elevated hover:text-ink sm:inline-flex"
+          >
+            <span>{{ $t("nav.cv") }}</span>
+            <Icon name="solar:import-linear" class="size-3.5 text-ink-muted" />
+          </NuxtLink>
+        </div>
+
+        <!-- Right: quiet locale & Light/Dark theme toggle -->
+        <div class="flex shrink-0 items-center gap-1">
+          <button
+            type="button"
+            class="flex h-7 items-center gap-1 rounded-xs px-2 font-mono text-xs uppercase transition hover:bg-elevated hover:text-ink"
+            :class="{ 'bg-elevated text-ink': isExpanded.locale }"
+            :aria-expanded="isExpanded.locale"
+            :title="$t('nav.switchLanguage')"
+            :aria-label="$t('nav.switchLanguage')"
+            @click="togglePanel('locale')"
+          >
+            <Icon name="solar:globe-linear" class="size-3.5 text-ink-muted" />
+            <span>{{ locale }}</span>
+          </button>
+
+          <button
+            type="button"
+            class="flex size-7 items-center justify-center rounded-xs text-ink-muted transition hover:bg-elevated hover:text-ink"
+            :title="$t('nav.toggleTheme')"
+            :aria-label="$t('nav.toggleTheme')"
+            @click="themeStore.toggleTheme()"
+          >
+            <ClientOnly>
+              <Icon
+                :name="themeStore.isDark ? 'solar:sun-2-linear' : 'solar:moon-linear'"
+                class="size-3.5"
+              />
+              <template #fallback>
+                <Icon name="solar:moon-linear" class="size-3.5" />
+              </template>
+            </ClientOnly>
+          </button>
+        </div>
       </div>
-      <button
-        class="flex flex-col items-center gap-0.5"
-        :aria-expanded="isExpanded.locale"
-        title="Change language"
-        @click="toggleLocale"
-      >
-        <Icon name="solar:earth-line-duotone" class="h-4 w-4 bg-gray-600" />
-        <transition name="slide-up">
-          <div v-show="isExpanded.locale" class="h-0.5 w-4 bg-blue-600 rounded" />
-        </transition>
-      </button>
-    </div>
-  </motion.div>
+    </nav>
+  </div>
 </template>
 
 <script setup lang="ts">
-import { motion } from "motion-v";
-
 const route = useRoute();
-const currentRouteName = computed(() => route.name);
-
 const { locale } = useI18n();
+const { pt, personaStore, themeStore } = usePersonaContent();
 
-const isExpanded: Record<string, boolean> = reactive({
+const navRoot = ref<HTMLElement | null>(null);
+
+const isHomeRoute = computed(() => Boolean(route.name?.toString().startsWith("index")));
+const isAboutRoute = computed(() => Boolean(route.name?.toString().startsWith("about")));
+
+const isExpanded = reactive({
   contact: false,
   locale: false,
 });
 
 function contractAll() {
-  for (const key in isExpanded) {
-    isExpanded[key] = false;
-  }
+  isExpanded.contact = false;
+  isExpanded.locale = false;
 }
 
-function toggleContact() {
-  if (!isExpanded.contact) {
-    contractAll();
-  }
-  isExpanded.contact = !isExpanded.contact;
-}
-
-function toggleLocale() {
-  if (!isExpanded.locale) {
-    contractAll();
-  }
-  isExpanded.locale = !isExpanded.locale;
+function togglePanel(panel: "contact" | "locale") {
+  const next = !isExpanded[panel];
+  contractAll();
+  isExpanded[panel] = next;
 }
 
 const NavBarContact = resolveComponent("NavBarContact");
 const NavBarLocale = resolveComponent("NavBarLocale");
 
 const currentExpandedComponent = computed(() => {
-  if (isExpanded.contact) {
-    return NavBarContact;
-  } else if (isExpanded.locale) {
-    return NavBarLocale;
-  }
+  if (isExpanded.contact) return NavBarContact;
+  if (isExpanded.locale) return NavBarLocale;
   return null;
 });
 
-watch(locale, async () => {
+let sigClicks = 0;
+let sigResetTimer: ReturnType<typeof setTimeout> | null = null;
+
+function handleSignatureClick() {
+  sigClicks += 1;
+  if (sigResetTimer) clearTimeout(sigResetTimer);
+  sigResetTimer = setTimeout(() => {
+    sigClicks = 0;
+  }, 850);
+
+  if (sigClicks >= 3) {
+    sigClicks = 0;
+    personaStore.togglePersona();
+  }
+}
+
+function handleDocumentClick(event: MouseEvent) {
+  if (!isExpanded.contact && !isExpanded.locale) return;
+  const target = event.target as Node | null;
+  if (navRoot.value && target && !navRoot.value.contains(target)) {
+    contractAll();
+  }
+}
+
+function handleEscape(event: KeyboardEvent) {
+  if (event.key === "Escape") {
+    contractAll();
+  }
+}
+
+watch(
+  () => route.fullPath,
+  () => {
+    contractAll();
+  },
+);
+
+watch(locale, () => {
   contractAll();
+});
+
+onMounted(() => {
+  document.addEventListener("click", handleDocumentClick);
+  window.addEventListener("keydown", handleEscape);
+});
+
+onUnmounted(() => {
+  document.removeEventListener("click", handleDocumentClick);
+  window.removeEventListener("keydown", handleEscape);
+  if (sigResetTimer) clearTimeout(sigResetTimer);
 });
 </script>

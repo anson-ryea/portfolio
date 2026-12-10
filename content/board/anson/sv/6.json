@@ -1,0 +1,14 @@
+{
+  "locale": "sv",
+  "persona": "anson",
+  "order": 6,
+  "kind": "photo",
+  "aspect": "landscape",
+  "caption": "Salford, UK",
+  "alt": "Media City-bron i Manchester.",
+  "pathToImage": "/anson/board/6.webp",
+  "x": 64,
+  "y": 56,
+  "w": 21,
+  "z": 5
+}

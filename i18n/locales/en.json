@@ -1,80 +1,122 @@
 {
   "nuxtSiteConfig": {
-    "name": "@:info.name",
-    "description": "Anson is a dedicated BSc Computer Science student at the Chinese University of Hong Kong, with a passion for delivering exceptional user experience (UX) design. Driven by a strong interest in software engineering and UX design, he is committed to creating innovative and user-centric solutions. Currently, he is open to new opportunities to apply his skills and contribute to impactful projects."
+    "name": "@:info.anson.name",
+    "description": "Anson is a dedicated BSc Computer Science student at the Chinese University of Hong Kong, with a passion for Programming Languages, Type Systems, and thoughtful interface design."
   },
   "info": {
-    "role": "Computer Science Student / UI Designer",
-    "firstName": "Anson",
-    "middleName": "Cheuk-nam",
-    "lastName": "Ng",
-    "name": "@:info.firstName @:info.lastName",
-    "fullName": "@:info.firstName @:info.middleName @:info.lastName",
-    "emailAddress": "hej{'@'}an5on.com",
     "academicEmailAddress": "anson.c{'@'}link.cuhk.edu.hk",
-    "url": "an5on.com",
     "githubUrl": "https://github.com/anson-ryea",
     "instagramUrl": "https://www.instagram.com/anson_ryea/",
     "linkedinUrl": "https://www.linkedin.com/in/an5on/",
-    "orcidUrl": "https://orcid.org/0009-0006-1931-6912"
+    "orcidUrl": "https://orcid.org/0009-0006-1931-6912",
+    "cvUrl": "https://2t0fcvq2h12wbdah.public.blob.vercel-storage.com/cv/resume.pdf",
+    "anson": {
+      "firstName": "Anson",
+      "middleName": "Cheuk-nam",
+      "lastName": "Ng",
+      "name": "@:info.anson.firstName @:info.anson.lastName",
+      "fullName": "@:info.anson.firstName @:info.anson.middleName @:info.anson.lastName",
+      "emailAddress": "hej{'@'}an5on.com",
+      "url": "an5on.com"
+    },
+    "audrye": {
+      "firstName": "Audrye",
+      "lastName": "Ng",
+      "name": "@:info.audrye.firstName @:info.audrye.lastName",
+      "fullName": "@:info.audrye.firstName @:info.audrye.lastName",
+      "emailAddress": "audrye{'@'}an5on.com",
+      "url": "audrye"
+    }
   },
   "nav": {
     "home": "home",
     "about": "about",
     "contact": "contact",
-    "cv": "cv"
+    "cv": "cv",
+    "toggleTheme": "Toggle light or dark mode",
+    "switchLanguage": "Change language"
+  },
+  "mirror": {
+    "placeholderHint": "Photo slot"
   },
   "locales": {
     "en": "english",
     "sv": "swedish"
   },
   "index": {
-    "hero": {
-      "alt": "A photo of myself walking in a bamboo forest in Kyoto, Japan."
-    },
     "greeting": {
-      "title": "Hello, I'm @:info.firstName{'.'}",
-      "description": "Nothing more than an ordinary human.",
       "intro": {
         "label": "intro"
       }
     },
-    "portrait": {
-      "label": "portrait",
-      "alt": "A recent random photo taken at gym.",
-      "caption": "This is Me!"
-    },
-    "polaroids": "polaroids",
+    "boardLabel": "board",
+    "boardReset": "reset board",
+    "boardCloseNote": "click to close",
     "currentStatus": {
       "label": "current-status",
-      "title": "Current Status",
-      "description": "What am I doing currently?"
+      "title": "Current Status"
+    },
+    "anson": {
+      "hero": {
+        "alt": "A photo of myself in Shanghai, China."
+      },
+      "greeting": {
+        "title": "Hello, I'm @:info.anson.firstName{'.'}",
+        "description": "Nothing more than an ordinary human."
+      },
+      "currentStatus": {
+        "description": "What am I doing currently?"
+      }
+    },
+    "audrye": {
+      "hero": {
+        "alt": "Cherry blossoms in Gothenburg, Sweden."
+      },
+      "greeting": {
+        "title": "Hello, I'm @:info.audrye.firstName{'.'}",
+        "description": "Nothing more than an ordinary human."
+      },
+      "currentStatus": {
+        "description": "What Audrye is currently working on."
+      }
     }
   },
   "about": {
-    "title": "About me",
-    "description": "I am a computer science student with a fervent passion for Type Systems and Programming Languages.",
-    "biography": "biography",
     "education": {
       "label": "education",
       "scholarships": "scholarships",
       "gpa": "gpa"
     },
-    "experiences": "experiences"
+    "experiences": "experiences",
+    "anson": {
+      "title": "About me",
+      "description": "I am a computer science student with a fervent passion for Type Systems and Programming Languages."
+    },
+    "audrye": {
+      "title": "About Audrye",
+      "description": "I am a computer science student with a fervent passion for Type Systems and Programming Languages."
+    }
   },
   "footer": {
     "contact": {
-      "title": "Get in touch",
-      "description": "Send me an email."
+      "title": "Get in touch"
     },
     "version": {
-      "majorLabel": "iteration",
-      "patchLabel": "patch"
+      "buildLabel": "build"
     },
     "copyright": {
       "description": "All rights reserved ©",
-      "madeWith": "Made with",
-      "credit": "Designed and engineered by @:info.name"
+      "madeWith": "Made with"
+    },
+    "anson": {
+      "contact": {
+        "description": "Always happy to chat."
+      }
+    },
+    "audrye": {
+      "contact": {
+        "description": "Say hi about anything!"
+      }
     }
   },
   "dictionary": {
