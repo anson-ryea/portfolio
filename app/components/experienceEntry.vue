@@ -23,11 +23,27 @@
 
     <!-- Right Content Column -->
     <div class="flex-1 space-y-2.5 md:pl-7">
-      <NuxtImg
+      <img
+        v-if="isSvgLogo"
         :src="experience.pathToLogo"
         :alt="experience.company + $t('dictionary.logoAlt')"
+        width="40"
+        height="40"
+        loading="lazy"
+        decoding="async"
         class="h-10 w-10 object-contain opacity-80 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0"
-        width="48"
+      />
+      <NuxtImg
+        v-else
+        :src="experience.pathToLogo"
+        :alt="experience.company + $t('dictionary.logoAlt')"
+        preset="logo"
+        width="40"
+        height="40"
+        densities="x1 x2"
+        loading="lazy"
+        decoding="async"
+        class="h-10 w-10 object-contain opacity-80 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0"
       />
 
       <div class="space-y-0.5">
@@ -68,6 +84,8 @@ const props = defineProps<{
 }>();
 
 const { experience } = toRefs(props);
+
+const isSvgLogo = computed(() => experience.value.pathToLogo?.toLowerCase().endsWith(".svg"));
 
 const isPresent = computed(() => {
   const currentDate = new Date();

@@ -19,6 +19,7 @@ const props = withDefaults(
 
 const themeStore = useThemeStore();
 const personaStore = usePersonaStore();
+const $img = useImage();
 
 const containerRef = ref<HTMLDivElement | null>(null);
 const canvasRef = ref<HTMLCanvasElement | null>(null);
@@ -362,7 +363,7 @@ function loadHeroImage(src: string) {
     loadedImg = null;
     scheduleDraw();
   };
-  img.src = src;
+  img.src = $img(src, { width: 256, quality: 60, format: "webp" });
 }
 
 watch(

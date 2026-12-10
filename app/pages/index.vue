@@ -13,15 +13,16 @@
           <PersonaImage
             :src="assets.hero"
             :alt="pt('index.hero.alt')"
-            width="6000"
-            height="4000"
-            sizes="xs:100vw sm:100vw md:1024px lg:1024px"
-            quality="75"
-            preload
+            preset="hero"
+            width="1920"
+            height="1280"
+            sizes="xs:100vw sm:100vw md:100vw lg:960px"
+            :preload="{ fetchPriority: 'high' }"
             loading="eager"
+            decoding="sync"
             fetchpriority="high"
-            :placeholder="[32, 21, 50, 10]"
-            img-class="absolute inset-0 z-0 h-full w-full object-cover object-right saturate-80 transition duration-500 hover:saturate-100"
+            picture-class="absolute inset-0 z-0 block h-full w-full"
+            img-class="h-full w-full object-cover object-right saturate-80 transition duration-500 hover:saturate-100"
             @fallback-change="heroIsFallback = $event"
           />
         </CanvasUiGrid>

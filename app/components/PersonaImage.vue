@@ -1,33 +1,35 @@
 <template>
   <img
-    v-if="!hasError && src && (isAudryeSlot || useNativeFallback)"
+    v-if="!hasError && src && useNativeFallback"
     :key="`native-${src}`"
     ref="nativeImgRef"
     :src="src"
     :alt="alt"
+    :width="width"
+    :height="height"
     :loading="loading"
     :decoding="decoding"
+    :fetchpriority="fetchpriority"
     :draggable="draggable"
-    :class="imgClass"
+    :class="[pictureClass, imgClass]"
     @error="handleNativeError"
   />
-  <NuxtImg
+  <NuxtPicture
     v-else-if="!hasError && src"
     :key="`nuxt-${src}`"
-    ref="imgRef"
     :src="src"
-    :alt="alt"
+    :preset="preset"
+    :format="format"
+    :legacy-format="legacyFormat"
     :width="width"
     :height="height"
     :sizes="sizes"
+    :densities="densities"
     :quality="quality"
+    :fit="fit"
     :preload="preload"
-    :fetchpriority="fetchpriority"
-    :placeholder="placeholder"
-    :loading="loading"
-    :decoding="decoding"
-    :draggable="draggable"
-    :class="imgClass"
+    :class="pictureClass"
+    :img-attrs="pictureImgAttrs"
     @error="handleNuxtError"
   />
   <div
@@ -48,36 +50,48 @@
 </template>
 
 <script setup lang="ts">
+import type { ImgHTMLAttributes } from "vue";
+
 const props = withDefaults(
   defineProps<{
     src?: string;
     alt?: string;
+    preset?: string;
+    format?: string;
+    legacyFormat?: string;
     width?: number | string;
     height?: number | string;
     sizes?: string;
+    densities?: string;
     quality?: number | string;
-    preload?: boolean;
+    fit?: string;
+    preload?: boolean | { fetchPriority: "high" | "low" | "auto" };
     fetchpriority?: "high" | "low" | "auto";
-    placeholder?: boolean | string | number[];
     loading?: "lazy" | "eager";
     decoding?: "async" | "sync" | "auto";
     draggable?: boolean;
+    pictureClass?: string;
     imgClass?: string;
     fallbackClass?: string;
   }>(),
   {
     src: "",
     alt: "",
+    preset: undefined,
+    format: undefined,
+    legacyFormat: "webp",
     width: undefined,
     height: undefined,
     sizes: undefined,
-    quality: 75,
+    densities: undefined,
+    quality: undefined,
+    fit: undefined,
     preload: false,
     fetchpriority: undefined,
-    placeholder: undefined,
     loading: undefined,
     decoding: undefined,
     draggable: undefined,
+    pictureClass: "block h-full w-full",
     imgClass: "",
     fallbackClass: "",
   },
@@ -88,10 +102,17 @@ const emit = defineEmits<{
 }>();
 
 const nativeImgRef = ref<HTMLImageElement | null>(null);
-const imgRef = ref<{ $el?: HTMLImageElement } | HTMLImageElement | null>(null);
 const hasError = ref(false);
 const useNativeFallback = ref(false);
-const isAudryeSlot = computed(() => Boolean(props.src?.startsWith("/audrye/")));
+
+const pictureImgAttrs = computed<ImgHTMLAttributes>(() => ({
+  class: props.imgClass || undefined,
+  alt: props.alt,
+  loading: props.loading,
+  decoding: props.decoding,
+  fetchpriority: props.fetchpriority,
+  draggable: props.draggable,
+}));
 
 function setFallback(value: boolean) {
   hasError.value = value;

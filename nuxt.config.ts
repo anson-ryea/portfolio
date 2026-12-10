@@ -148,6 +148,10 @@ export default defineNuxtConfig({
   },
   image: {
     provider: "ipx",
+    format: ["avif", "webp"],
+    ipx: {
+      maxAge: 60 * 60 * 24 * 30,
+    },
     screens: {
       xs: 375,
       sm: 640,
@@ -155,6 +159,24 @@ export default defineNuxtConfig({
       lg: 1024,
       xl: 1280,
       "2xl": 1536,
+    },
+    presets: {
+      hero: {
+        modifiers: {
+          quality: 85,
+        },
+      },
+      board: {
+        modifiers: {
+          quality: 80,
+        },
+      },
+      logo: {
+        modifiers: {
+          format: "webp",
+          quality: 85,
+        },
+      },
     },
   },
 });

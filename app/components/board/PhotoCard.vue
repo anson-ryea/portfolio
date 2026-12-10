@@ -14,8 +14,10 @@
           <PersonaImage
             :src="item.pathToImage"
             :alt="item.alt || item.caption || ''"
-            width="640"
-            sizes="220px sm:320px md:360px"
+            preset="board"
+            sizes="xs:50vw sm:50vw md:240px"
+            loading="lazy"
+            decoding="async"
             :draggable="false"
             :img-class="
               showNote
@@ -40,13 +42,16 @@
         :class="isDragging ? 'shadow-xl ring-1 ring-accent/50' : ''"
       >
         <PersonaImage
-          v-if="item.pathToImage"
+          v-if="item.pathToImage && hasShownNote"
           :src="item.pathToImage"
           alt=""
-          width="320"
-          sizes="180px sm:240px"
+          preset="board"
+          sizes="xs:50vw sm:50vw md:240px"
+          loading="lazy"
+          decoding="async"
           :draggable="false"
-          img-class="pointer-events-none absolute inset-0 z-0 h-full w-full -scale-x-100 select-none object-cover object-center opacity-15 blur-xs"
+          picture-class="pointer-events-none absolute inset-0 z-0 block h-full w-full"
+          img-class="h-full w-full -scale-x-100 select-none object-cover object-center opacity-15 blur-xs"
           fallback-class="hidden"
         />
 
@@ -87,6 +92,16 @@ const props = withDefaults(
 );
 
 const formattedIndex = computed(() => formatBoardIndex(props.item.order));
+const hasShownNote = ref(props.showNote);
+
+watch(
+  () => props.showNote,
+  (visible) => {
+    if (visible) {
+      hasShownNote.value = true;
+    }
+  },
+);
 
 const aspectClass = computed(() => {
   if (props.item.aspect === "landscape") return "aspect-4/3";
