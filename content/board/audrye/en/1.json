@@ -4,7 +4,7 @@
   "order": 1,
   "kind": "code",
   "eyebrow": "board / scribble.scala",
-  "body": "@main def scribble(): Unit =\n  val s = Option(\"serious work\")\n    .filter(_ => false)\n    .getOrElse(\n      \"random scribbles here.\")\n  println(s)",
+  "body": "@main def scribble(): Unit =\n  val s = Option(\"serious work\")\n    .filter(_ => false)\n    .getOrElse(\n      \"click an image to flip it.\")\n  println(s)",
   "x": 3,
   "y": 4,
   "w": 33,
