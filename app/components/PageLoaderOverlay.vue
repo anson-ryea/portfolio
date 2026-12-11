@@ -126,8 +126,9 @@ function sleep(ms: number) {
   });
 }
 
-function waitForPageLoad(maxMs: number) {
-  if (document.readyState === "complete") {
+function waitForHeroImage(maxMs: number) {
+  const heroImg = document.querySelector<HTMLImageElement>('main img[fetchpriority="high"]');
+  if (!heroImg || (heroImg.complete && heroImg.naturalWidth > 0)) {
     return Promise.resolve();
   }
   return new Promise<void>((resolve) => {
@@ -135,12 +136,17 @@ function waitForPageLoad(maxMs: number) {
     const finish = () => {
       if (settled) return;
       settled = true;
-      window.removeEventListener("load", finish);
+      heroImg.removeEventListener("load", finish);
+      heroImg.removeEventListener("error", finish);
       window.clearTimeout(timer);
       resolve();
     };
     const timer = window.setTimeout(finish, maxMs);
-    window.addEventListener("load", finish, { once: true });
+    heroImg.addEventListener("load", finish, { once: true });
+    heroImg.addEventListener("error", finish, { once: true });
+    if (typeof heroImg.decode === "function") {
+      heroImg.decode().then(finish, () => {});
+    }
   });
 }
 
@@ -194,7 +200,7 @@ function runCircularDitherReveal() {
   syncSize();
 
   const cell = vw < 640 ? 10 : 11;
-  const durationMs = 920;
+  const durationMs = 680;
 
   function drawFrame(progress: number) {
     syncSize();
@@ -316,7 +322,7 @@ function runCircularDitherReveal() {
 }
 
 onMounted(async () => {
-  await Promise.all([sleep(240), waitForFonts(550), waitForPageLoad(650)]);
+  await Promise.all([sleep(120), waitForFonts(800), waitForHeroImage(1200)]);
   if (disposed) return;
 
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {

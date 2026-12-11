@@ -49,35 +49,33 @@
 
             <FooterSection padding-class="px-2 py-2 sm:px-9 sm:py-6">
               <div
+                ref="signatureWrapRef"
                 class="relative z-10 flex touch-manipulation flex-col items-center py-0 select-none sm:py-2"
                 @mousedown="if ($event.detail > 1) $event.preventDefault();"
                 @dblclick.prevent
                 @pointerdown.capture="handleSignaturePointerDown"
                 @pointerup.capture="handleSignaturePointerUp"
               >
-                <ClientOnly>
-                  <CanvasUiGlassObject
-                    class="mx-auto h-24 w-full max-w-lg sm:h-32 md:h-40"
-                    :src="assets.signature"
-                    :y-offset="-0.45"
-                    :scale="4.8"
-                    :depth="0.05"
-                    :tint="assets.glassTint"
-                    :highlight="assets.glassHighlight"
-                    :environment-intensity="assets.glassEnvironmentIntensity"
-                    role="img"
-                    :aria-label="pt('info.firstName') + $t('dictionary.logoAlt')"
+                <LazyCanvasUiGlassObject
+                  v-if="showGlassSignature"
+                  class="mx-auto h-24 w-full max-w-lg sm:h-32 md:h-40"
+                  :src="assets.signature"
+                  :y-offset="-0.45"
+                  :scale="4.8"
+                  :depth="0.05"
+                  :tint="assets.glassTint"
+                  :highlight="assets.glassHighlight"
+                  :environment-intensity="assets.glassEnvironmentIntensity"
+                  role="img"
+                  :aria-label="pt('info.firstName') + $t('dictionary.logoAlt')"
+                />
+                <div v-else class="flex h-24 items-center justify-center sm:h-32 md:h-40">
+                  <SignatureMark
+                    class="h-14 sm:h-20"
+                    :tone="personaStore.isAudrye ? 'accent' : 'ink'"
+                    :label="pt('info.firstName') + $t('dictionary.logoAlt')"
                   />
-                  <template #fallback>
-                    <div class="flex h-24 items-center justify-center sm:h-32 md:h-40">
-                      <SignatureMark
-                        class="h-14 sm:h-20"
-                        :tone="personaStore.isAudrye ? 'accent' : 'ink'"
-                        :label="pt('info.firstName') + $t('dictionary.logoAlt')"
-                      />
-                    </div>
-                  </template>
-                </ClientOnly>
+                </div>
               </div>
             </FooterSection>
 
@@ -128,6 +126,10 @@ const buildNumber = runtimeConfig.public.buildNumber;
 const year = ref(new Date().getFullYear());
 
 const { pt, assets, personaStore } = usePersonaContent();
+
+const signatureWrapRef = ref<HTMLDivElement | null>(null);
+const showGlassSignature = ref(false);
+let signatureObserver: IntersectionObserver | null = null;
 
 const SECRET_WORD = "audrye";
 let keyBuffer = "";
@@ -205,10 +207,30 @@ function handleKeydown(event: KeyboardEvent) {
 
 onMounted(() => {
   window.addEventListener("keydown", handleKeydown);
+
+  const el = signatureWrapRef.value;
+  if (!el || typeof IntersectionObserver === "undefined") {
+    showGlassSignature.value = true;
+    return;
+  }
+
+  signatureObserver = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        showGlassSignature.value = true;
+        signatureObserver?.disconnect();
+        signatureObserver = null;
+      }
+    },
+    { rootMargin: "400px 0px" },
+  );
+  signatureObserver.observe(el);
 });
 
 onUnmounted(() => {
   window.removeEventListener("keydown", handleKeydown);
+  signatureObserver?.disconnect();
+  signatureObserver = null;
   if (bufferResetTimer) clearTimeout(bufferResetTimer);
 });
 </script>
