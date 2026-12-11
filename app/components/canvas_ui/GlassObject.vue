@@ -90,8 +90,8 @@ import {
 } from "vgpu";
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
-import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import type { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
+import type { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { SVGLoader } from "three/addons/loaders/SVGLoader.js";
 import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
 
@@ -1954,10 +1954,22 @@ export function createGlassObject(
   let loadedSrc: string | null = null;
   let loadToken = 0;
 
-  const loader = new GLTFLoader();
-  const draco = new DRACOLoader();
-  draco.setDecoderPath(config.dracoDecoderPath);
-  loader.setDRACOLoader(draco);
+  let gltfLoader: GLTFLoader | null = null;
+  let dracoLoader: DRACOLoader | null = null;
+
+  async function ensureGltfLoader(): Promise<{ loader: GLTFLoader; draco: DRACOLoader }> {
+    if (!gltfLoader || !dracoLoader) {
+      const [{ GLTFLoader: GLTFLoaderCtor }, { DRACOLoader: DRACOLoaderCtor }] = await Promise.all([
+        import("three/addons/loaders/GLTFLoader.js"),
+        import("three/addons/loaders/DRACOLoader.js"),
+      ]);
+      dracoLoader = new DRACOLoaderCtor();
+      dracoLoader.setDecoderPath(config.dracoDecoderPath);
+      gltfLoader = new GLTFLoaderCtor();
+      gltfLoader.setDRACOLoader(dracoLoader);
+    }
+    return { loader: gltfLoader, draco: dracoLoader };
+  }
 
   function disposeGpuMeshes() {
     for (const part of gpuMeshes) part.geo.destroy();
@@ -2134,6 +2146,8 @@ export function createGlassObject(
       if (!kind) throw new Error("Unrecognized asset format");
 
       if (kind === "glb" || kind === "gltf") {
+        const { loader, draco } = await ensureGltfLoader();
+        if (disposed || token !== loadToken) return;
         draco.setDecoderPath(config.dracoDecoderPath);
         const resourcePath = src.slice(0, src.lastIndexOf("/") + 1);
         const data = kind === "glb" ? buffer : new TextDecoder().decode(bytes);
@@ -2491,7 +2505,7 @@ export function createGlassObject(
       (behindTarget as unknown as { destroy?: () => void } | null)?.destroy?.();
       (glassTarget as unknown as { destroy?: () => void } | null)?.destroy?.();
       screen?.dispose();
-      draco.dispose();
+      dracoLoader?.dispose();
       glass.dispose();
     },
   };
