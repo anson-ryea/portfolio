@@ -2,6 +2,12 @@
 import tailwindcss from "@tailwindcss/vite";
 import { wgslVitePlugin } from "vgpu/client";
 
+const htmlCacheHeaders = {
+  "Cache-Control": "public, max-age=0, must-revalidate",
+  "Vercel-CDN-Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+  Vary: "Host",
+};
+
 function getBuildNumber(date = new Date()): string {
   const parts = Object.fromEntries(
     new Intl.DateTimeFormat("en-GB", {
@@ -126,6 +132,12 @@ export default defineNuxtConfig({
   vite: {
     plugins: [tailwindcss(), wgslVitePlugin()],
   },
+  routeRules: {
+    "/": { headers: htmlCacheHeaders },
+    "/about": { headers: htmlCacheHeaders },
+    "/sv": { headers: htmlCacheHeaders },
+    "/sv/about": { headers: htmlCacheHeaders },
+  },
   fonts: {
     families: [
       {
@@ -153,6 +165,7 @@ export default defineNuxtConfig({
   },
   i18n: {
     defaultLocale: "en",
+    detectBrowserLanguage: false,
     locales: [
       { code: "en", name: "english", file: "en.json" },
       { code: "sv", name: "svenska", file: "sv.json" },
