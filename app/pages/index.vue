@@ -179,6 +179,15 @@ const heroIsFallback = ref(false);
 defineOgImage("NuxtSeo.takumi");
 useHead({
   title: () => capitalizeFirstLetter(t("nav.home")),
+  link: [
+    {
+      rel: "preload",
+      as: "font",
+      type: "font/woff2",
+      crossorigin: "anonymous",
+      href: "/fonts/fraunces-italic.woff2",
+    },
+  ],
 });
 
 const { data: presentExperiences } = await useLazyAsyncData(

@@ -60,6 +60,13 @@ export default defineNuxtConfig({
           href: "/apple-touch-icon.png",
         },
         { rel: "manifest", href: "/site.webmanifest" },
+        {
+          rel: "preload",
+          as: "font",
+          type: "font/woff2",
+          crossorigin: "anonymous",
+          href: "/fonts/dm-sans.woff2",
+        },
       ],
       meta: [
         {
