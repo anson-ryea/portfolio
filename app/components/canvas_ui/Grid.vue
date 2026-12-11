@@ -820,6 +820,7 @@ const native = ref(false);
 
 let instance: GridInstance | null = null;
 let disposed = false;
+let initCancel: (() => void) | null = null;
 
 async function fallbackToDom() {
   if (disposed || !native.value) return;
@@ -841,7 +842,8 @@ async function fallbackToDom() {
   }
 }
 
-onMounted(async () => {
+async function initGrid() {
+  if (disposed) return;
   native.value = supportsHtmlInCanvas();
   await nextTick();
   if (disposed) return;
@@ -861,10 +863,32 @@ onMounted(async () => {
       await fallbackToDom();
     }
   }
+}
+
+onMounted(() => {
+  // Yield WebGL2 shader compilation out of the initial Vue hydration task
+  if (typeof window.requestIdleCallback === "function") {
+    const idleId = window.requestIdleCallback(
+      () => {
+        initCancel = null;
+        void initGrid();
+      },
+      { timeout: 250 },
+    );
+    initCancel = () => window.cancelIdleCallback(idleId);
+  } else {
+    const timer = window.setTimeout(() => {
+      initCancel = null;
+      void initGrid();
+    }, 0);
+    initCancel = () => window.clearTimeout(timer);
+  }
 });
 
 onBeforeUnmount(() => {
   disposed = true;
+  initCancel?.();
+  initCancel = null;
   instance?.destroy();
   instance = null;
 });

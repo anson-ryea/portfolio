@@ -77,22 +77,6 @@ function hash2d(x: number, y: number) {
   return ((n ^ (n >>> 16)) >>> 0) / 4294967295;
 }
 
-function parseHexColor(hex: string): [number, number, number] {
-  const clean = hex.trim().replace("#", "");
-  if (clean.length === 3) {
-    return [
-      Number.parseInt(clean[0]! + clean[0]!, 16),
-      Number.parseInt(clean[1]! + clean[1]!, 16),
-      Number.parseInt(clean[2]! + clean[2]!, 16),
-    ];
-  }
-  return [
-    Number.parseInt(clean.slice(0, 2), 16) || 239,
-    Number.parseInt(clean.slice(2, 4), 16) || 238,
-    Number.parseInt(clean.slice(4, 6), 16) || 233,
-  ];
-}
-
 function pickGlyph(col: number, row: number, density: number, isAudrye: boolean): string {
   const h = hash2d(col + 19, row + 73);
   const lower = isAudrye ? AUDRYE_LOWER : ANSON_LOWER;
@@ -157,6 +141,50 @@ function waitForFonts(maxMs: number) {
   return Promise.race([document.fonts.ready.then(() => undefined), sleep(maxMs)]);
 }
 
+const GLYPH_POOL = {
+  anson: Array.from(
+    new Set([...SPARSE_SYMBOLS, ...MID_SYMBOLS, ...DENSE_SYMBOLS, ...ANSON_LOWER, ...ANSON_UPPER]),
+  ),
+  audrye: Array.from(
+    new Set([
+      ...SPARSE_SYMBOLS,
+      ...MID_SYMBOLS,
+      ...DENSE_SYMBOLS,
+      ...AUDRYE_LOWER,
+      ...AUDRYE_UPPER,
+    ]),
+  ),
+};
+
+function buildGlyphAtlas(glyphs: string[], colors: string[], cell: number, dpr: number) {
+  const tilePx = Math.max(1, Math.ceil(cell * dpr));
+  const atlas = document.createElement("canvas");
+  atlas.width = glyphs.length * tilePx;
+  atlas.height = colors.length * tilePx;
+  const aCtx = atlas.getContext("2d");
+  if (!aCtx) return null;
+
+  aCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  aCtx.font = `600 ${Math.round(cell * 0.92)}px "Geist Mono", ui-monospace, monospace`;
+  aCtx.textAlign = "center";
+  aCtx.textBaseline = "middle";
+
+  const indexMap = new Map<string, number>();
+  for (let i = 0; i < glyphs.length; i++) {
+    indexMap.set(glyphs[i]!, i);
+  }
+
+  for (let c = 0; c < colors.length; c++) {
+    aCtx.fillStyle = colors[c]!;
+    const cy = (c + 0.5) * cell;
+    for (let i = 0; i < glyphs.length; i++) {
+      aCtx.fillText(glyphs[i]!, (i + 0.5) * cell, cy);
+    }
+  }
+
+  return { atlas, tilePx, indexMap };
+}
+
 function runCircularDitherReveal() {
   const canvas = canvasRef.value;
   if (!canvas) {
@@ -176,34 +204,40 @@ function runCircularDitherReveal() {
   const mutedHex = style.getPropertyValue("--ink-muted").trim() || "#868c8f";
   const accentHex = style.getPropertyValue("--accent").trim() || "#1d4ed8";
 
-  const [ir, ig, ib] = parseHexColor(inkHex);
-  const [mr, mg, mb] = parseHexColor(mutedHex);
-  const [ar, ag, ab] = parseHexColor(accentHex);
   const isAudrye = personaStore.isAudrye;
+  const glyphs = isAudrye ? GLYPH_POOL.audrye : GLYPH_POOL.anson;
+  const colors = [mutedHex, inkHex, accentHex];
 
   let vw = window.innerWidth;
   let vh = window.innerHeight;
   let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let cell = vw < 640 ? 10 : 11;
+  let sprite = buildGlyphAtlas(glyphs, colors, cell, dpr);
 
   function syncSize() {
     vw = window.innerWidth;
     vh = window.innerHeight;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const targetW = Math.max(1, Math.round(vw * dpr));
-    const targetH = Math.max(1, Math.round(vh * dpr));
+    const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+    const nextCell = vw < 640 ? 10 : 11;
+    const targetW = Math.max(1, Math.round(vw * nextDpr));
+    const targetH = Math.max(1, Math.round(vh * nextDpr));
     if (canvas!.width !== targetW || canvas!.height !== targetH) {
       canvas!.width = targetW;
       canvas!.height = targetH;
     }
+    if (nextDpr !== dpr || nextCell !== cell || !sprite) {
+      dpr = nextDpr;
+      cell = nextCell;
+      sprite = buildGlyphAtlas(glyphs, colors, cell, dpr);
+    }
   }
 
   syncSize();
+  window.addEventListener("resize", syncSize, { passive: true });
 
-  const cell = vw < 640 ? 10 : 11;
   const durationMs = 680;
 
   function drawFrame(progress: number) {
-    syncSize();
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx!.clearRect(0, 0, vw, vh);
 
@@ -216,6 +250,7 @@ function runCircularDitherReveal() {
     const outerRadius = innerRadius + bandWidth;
 
     // 1. Fast solid fill outside the dither ring using an even-odd ring path
+    ctx!.globalAlpha = 1;
     ctx!.fillStyle = bgHex;
     ctx!.beginPath();
     ctx!.rect(0, 0, vw, vh);
@@ -229,74 +264,93 @@ function runCircularDitherReveal() {
       return;
     }
 
-    // 2. Render Bayer-dithered background blocks + ANSON/AUDRYE ASCII glyphs in the circular edge band
+    // 2. Render Bayer-dithered background blocks + pre-rendered ASCII sprite glyphs in the circular band
     const minBandR = Math.max(0, innerRadius - cell * 1.5);
     const maxBandR = outerRadius + cell * 1.5;
+    const minBandRSq = minBandR * minBandR;
+    const maxBandRSq = maxBandR * maxBandR;
 
     const minCol = Math.max(0, Math.floor((cx - maxBandR) / cell));
     const maxCol = Math.min(Math.ceil(vw / cell), Math.ceil((cx + maxBandR) / cell));
     const minRow = Math.max(0, Math.floor((cy - maxBandR) / cell));
     const maxRow = Math.min(Math.ceil(vh / cell), Math.ceil((cy + maxBandR) / cell));
 
-    ctx!.font = `600 ${Math.round(cell * 0.92)}px "Geist Mono", ui-monospace, monospace`;
-    ctx!.textAlign = "center";
-    ctx!.textBaseline = "middle";
+    const invBandWidth = 1 / bandWidth;
+    const atlas = sprite?.atlas;
+    const tilePx = sprite?.tilePx ?? cell;
+    const indexMap = sprite?.indexMap;
+
+    // Pass A: Bayer-dithered solid background squares (single fillStyle, zero state churn)
+    ctx!.fillStyle = bgHex;
+    for (let row = minRow; row <= maxRow; row++) {
+      const py = (row + 0.5) * cell;
+      const dy = py - cy;
+      const dy2 = dy * dy;
+      const bayerRow = BAYER_4X4[row & 3]!;
+
+      for (let col = minCol; col <= maxCol; col++) {
+        const dx = (col + 0.5) * cell - cx;
+        const distSq = dx * dx + dy2;
+        if (distSq < minBandRSq || distSq > maxBandRSq) continue;
+
+        const dist = Math.sqrt(distSq);
+        const jitter = (hash2d(col + 31, row + 17) - 0.5) * cell * 1.5;
+        const t = clamp((dist + jitter - innerRadius) * invBandWidth, 0, 1);
+        const bayer = (bayerRow[col & 3]! + 0.5) / 16;
+
+        if (smoothstep(0.38, 0.92, t) > bayer) {
+          ctx!.fillRect(col * cell, row * cell, cell + 0.6, cell + 0.6);
+        }
+      }
+    }
+
+    // Pass B: Blit pre-rendered ASCII glyphs from the offscreen sprite sheet (no fillText per frame)
+    if (!atlas || !indexMap) return;
 
     for (let row = minRow; row <= maxRow; row++) {
       const py = (row + 0.5) * cell;
       const dy = py - cy;
       const dy2 = dy * dy;
+      const bayerRow = BAYER_4X4[row & 3]!;
+      const drawY = row * cell;
 
       for (let col = minCol; col <= maxCol; col++) {
-        const px = (col + 0.5) * cell;
-        const dx = px - cx;
+        const dx = (col + 0.5) * cell - cx;
         const distSq = dx * dx + dy2;
-
-        if (distSq < minBandR * minBandR || distSq > maxBandR * maxBandR) {
-          continue;
-        }
+        if (distSq < minBandRSq || distSq > maxBandRSq) continue;
 
         const dist = Math.sqrt(distSq);
         const jitter = (hash2d(col + 31, row + 17) - 0.5) * cell * 1.5;
-        const t = clamp((dist + jitter - innerRadius) / bandWidth, 0, 1);
+        const t = clamp((dist + jitter - innerRadius) * invBandWidth, 0, 1);
+        const bayer = (bayerRow[col & 3]! + 0.5) / 16;
 
-        const bayer = (BAYER_4X4[row & 3]![col & 3]! + 0.5) / 16;
-
-        // Outer half of the ring dissolves smoothly from solid bg-canvas via 4x4 Bayer matrix
-        const solidProb = smoothstep(0.38, 0.92, t);
-        if (solidProb > bayer) {
-          ctx!.fillStyle = bgHex;
-          ctx!.fillRect(col * cell, row * cell, cell + 0.6, cell + 0.6);
-        }
-
-        // ASCII glyphs span the circular transition band, peaking in the middle and fading at both edges
         const glyphEnvelope = smoothstep(0.02, 0.36, t) * (1 - smoothstep(0.76, 0.96, t));
+        if (glyphEnvelope <= 0.04 || glyphEnvelope * 1.15 <= bayer * 0.85) continue;
+
         const glyphDensity = smoothstep(0.04, 0.78, t);
-        if (glyphEnvelope <= 0.04 || glyphEnvelope * 1.15 <= bayer * 0.85) {
-          continue;
-        }
-
         const glyph = pickGlyph(col, row, glyphDensity, isAudrye);
+        const glyphIdx = indexMap.get(glyph);
+        if (glyphIdx === undefined) continue;
+
         const hColor = hash2d(col + 101, row + 53);
+        const colorRow = hColor > 0.84 ? 2 : glyphDensity > 0.52 && hColor > 0.42 ? 1 : 0;
 
-        let r = mr;
-        let g = mg;
-        let b = mb;
-        if (hColor > 0.84) {
-          r = ar;
-          g = ag;
-          b = ab;
-        } else if (glyphDensity > 0.52 && hColor > 0.42) {
-          r = ir;
-          g = ig;
-          b = ib;
-        }
-
-        const alpha = clamp(glyphEnvelope * 0.92, 0, 0.95);
-        ctx!.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
-        ctx!.fillText(glyph, px, py);
+        ctx!.globalAlpha = clamp(glyphEnvelope * 0.92, 0, 0.95);
+        ctx!.drawImage(
+          atlas,
+          glyphIdx * tilePx,
+          colorRow * tilePx,
+          tilePx,
+          tilePx,
+          col * cell,
+          drawY,
+          cell,
+          cell,
+        );
       }
     }
+
+    ctx!.globalAlpha = 1;
   }
 
   // Paint frame 0 synchronously before hiding the CSS background so there is zero flicker
@@ -305,15 +359,23 @@ function runCircularDitherReveal() {
   phase.value = "revealing";
   signatureVisible.value = false;
 
+  const cleanup = () => {
+    window.removeEventListener("resize", syncSize);
+  };
+
   const startTime = performance.now();
   const step = (now: number) => {
-    if (disposed) return;
+    if (disposed) {
+      cleanup();
+      return;
+    }
     const progress = clamp((now - startTime) / durationMs, 0, 1);
     drawFrame(progress);
 
     if (progress < 1) {
       rafId = requestAnimationFrame(step);
     } else {
+      cleanup();
       visible.value = false;
     }
   };

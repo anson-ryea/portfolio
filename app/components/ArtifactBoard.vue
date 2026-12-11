@@ -81,6 +81,8 @@ let originDx = 0;
 let originDy = 0;
 let maxPointerDist = 0;
 let resizeObserver: ResizeObserver | null = null;
+let backdropObserver: IntersectionObserver | null = null;
+let backdropActivated = false;
 let backdropRaf = 0;
 
 function resetLayout() {
@@ -332,7 +334,7 @@ function drawBackdrop() {
 }
 
 function scheduleBackdrop() {
-  if (backdropRaf) return;
+  if (!backdropActivated || backdropRaf) return;
   backdropRaf = requestAnimationFrame(() => {
     backdropRaf = 0;
     drawBackdrop();
@@ -340,22 +342,44 @@ function scheduleBackdrop() {
 }
 
 watch([() => themeStore.resolvedTheme, () => personaStore.persona], async () => {
+  if (!backdropActivated) return;
   await nextTick();
   drawBackdrop();
 });
 
 onMounted(() => {
-  scheduleBackdrop();
-  if (boardRef.value) {
-    resizeObserver = new ResizeObserver(() => {
-      scheduleBackdrop();
-    });
-    resizeObserver.observe(boardRef.value);
+  const el = boardRef.value;
+  if (!el) return;
+
+  resizeObserver = new ResizeObserver(() => {
+    scheduleBackdrop();
+  });
+  resizeObserver.observe(el);
+
+  if (typeof IntersectionObserver === "undefined") {
+    backdropActivated = true;
+    scheduleBackdrop();
+    return;
   }
+
+  backdropObserver = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        backdropActivated = true;
+        backdropObserver?.disconnect();
+        backdropObserver = null;
+        scheduleBackdrop();
+      }
+    },
+    { rootMargin: "300px 0px" },
+  );
+  backdropObserver.observe(el);
 });
 
 onBeforeUnmount(() => {
   resizeObserver?.disconnect();
+  backdropObserver?.disconnect();
+  backdropObserver = null;
   if (backdropRaf) cancelAnimationFrame(backdropRaf);
   window.removeEventListener("pointermove", onPointerMove);
   window.removeEventListener("pointerup", onPointerUp);
