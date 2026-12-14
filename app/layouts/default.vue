@@ -50,6 +50,7 @@
             <FooterSection padding-class="px-2 py-2 sm:px-9 sm:py-6">
               <div
                 ref="signatureWrapRef"
+                data-cursor="drag"
                 class="relative z-10 flex h-24 w-full touch-manipulation items-center justify-center py-0 select-none sm:h-32 sm:py-2 md:h-40"
                 @mousedown="if ($event.detail > 1) $event.preventDefault();"
                 @dblclick.prevent

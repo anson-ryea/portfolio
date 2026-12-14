@@ -17,6 +17,7 @@
         :key="item.id"
         role="group"
         :aria-label="getBoardItemLabel(item)"
+        data-cursor="drag"
         class="absolute cursor-grab touch-none select-none active:cursor-grabbing"
         :style="cardStyle(item)"
         @dragstart.prevent

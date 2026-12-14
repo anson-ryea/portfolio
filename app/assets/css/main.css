@@ -205,8 +205,10 @@
   html.has-custom-cursor,
   html.has-custom-cursor a,
   html.has-custom-cursor button,
-  html.has-custom-cursor [role="button"] {
-    cursor: none;
+  html.has-custom-cursor [role="button"],
+  html.has-custom-cursor [data-cursor="drag"],
+  html.has-custom-cursor [data-cursor="drag"] * {
+    cursor: none !important;
   }
 
   p {
