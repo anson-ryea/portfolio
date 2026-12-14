@@ -50,7 +50,7 @@
             <FooterSection padding-class="px-2 py-2 sm:px-9 sm:py-6">
               <div
                 ref="signatureWrapRef"
-                class="relative z-10 flex touch-manipulation flex-col items-center py-0 select-none sm:py-2"
+                class="relative z-10 flex h-24 w-full touch-manipulation items-center justify-center py-0 select-none sm:h-32 sm:py-2 md:h-40"
                 @mousedown="if ($event.detail > 1) $event.preventDefault();"
                 @dblclick.prevent
                 @pointerdown.capture="handleSignaturePointerDown"
@@ -58,7 +58,8 @@
               >
                 <LazyCanvasUiGlassObject
                   v-if="showGlassSignature"
-                  class="mx-auto h-24 w-full max-w-lg sm:h-32 md:h-40"
+                  class="mx-auto h-full w-full max-w-lg transition-opacity duration-300"
+                  :class="glassLoaded ? 'opacity-100' : 'opacity-0'"
                   :src="assets.signature"
                   :y-offset="-0.45"
                   :scale="4.8"
@@ -66,10 +67,14 @@
                   :tint="assets.glassTint"
                   :highlight="assets.glassHighlight"
                   :environment-intensity="assets.glassEnvironmentIntensity"
+                  :on-load="handleGlassLoaded"
                   role="img"
                   :aria-label="pt('info.firstName') + $t('dictionary.logoAlt')"
                 />
-                <div v-else class="flex h-24 items-center justify-center sm:h-32 md:h-40">
+                <div
+                  class="pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-300"
+                  :class="glassLoaded ? 'opacity-0' : 'opacity-100'"
+                >
                   <SignatureMark
                     class="h-14 sm:h-20"
                     :tone="personaStore.isAudrye ? 'accent' : 'ink'"
@@ -129,7 +134,57 @@ const { pt, assets, personaStore } = usePersonaContent();
 
 const signatureWrapRef = ref<HTMLDivElement | null>(null);
 const showGlassSignature = ref(false);
+const glassLoaded = ref(false);
 let signatureObserver: IntersectionObserver | null = null;
+let glassSettleTimer: ReturnType<typeof setTimeout> | null = null;
+let glassIdleCancel: (() => void) | null = null;
+let glassLoadHandler: (() => void) | null = null;
+
+function handleGlassLoaded() {
+  glassLoaded.value = true;
+}
+
+function cleanupGlassTriggers() {
+  signatureObserver?.disconnect();
+  signatureObserver = null;
+  if (glassSettleTimer) {
+    clearTimeout(glassSettleTimer);
+    glassSettleTimer = null;
+  }
+  glassIdleCancel?.();
+  glassIdleCancel = null;
+  if (glassLoadHandler) {
+    window.removeEventListener("load", glassLoadHandler);
+    glassLoadHandler = null;
+  }
+}
+
+function mountGlassSignature() {
+  if (showGlassSignature.value) return;
+  showGlassSignature.value = true;
+  cleanupGlassTriggers();
+}
+
+function scheduleIdleGlassMount() {
+  // Wait for initial reveal & above-the-fold work to settle, then load quietly when browser is idle
+  glassSettleTimer = setTimeout(() => {
+    glassSettleTimer = null;
+    if (showGlassSignature.value) return;
+
+    if (typeof window.requestIdleCallback === "function") {
+      const idleId = window.requestIdleCallback(
+        () => {
+          glassIdleCancel = null;
+          mountGlassSignature();
+        },
+        { timeout: 2500 },
+      );
+      glassIdleCancel = () => window.cancelIdleCallback(idleId);
+    } else {
+      mountGlassSignature();
+    }
+  }, 1800);
+}
 
 const SECRET_WORD = "audrye";
 let keyBuffer = "";
@@ -208,29 +263,35 @@ function handleKeydown(event: KeyboardEvent) {
 onMounted(() => {
   window.addEventListener("keydown", handleKeydown);
 
-  const el = signatureWrapRef.value;
-  if (!el || typeof IntersectionObserver === "undefined") {
-    showGlassSignature.value = true;
-    return;
+  // 1. Background idle mount once the page has completely finished loading
+  if (document.readyState === "complete") {
+    scheduleIdleGlassMount();
+  } else {
+    glassLoadHandler = () => {
+      glassLoadHandler = null;
+      scheduleIdleGlassMount();
+    };
+    window.addEventListener("load", glassLoadHandler, { once: true });
   }
 
-  signatureObserver = new IntersectionObserver(
-    (entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        showGlassSignature.value = true;
-        signatureObserver?.disconnect();
-        signatureObserver = null;
-      }
-    },
-    { rootMargin: "400px 0px" },
-  );
-  signatureObserver.observe(el);
+  // 2. Early scroll-ahead trigger if the user scrolls straight down before idle fires
+  const el = signatureWrapRef.value;
+  if (el && typeof IntersectionObserver !== "undefined") {
+    signatureObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          mountGlassSignature();
+        }
+      },
+      { rootMargin: "800px 0px" },
+    );
+    signatureObserver.observe(el);
+  }
 });
 
 onUnmounted(() => {
   window.removeEventListener("keydown", handleKeydown);
-  signatureObserver?.disconnect();
-  signatureObserver = null;
+  cleanupGlassTriggers();
   if (bufferResetTimer) clearTimeout(bufferResetTimer);
 });
 </script>
