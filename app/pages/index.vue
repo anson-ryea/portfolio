@@ -71,10 +71,7 @@
         <div class="flex flex-wrap items-center gap-2">
           <NuxtLink :to="`mailto:${pt('info.emailAddress')}`" external class="btn-primary">
             <span>{{ $t("footer.contact.title") }}</span>
-            <span class="btn-door size-4" aria-hidden="true">
-              <Icon name="solar:arrow-right-up-linear" class="btn-door-front size-4 opacity-80" />
-              <Icon name="solar:arrow-right-up-linear" class="btn-door-back size-4 opacity-80" />
-            </span>
+            <Mail :size="18" color="var(--btn-primary-icon)" trigger="auto" class="shrink-0" />
           </NuxtLink>
           <NuxtLink
             :to="pt('info.cvUrl')"
@@ -84,10 +81,7 @@
             class="btn-secondary"
           >
             <span>{{ $t("nav.cv").toUpperCase() }}</span>
-            <span class="btn-door-down size-4" aria-hidden="true">
-              <Icon name="solar:import-linear" class="btn-door-down-front size-4 text-ink-muted" />
-              <Icon name="solar:import-linear" class="btn-door-down-back size-4 text-ink-muted" />
-            </span>
+            <Smile :size="18" color="var(--icon-accent)" trigger="auto" class="shrink-0" />
           </NuxtLink>
         </div>
       </div>
@@ -168,6 +162,7 @@
 </template>
 
 <script setup lang="ts">
+import { Mail, Smile } from "kubai-icons-vue";
 import { motion } from "motion-v";
 import type { BoardItem } from "~/types/board";
 

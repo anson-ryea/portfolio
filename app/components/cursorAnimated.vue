@@ -61,10 +61,12 @@
       :animate="{ opacity: 1 }"
       :transition="{ ease: 'easeOut', duration: 0.05 }"
     >
-      <Icon
+      <ArrowUpRight
         v-if="isHoveringLink"
-        name="solar:arrow-right-up-linear"
-        class="size-3.5 shrink-0 text-surface"
+        :size="12"
+        :stroke-width="1.75"
+        trigger="none"
+        class="shrink-0 text-surface"
       />
       <span class="truncate">{{ cursorText }}</span>
     </motion.div>
@@ -72,6 +74,7 @@
 </template>
 
 <script lang="ts" setup>
+import { ArrowUpRight } from "kubai-icons-vue/line";
 import { animate, motion, useMotionValue } from "motion-v";
 
 const DRAG_TARGET_SELECTOR = '[data-cursor="drag"]';

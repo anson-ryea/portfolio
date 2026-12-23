@@ -29,6 +29,7 @@
     "@vercel/speed-insights": "^2.0.0",
     "@vgpu/wgsl": "0.6.0",
     "better-sqlite3": "^12.11.1",
+    "kubai-icons-vue": "^0.31.1",
     "motion-v": "^2.10.0",
     "nuxt": "^4.7.1",
     "oxc-nuxt": "0.1.5",
@@ -41,7 +42,6 @@
   },
   "devDependencies": {
     "@iconify-json/simple-icons": "^1.2.101",
-    "@iconify-json/solar": "^1.2.13",
     "@tailwindcss/typography": "^0.5.20",
     "@takumi-rs/core": "^2.19.0",
     "@types/three": "^0.186.0",

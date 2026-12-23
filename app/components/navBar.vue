@@ -61,10 +61,10 @@
             external
             target="_blank"
             rel="noopener noreferrer"
-            class="hidden items-center gap-1 rounded-xs px-2 py-1 uppercase transition hover:bg-elevated hover:text-ink sm:inline-flex"
+            class="hidden items-center gap-1.5 rounded-xs px-2 py-1 uppercase transition hover:bg-elevated hover:text-ink sm:inline-flex"
           >
             <span>{{ $t("nav.cv") }}</span>
-            <Icon name="solar:import-linear" class="size-3.5 text-ink-muted" />
+            <Smile :size="16" color="var(--icon-accent)" trigger="auto" class="shrink-0" />
           </NuxtLink>
         </div>
 
@@ -72,14 +72,14 @@
         <div class="flex shrink-0 items-center gap-1">
           <button
             type="button"
-            class="flex h-7 items-center gap-1 rounded-xs px-2 font-mono text-xs uppercase transition hover:bg-elevated hover:text-ink"
+            class="flex h-7 items-center gap-1.5 rounded-xs px-2 font-mono text-xs uppercase transition hover:bg-elevated hover:text-ink"
             :class="{ 'bg-elevated text-ink': isExpanded.locale }"
             :aria-expanded="isExpanded.locale"
             :title="$t('nav.switchLanguage')"
             :aria-label="$t('nav.switchLanguage')"
             @click="togglePanel('locale')"
           >
-            <Icon name="solar:globe-linear" class="size-3.5 text-ink-muted" />
+            <Globe :size="16" color="var(--icon-accent)" trigger="auto" class="shrink-0" />
             <span>{{ locale }}</span>
           </button>
 
@@ -91,12 +91,16 @@
             @click="themeStore.toggleTheme()"
           >
             <ClientOnly>
-              <Icon
-                :name="themeStore.isDark ? 'solar:sun-2-linear' : 'solar:moon-linear'"
-                class="size-3.5"
+              <Sun
+                v-if="themeStore.isDark"
+                :size="16"
+                color="var(--icon-accent)"
+                trigger="auto"
+                class="shrink-0"
               />
+              <Moon v-else :size="16" color="var(--icon-accent)" trigger="auto" class="shrink-0" />
               <template #fallback>
-                <Icon name="solar:moon-linear" class="size-3.5" />
+                <Moon :size="16" color="var(--icon-accent)" trigger="none" class="shrink-0" />
               </template>
             </ClientOnly>
           </button>
@@ -107,6 +111,8 @@
 </template>
 
 <script setup lang="ts">
+import { Globe, Moon, Smile, Sun } from "kubai-icons-vue";
+
 const route = useRoute();
 const { locale } = useI18n();
 const { pt, personaStore, themeStore } = usePersonaContent();

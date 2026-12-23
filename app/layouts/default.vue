@@ -30,10 +30,12 @@
                   class="btn-primary shrink-0"
                 >
                   <span>{{ pt("info.emailAddress") }}</span>
-                  <span class="btn-door size-4" aria-hidden="true">
-                    <Icon name="solar:plain-linear" class="btn-door-front size-4 opacity-80" />
-                    <Icon name="solar:plain-linear" class="btn-door-back size-4 opacity-80" />
-                  </span>
+                  <Mail
+                    :size="18"
+                    color="var(--btn-primary-icon)"
+                    trigger="auto"
+                    class="shrink-0"
+                  />
                 </NuxtLink>
                 <NuxtLink
                   :to="`mailto:${pt('info.academicEmailAddress')}`"
@@ -42,7 +44,12 @@
                   :title="pt('info.academicEmailAddress')"
                 >
                   <span>{{ pt("info.academicEmailAddress") }}</span>
-                  <Icon name="solar:square-academic-cap-2-linear" class="size-4 text-ink-muted" />
+                  <GraduationCap
+                    :size="18"
+                    color="var(--icon-accent)"
+                    trigger="auto"
+                    class="shrink-0"
+                  />
                 </NuxtLink>
               </div>
             </FooterSection>
@@ -110,7 +117,7 @@
                   class="inline-flex items-center justify-center gap-1 text-ink-secondary underline decoration-grid-strong underline-offset-3 transition hover:text-ink hover:decoration-ink md:justify-end"
                 >
                   <span>Sitemap</span>
-                  <Icon name="solar:arrow-right-up-linear" class="size-3.5" />
+                  <Network :size="15" color="var(--icon-accent)" trigger="auto" class="shrink-0" />
                 </NuxtLink>
               </div>
             </FooterSection>
@@ -127,6 +134,8 @@
 </template>
 
 <script setup lang="ts">
+import { GraduationCap, Mail, Network } from "kubai-icons-vue";
+
 const runtimeConfig = useRuntimeConfig();
 const buildNumber = runtimeConfig.public.buildNumber;
 const year = ref(new Date().getFullYear());

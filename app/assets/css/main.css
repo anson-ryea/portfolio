@@ -19,6 +19,7 @@
   --btn-primary-border: #123699;
   --btn-primary-hover-border: #0f38b8;
   --btn-primary-ink: #ffffff;
+  --btn-primary-icon: #60a5fa;
   --btn-primary-sheen: rgba(255, 255, 255, 0.22);
   --btn-primary-bevel: rgba(255, 255, 255, 0.28);
   --btn-primary-bevel-hover: rgba(255, 255, 255, 0.34);
@@ -34,6 +35,7 @@
   --btn-secondary-glow-hover: rgba(0, 0, 0, 0.18);
   --btn-secondary-press: rgba(0, 0, 0, 0.14);
   --accent: #1d4ed8;
+  --icon-accent: #1d4ed8;
   --accent-soft: color-mix(in srgb, #1d4ed8 7%, transparent);
   --board-tint: #dcd9f8;
   --board-tint-border: #bdb8eb;
@@ -58,6 +60,7 @@
   --btn-primary-border: #1e40af;
   --btn-primary-hover-border: #3b82f6;
   --btn-primary-ink: #ffffff;
+  --btn-primary-icon: #60a5fa;
   --btn-primary-sheen: rgba(255, 255, 255, 0.2);
   --btn-primary-bevel: rgba(255, 255, 255, 0.26);
   --btn-primary-bevel-hover: rgba(255, 255, 255, 0.34);
@@ -73,6 +76,7 @@
   --btn-secondary-glow-hover: rgba(0, 0, 0, 0.48);
   --btn-secondary-press: rgba(0, 0, 0, 0.36);
   --accent: #60a5fa;
+  --icon-accent: #60a5fa;
   --accent-soft: color-mix(in srgb, #60a5fa 11%, transparent);
   --board-tint: #252842;
   --board-tint-border: #3d426b;
@@ -96,6 +100,7 @@
   --btn-primary-border: #df84a9;
   --btn-primary-hover-border: #cf6b94;
   --btn-primary-ink: #46192c;
+  --btn-primary-icon: #9d2c5a;
   --btn-primary-sheen: rgba(255, 255, 255, 0.38);
   --btn-primary-bevel: rgba(255, 255, 255, 0.52);
   --btn-primary-bevel-hover: rgba(255, 255, 255, 0.65);
@@ -111,6 +116,7 @@
   --btn-secondary-glow-hover: rgba(35, 33, 29, 0.18);
   --btn-secondary-press: rgba(35, 33, 29, 0.14);
   --accent: #e57fa9;
+  --icon-accent: #d45d8f;
   --accent-soft: color-mix(in srgb, #f4a4c4 14%, transparent);
   --board-tint: #f6dce8;
   --board-tint-border: #e5b7cc;
@@ -134,6 +140,7 @@
   --btn-primary-border: #d77da3;
   --btn-primary-hover-border: #f7b2ce;
   --btn-primary-ink: #381323;
+  --btn-primary-icon: #8c244f;
   --btn-primary-sheen: rgba(255, 255, 255, 0.32);
   --btn-primary-bevel: rgba(255, 255, 255, 0.45);
   --btn-primary-bevel-hover: rgba(255, 255, 255, 0.58);
@@ -149,6 +156,7 @@
   --btn-secondary-glow-hover: rgba(0, 0, 0, 0.46);
   --btn-secondary-press: rgba(0, 0, 0, 0.34);
   --accent: #f7b2ce;
+  --icon-accent: #f48fb8;
   --accent-soft: color-mix(in srgb, #f7b2ce 13%, transparent);
   --board-tint: #35242d;
   --board-tint-border: #593b4b;
@@ -213,6 +221,14 @@
 
   p {
     @apply text-ink-secondary;
+  }
+
+  /* Kubai layered icons: normal in light mode, soft variant in dark mode (SSR-safe) */
+  .dark .kubai-icon:not(.kubai-line):not(.kubai-duotone) {
+    --ki-c: color-mix(in srgb, currentColor 90%, #fff);
+    --ki-e: color-mix(in srgb, currentColor 84%, #000);
+    --ki-w: color-mix(in srgb, currentColor 65%, #000);
+    --ki-l: 72%;
   }
 }
 
@@ -354,48 +370,6 @@
     transition-duration: 0.14s;
   }
 
-  .btn-door,
-  .btn-door-down {
-    @apply relative inline-flex shrink-0 items-center justify-center overflow-hidden;
-  }
-
-  .btn-door-front,
-  .btn-door-back,
-  .btn-door-down-front,
-  .btn-door-down-back {
-    transition: transform 0.32s cubic-bezier(0.23, 1, 0.32, 1);
-  }
-
-  .btn-door-back {
-    @apply absolute inset-0;
-    transform: translate(-115%, 115%);
-  }
-
-  .btn-door-down-back {
-    @apply absolute inset-0;
-    transform: translateY(-115%);
-  }
-
-  .btn-primary:hover .btn-door-front,
-  .btn-secondary:hover .btn-door-front {
-    transform: translate(115%, -115%);
-  }
-
-  .btn-primary:hover .btn-door-back,
-  .btn-secondary:hover .btn-door-back {
-    transform: translate(0, 0);
-  }
-
-  .btn-primary:hover .btn-door-down-front,
-  .btn-secondary:hover .btn-door-down-front {
-    transform: translateY(115%);
-  }
-
-  .btn-primary:hover .btn-door-down-back,
-  .btn-secondary:hover .btn-door-down-back {
-    transform: translateY(0);
-  }
-
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
@@ -406,30 +380,6 @@
     .drawer-enter-active,
     .drawer-leave-active {
       @apply duration-75;
-    }
-
-    .btn-door-front,
-    .btn-door-back,
-    .btn-door-down-front,
-    .btn-door-down-back {
-      transition: none;
-    }
-
-    .btn-primary:hover .btn-door-front,
-    .btn-secondary:hover .btn-door-front,
-    .btn-primary:hover .btn-door-down-front,
-    .btn-secondary:hover .btn-door-down-front {
-      transform: none;
-    }
-
-    .btn-primary:hover .btn-door-back,
-    .btn-secondary:hover .btn-door-back {
-      transform: translate(-115%, 115%);
-    }
-
-    .btn-primary:hover .btn-door-down-back,
-    .btn-secondary:hover .btn-door-down-back {
-      transform: translateY(-115%);
     }
   }
 }

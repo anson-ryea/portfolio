@@ -10,7 +10,7 @@
           class="btn-primary px-3 py-1.5"
         >
           <span>{{ pt("info.emailAddress") }}</span>
-          <Icon name="solar:plain-linear" class="size-3.5 opacity-85" />
+          <Mail :size="16" color="var(--btn-primary-icon)" trigger="auto" class="shrink-0" />
         </NuxtLink>
 
         <NuxtLink
@@ -19,7 +19,7 @@
           class="btn-secondary px-3 py-1.5"
         >
           <span>{{ pt("info.academicEmailAddress") }}</span>
-          <Icon name="solar:square-academic-cap-2-linear" class="size-3.5 text-ink-muted" />
+          <GraduationCap :size="16" color="var(--icon-accent)" trigger="auto" class="shrink-0" />
         </NuxtLink>
       </div>
 
@@ -73,7 +73,7 @@
           class="btn-secondary h-8 px-3 py-0 uppercase sm:hidden"
         >
           <span>{{ $t("nav.cv") }}</span>
-          <Icon name="solar:import-linear" class="size-3.5 text-ink-muted" />
+          <Smile :size="16" color="var(--icon-accent)" trigger="auto" class="shrink-0" />
         </NuxtLink>
       </div>
     </div>
@@ -81,5 +81,7 @@
 </template>
 
 <script lang="ts" setup>
+import { GraduationCap, Mail, Smile } from "kubai-icons-vue";
+
 const { pt } = usePersonaContent();
 </script>
