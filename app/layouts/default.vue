@@ -30,12 +30,7 @@
                   class="btn-primary shrink-0"
                 >
                   <span>{{ pt("info.emailAddress") }}</span>
-                  <Mail
-                    :size="18"
-                    color="var(--btn-primary-icon)"
-                    trigger="auto"
-                    class="shrink-0"
-                  />
+                  <Mail :size="18" trigger="auto" class="shrink-0" />
                 </NuxtLink>
                 <NuxtLink
                   :to="`mailto:${pt('info.academicEmailAddress')}`"

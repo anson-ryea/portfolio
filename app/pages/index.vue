@@ -71,7 +71,7 @@
         <div class="flex flex-wrap items-center gap-2">
           <NuxtLink :to="`mailto:${pt('info.emailAddress')}`" external class="btn-primary">
             <span>{{ $t("footer.contact.title") }}</span>
-            <Mail :size="18" color="var(--btn-primary-icon)" trigger="auto" class="shrink-0" />
+            <Mail :size="18" trigger="auto" class="shrink-0" />
           </NuxtLink>
           <NuxtLink
             :to="pt('info.cvUrl')"

@@ -19,7 +19,8 @@
   --btn-primary-border: #123699;
   --btn-primary-hover-border: #0f38b8;
   --btn-primary-ink: #ffffff;
-  --btn-primary-icon: #60a5fa;
+  --btn-primary-icon-c: #7db4ff;
+  --btn-primary-icon-e: #0f2975;
   --btn-primary-sheen: rgba(255, 255, 255, 0.22);
   --btn-primary-bevel: rgba(255, 255, 255, 0.28);
   --btn-primary-bevel-hover: rgba(255, 255, 255, 0.34);
@@ -60,7 +61,8 @@
   --btn-primary-border: #1e40af;
   --btn-primary-hover-border: #3b82f6;
   --btn-primary-ink: #ffffff;
-  --btn-primary-icon: #60a5fa;
+  --btn-primary-icon-c: #7db4ff;
+  --btn-primary-icon-e: #0f2975;
   --btn-primary-sheen: rgba(255, 255, 255, 0.2);
   --btn-primary-bevel: rgba(255, 255, 255, 0.26);
   --btn-primary-bevel-hover: rgba(255, 255, 255, 0.34);
@@ -100,7 +102,8 @@
   --btn-primary-border: #df84a9;
   --btn-primary-hover-border: #cf6b94;
   --btn-primary-ink: #46192c;
-  --btn-primary-icon: #9d2c5a;
+  --btn-primary-icon-c: #be185d;
+  --btn-primary-icon-e: #46192c;
   --btn-primary-sheen: rgba(255, 255, 255, 0.38);
   --btn-primary-bevel: rgba(255, 255, 255, 0.52);
   --btn-primary-bevel-hover: rgba(255, 255, 255, 0.65);
@@ -140,7 +143,8 @@
   --btn-primary-border: #d77da3;
   --btn-primary-hover-border: #f7b2ce;
   --btn-primary-ink: #381323;
-  --btn-primary-icon: #8c244f;
+  --btn-primary-icon-c: #be185d;
+  --btn-primary-icon-e: #381323;
   --btn-primary-sheen: rgba(255, 255, 255, 0.32);
   --btn-primary-bevel: rgba(255, 255, 255, 0.45);
   --btn-primary-bevel-hover: rgba(255, 255, 255, 0.58);
@@ -229,6 +233,14 @@
     --ki-e: color-mix(in srgb, currentColor 84%, #000);
     --ki-w: color-mix(in srgb, currentColor 65%, #000);
     --ki-l: 72%;
+  }
+
+  /* Primary buttons: high-contrast bright layered fill with deep edge strokes */
+  .btn-primary .kubai-icon:not(.kubai-line):not(.kubai-duotone),
+  .dark .btn-primary .kubai-icon:not(.kubai-line):not(.kubai-duotone) {
+    --ki-c: var(--btn-primary-icon-c);
+    --ki-e: var(--btn-primary-icon-e);
+    --ki-w: var(--btn-primary-icon-e);
   }
 }
 

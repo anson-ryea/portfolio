@@ -10,7 +10,7 @@
           class="btn-primary px-3 py-1.5"
         >
           <span>{{ pt("info.emailAddress") }}</span>
-          <Mail :size="16" color="var(--btn-primary-icon)" trigger="auto" class="shrink-0" />
+          <Mail :size="16" trigger="auto" class="shrink-0" />
         </NuxtLink>
 
         <NuxtLink
