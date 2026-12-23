@@ -61,7 +61,7 @@
             external
             target="_blank"
             rel="noopener noreferrer"
-            class="hidden items-center gap-1.5 rounded-xs px-2 py-1 uppercase transition hover:bg-elevated hover:text-ink sm:inline-flex"
+            class="hidden items-center gap-1 rounded-xs px-2 py-1 uppercase transition hover:bg-elevated hover:text-ink sm:inline-flex"
           >
             <span>{{ $t("nav.cv") }}</span>
             <Smile :size="16" color="var(--icon-accent)" trigger="auto" class="shrink-0" />

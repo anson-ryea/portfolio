@@ -322,7 +322,7 @@
   }
 
   .btn-primary {
-    @apply inline-flex w-fit items-center gap-2 rounded-none border border-btn-primary-border px-5 py-2 text-sm font-medium text-btn-primary-ink;
+    @apply inline-flex w-fit items-center gap-1 rounded-none border border-btn-primary-border px-4 py-2 text-sm font-medium text-btn-primary-ink;
     background-color: var(--btn-primary-to);
     background-image: linear-gradient(180deg, var(--btn-primary-sheen), transparent 62%);
     box-shadow:
@@ -355,7 +355,7 @@
   }
 
   .btn-secondary {
-    @apply inline-flex w-fit items-center gap-2 rounded-none border border-grid-strong px-5 py-2 text-sm font-medium text-ink;
+    @apply inline-flex w-fit items-center gap-1 rounded-none border border-grid-strong px-4 py-2 text-sm font-medium text-ink;
     background-color: var(--bg-canvas);
     background-image: linear-gradient(180deg, var(--bg-surface), transparent);
     box-shadow:
