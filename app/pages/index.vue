@@ -1,6 +1,6 @@
 <template>
   <main class="flex w-full flex-col divide-y divide-grid">
-    <!-- Edge-to-Edge Hero Visual + Editorial Masthead -->
+    <!-- Edge-to-Edge Hero Visual -->
     <section class="relative overflow-hidden">
       <div class="relative h-64 w-full overflow-hidden bg-elevated sm:h-80 lg:h-92">
         <CanvasUiGrid
@@ -56,46 +56,48 @@
           </div>
         </motion.div>
       </div>
-
-      <!-- Masthead & Action Row -->
-      <div class="space-y-4 px-5 pt-2 pb-7 sm:px-9 sm:pb-8">
-        <div class="space-y-1">
-          <h1 class="editorial-title">
-            {{ pt("index.greeting.title") }}
-          </h1>
-          <p class="section-description">
-            {{ pt("index.greeting.description") }}
-          </p>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <NuxtLink :to="`mailto:${pt('info.emailAddress')}`" external class="btn-primary">
-            <span>{{ $t("footer.contact.title") }}</span>
-            <Mail :size="18" trigger="auto" class="shrink-0" />
-          </NuxtLink>
-          <NuxtLink
-            :to="pt('info.cvUrl')"
-            external
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-secondary"
-          >
-            <span>{{ $t("nav.cv").toUpperCase() }}</span>
-            <Smile :size="18" color="var(--icon-accent)" trigger="auto" class="shrink-0" />
-          </NuxtLink>
-        </div>
-      </div>
     </section>
 
-    <!-- 2-Column Editorial Introduction -->
+    <!-- Masthead & 2-Column Introduction -->
     <IndexSection>
       <ConsoleLikePane :pane-name="`${$t('index.greeting.intro.label')}.md`">
-        <ContentRenderer
-          v-if="intro"
-          :value="intro"
-          class="editorial-prose md:columns-2 md:gap-10"
-          :data="introVars"
-        />
+        <div class="space-y-6">
+          <!-- Masthead & Action Row -->
+          <div class="space-y-4">
+            <div class="space-y-1">
+              <h1 class="editorial-title">
+                {{ pt("index.greeting.title") }}
+              </h1>
+              <p class="section-description">
+                {{ pt("index.greeting.description") }}
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <NuxtLink :to="`mailto:${pt('info.emailAddress')}`" external class="btn-primary">
+                <span>{{ $t("footer.contact.title") }}</span>
+                <Mail :size="18" trigger="auto" class="shrink-0" />
+              </NuxtLink>
+              <NuxtLink
+                :to="pt('info.cvUrl')"
+                external
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-secondary"
+              >
+                <span>{{ $t("nav.cv").toUpperCase() }}</span>
+                <Smile :size="18" color="var(--icon-accent)" trigger="auto" class="shrink-0" />
+              </NuxtLink>
+            </div>
+          </div>
+
+          <ContentRenderer
+            v-if="intro"
+            :value="intro"
+            class="editorial-prose md:columns-2 md:gap-10"
+            :data="introVars"
+          />
+        </div>
         <template #right-info>
           HKT
           <ClientOnly>
