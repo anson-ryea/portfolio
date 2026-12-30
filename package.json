@@ -7,7 +7,6 @@
     "preinstall": "npx only-allow pnpm",
     "build": "nuxt build",
     "dev": "nuxt dev",
-    "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "lint": "oxlint --type-aware --type-check",
@@ -26,6 +25,7 @@
     "@tailwindcss/vite": "^4.3.3",
     "@takumi-rs/wasm": "^2.19.0",
     "@vercel/analytics": "^2.0.1",
+    "@vercel/blob": "^3.0.1",
     "@vercel/speed-insights": "^2.0.0",
     "@vgpu/wgsl": "0.6.0",
     "better-sqlite3": "^12.11.1",
@@ -42,25 +42,13 @@
   },
   "devDependencies": {
     "@iconify-json/simple-icons": "^1.2.101",
-    "@tailwindcss/typography": "^0.5.20",
     "@takumi-rs/core": "^2.19.0",
     "@types/three": "^0.186.0",
     "@webgpu/types": "^0.1.74",
-    "debug": "^4.4.3",
-    "nuxi": "^4.0.1",
-    "nuxtseo-layer-devtools": "^5.3.16",
     "oxfmt": "^0.60.0",
     "oxlint": "^1.90.0",
     "oxlint-tsgolint": "^7.0.2005",
-    "parse5": "^8.0.1",
-    "rehype-raw": "^7.0.0",
-    "remark-emoji": "^5.0.2",
-    "remark-gfm": "^4.0.1",
-    "remark-mdc": "^3.11.1",
-    "remark-rehype": "^11.1.2",
-    "typescript": "^7.0.2",
-    "unified": "^11.0.5",
-    "unist-util-visit": "^5.2.0"
+    "typescript": "^7.0.2"
   },
   "engines": {
     "node": "^24"

@@ -125,9 +125,6 @@ export default defineNuxtConfig({
       buildNumber: getBuildNumber(),
     },
   },
-  future: {
-    compatibilityVersion: 4,
-  },
   compatibilityDate: "2026-07-01",
   nitro: {
     vercel: {

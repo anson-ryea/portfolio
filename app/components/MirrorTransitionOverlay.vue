@@ -61,10 +61,6 @@ const neutralHref = ref("");
 let activeRaf = 0;
 let activeToken = 0;
 
-function clamp(v: number, min: number, max: number) {
-  return Math.min(Math.max(v, min), max);
-}
-
 /** Creates a valid 1x1 neutral displacement PNG (R=128, G=128 -> zero offset in sRGB). */
 function createNeutralPng(): string {
   const c = document.createElement("canvas");

@@ -1,6 +1,7 @@
 export interface PersonaAssets {
   hero: string;
   signature: string;
+  cvUrl: string;
   handle: string;
   domainLabel: string;
   gridTint: [number, number, number];
@@ -11,8 +12,10 @@ export interface PersonaAssets {
 
 export function usePersonaContent() {
   const i18n = useI18n();
+  const requestUrl = useRequestURL();
   const personaStore = usePersonaStore();
   const themeStore = useThemeStore();
+  const isAudryeHost = isAudryeHostname(requestUrl.hostname);
 
   /**
    * Resolves a persona-aware i18n key symmetrically:
@@ -38,11 +41,19 @@ export function usePersonaContent() {
     const hero = `/${persona}/hero.webp`;
     const signature = "/info/signature.svg";
     const domainLabel = pt("info.url");
+    const rootHost = requestUrl.host.replace(/^(?:audrye|www)\./i, "");
+    const cvUrl =
+      persona === "audrye" && !isAudryeHost
+        ? `${requestUrl.protocol}//audrye.${rootHost}/cv.pdf`
+        : persona === "anson" && isAudryeHost
+          ? `${requestUrl.protocol}//${rootHost}/cv.pdf`
+          : "/cv.pdf";
 
     if (persona === "audrye") {
       return {
         hero,
         signature,
+        cvUrl,
         handle: "AUDRYE",
         domainLabel,
         gridTint: dark ? [0.969, 0.698, 0.808] : [0.957, 0.643, 0.769],
@@ -55,6 +66,7 @@ export function usePersonaContent() {
     return {
       hero,
       signature,
+      cvUrl,
       handle: "AN5ON",
       domainLabel,
       gridTint: dark ? [0.376, 0.647, 0.98] : [0.1451, 0.3882, 0.9216],

@@ -6,8 +6,6 @@
 </template>
 
 <script setup lang="ts">
-import { isAudryeHostname } from "~/stores/persona";
-
 const requestUrl = useRequestURL();
 const isAudryeHost = isAudryeHostname(requestUrl.hostname);
 const { pt, personaStore, themeStore } = usePersonaContent();

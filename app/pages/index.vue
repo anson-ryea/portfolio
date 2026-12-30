@@ -79,7 +79,7 @@
                 <Mail :size="18" trigger="auto" class="shrink-0" />
               </NuxtLink>
               <NuxtLink
-                :to="pt('info.cvUrl')"
+                :to="assets.cvUrl"
                 external
                 target="_blank"
                 rel="noopener noreferrer"
@@ -146,13 +146,14 @@
           <div class="divide-y divide-grid">
             <EducationEntry
               v-for="education in presentEducation"
-              :key="education.id"
+              :key="`${education.institution}-${education.degree}`"
               :education="education"
+              :awards="isPrimaryUniversity(education.institution) ? cv?.awards : undefined"
               class="py-5 first:pt-0 last:pb-0"
             />
             <ExperienceEntry
               v-for="experience in presentExperiences"
-              :key="experience.id"
+              :key="`${experience.organization}-${experience.title}-${experience.period.start}`"
               :experience="experience"
               class="py-5 first:pt-0 last:pb-0"
             />
@@ -187,34 +188,14 @@ useHead({
   ],
 });
 
-const { data: presentExperiences } = await useLazyAsyncData(
-  () => `presentExperiences-${locale.value}`,
-  () => {
-    const now = new Date().toISOString();
-    return queryCollection("experiences")
-      .where("locale", "=", locale.value)
-      .andWhere((query) => query.where("endDate", ">", now).where("startDate", "<", now))
-      .order("startDate", "DESC")
-      .all();
-  },
-  {
-    watch: [locale],
-  },
+const { data: cv } = await useCv();
+
+const presentEducation = computed(() =>
+  (cv.value?.education ?? []).filter((education) => isCvPeriodCurrent(education.period)),
 );
 
-const { data: presentEducation } = await useLazyAsyncData(
-  () => `presentEducation-${locale.value}`,
-  () => {
-    const now = new Date().toISOString();
-    return queryCollection("education")
-      .where("locale", "=", locale.value)
-      .andWhere((query) => query.where("endDate", ">", now).where("startDate", "<", now))
-      .order("endDate", "DESC")
-      .all();
-  },
-  {
-    watch: [locale],
-  },
+const presentExperiences = computed(() =>
+  (cv.value?.experience ?? []).filter((experience) => isCvPeriodCurrent(experience.period)),
 );
 
 const { data: intro } = await useAsyncData(

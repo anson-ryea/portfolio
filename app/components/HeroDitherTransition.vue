@@ -24,70 +24,23 @@ const $img = useImage();
 const containerRef = ref<HTMLDivElement | null>(null);
 const canvasRef = ref<HTMLCanvasElement | null>(null);
 
-const BAYER_4X4 = [
-  [0, 8, 2, 10],
-  [12, 4, 14, 6],
-  [3, 11, 1, 9],
-  [15, 7, 13, 5],
-];
-
-const SPARSE_SYMBOLS = [".", "·", ":", "-"];
-const MID_SYMBOLS = ["+", ":", "=", "-"];
-const DENSE_SYMBOLS = ["#", "%", "*", "+", "="];
-
-const ANSON_LOWER = ["a", "n", "s", "o", "n"];
-const ANSON_UPPER = ["A", "N", "S", "O", "N", "5"];
-const AUDRYE_LOWER = ["a", "u", "d", "r", "y", "e"];
-const AUDRYE_UPPER = ["A", "U", "D", "R", "Y", "E"];
-
 let resizeObserver: ResizeObserver | null = null;
 let loadedImg: HTMLImageElement | null = null;
 let loadToken = 0;
 let rafId = 0;
 
-function clamp(v: number, min: number, max: number) {
-  return Math.min(Math.max(v, min), max);
-}
-
 function mix(a: number, b: number, t: number) {
   return a + (b - a) * t;
-}
-
-function smoothstep(edge0: number, edge1: number, x: number) {
-  const t = clamp((x - edge0) / (edge1 - edge0), 0, 1);
-  return t * t * (3 - 2 * t);
-}
-
-function hash2d(x: number, y: number) {
-  let n = Math.imul(x, 374761393) + Math.imul(y, 668265263);
-  n = Math.imul(n ^ (n >>> 13), 1274126177);
-  return ((n ^ (n >>> 16)) >>> 0) / 4294967295;
-}
-
-function parseHexColor(hex: string): [number, number, number] {
-  const clean = hex.trim().replace("#", "");
-  if (clean.length === 3) {
-    return [
-      Number.parseInt(clean[0]! + clean[0]!, 16),
-      Number.parseInt(clean[1]! + clean[1]!, 16),
-      Number.parseInt(clean[2]! + clean[2]!, 16),
-    ];
-  }
-  return [
-    Number.parseInt(clean.slice(0, 2), 16) || 32,
-    Number.parseInt(clean.slice(2, 4), 16) || 37,
-    Number.parseInt(clean.slice(4, 6), 16) || 39,
-  ];
 }
 
 function readPalette() {
   const style = getComputedStyle(document.documentElement);
   const surfaceHex = style.getPropertyValue("--bg-surface").trim() || "#f4f2ee";
-  const surface = parseHexColor(surfaceHex);
-  const elevated = parseHexColor(style.getPropertyValue("--bg-elevated") || surfaceHex);
-  const ink = parseHexColor(style.getPropertyValue("--ink-primary") || "#202527");
-  const muted = parseHexColor(style.getPropertyValue("--ink-muted") || "#868c8f");
-  const accent = parseHexColor(style.getPropertyValue("--accent") || "#1d4ed8");
+  const surface = parseHexColour(surfaceHex);
+  const elevated = parseHexColour(style.getPropertyValue("--bg-elevated") || surfaceHex);
+  const ink = parseHexColour(style.getPropertyValue("--ink-primary") || "#202527");
+  const muted = parseHexColour(style.getPropertyValue("--ink-muted") || "#868c8f");
+  const accent = parseHexColour(style.getPropertyValue("--accent") || "#1d4ed8");
   return {
     surface,
     elevated,

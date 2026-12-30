@@ -66,7 +66,7 @@
         </NuxtLink>
 
         <NuxtLink
-          :to="pt('info.cvUrl')"
+          :to="assets.cvUrl"
           external
           target="_blank"
           rel="noopener noreferrer"
@@ -83,5 +83,5 @@
 <script lang="ts" setup>
 import { GraduationCap, Mail, Smile } from "kubai-icons-vue";
 
-const { pt } = usePersonaContent();
+const { pt, assets } = usePersonaContent();
 </script>

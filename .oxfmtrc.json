@@ -2,5 +2,11 @@
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
   "tabWidth": 2,
   "useTabs": false,
-  "ignorePatterns": ["**/README.md", ".nuxt/**", ".output/**", "node_modules/**"]
+  "ignorePatterns": [
+    "**/README.md",
+    ".nuxt/**",
+    ".output/**",
+    "node_modules/**",
+    "content/cv/*.yaml"
+  ]
 }

@@ -20,8 +20,9 @@
           <div class="divide-y divide-grid">
             <EducationEntry
               v-for="ed in education"
-              :key="ed.id"
+              :key="`${ed.institution}-${ed.degree}`"
               :education="ed"
+              :awards="isPrimaryUniversity(ed.institution) ? cv?.awards : undefined"
               class="py-5 first:pt-0 last:pb-0"
             />
           </div>
@@ -39,7 +40,7 @@
           <div class="divide-y divide-grid">
             <ExperienceEntry
               v-for="experience in experiences"
-              :key="experience.id"
+              :key="`${experience.organization}-${experience.title}-${experience.period.start}`"
               :experience="experience"
               class="py-5 first:pt-0 last:pb-0"
             />
@@ -51,7 +52,7 @@
 </template>
 
 <script setup lang="ts">
-const { t, locale } = useI18n();
+const { t } = useI18n();
 const { pt } = usePersonaContent();
 
 defineOgImage("NuxtSeo.takumi");
@@ -59,30 +60,8 @@ useHead({
   title: () => capitalizeFirstLetter(t("nav.about")),
 });
 
-const [{ data: experiences }, { data: education }] = await Promise.all([
-  useAsyncData(
-    () => `experiences-${locale.value}`,
-    () => {
-      return queryCollection("experiences")
-        .where("locale", "=", locale.value)
-        .order("startDate", "DESC")
-        .all();
-    },
-    {
-      watch: [locale],
-    },
-  ),
-  useAsyncData(
-    () => `education-${locale.value}`,
-    () => {
-      return queryCollection("education")
-        .where("locale", "=", locale.value)
-        .order("endDate", "DESC")
-        .all();
-    },
-    {
-      watch: [locale],
-    },
-  ),
-]);
+const { data: cv } = await useCv();
+
+const education = computed(() => cv.value?.education ?? []);
+const experiences = computed(() => cv.value?.experience ?? []);
 </script>

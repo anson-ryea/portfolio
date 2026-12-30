@@ -4,12 +4,6 @@ export type PersonaTransitionRunner = (
   commit: () => void,
 ) => void | Promise<void>;
 
-export function isAudryeHostname(hostname?: string | null): boolean {
-  if (!hostname) return false;
-  const clean = hostname.toLowerCase().split(":")[0] ?? "";
-  return clean.startsWith("audrye.");
-}
-
 export const usePersonaStore = defineStore("persona", () => {
   const persona = ref<PersonaMode>("anson");
   const isTransitioning = ref(false);

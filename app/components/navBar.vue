@@ -57,7 +57,7 @@
           </button>
 
           <NuxtLink
-            :to="pt('info.cvUrl')"
+            :to="assets.cvUrl"
             external
             target="_blank"
             rel="noopener noreferrer"
@@ -115,7 +115,7 @@ import { Globe, Moon, Smile, Sun } from "kubai-icons-vue";
 
 const route = useRoute();
 const { locale } = useI18n();
-const { pt, personaStore, themeStore } = usePersonaContent();
+const { assets, personaStore, themeStore } = usePersonaContent();
 
 const navRoot = ref<HTMLElement | null>(null);
 

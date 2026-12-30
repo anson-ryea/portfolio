@@ -214,29 +214,7 @@ function onPointerUp(event: PointerEvent) {
   }
 }
 
-const BAYER_4X4 = [
-  [0, 8, 2, 10],
-  [12, 4, 14, 6],
-  [3, 11, 1, 9],
-  [15, 7, 13, 5],
-];
-
 const BACKDROP_GLYPHS = [".", "·", ":", "-", "=", "+", ";", "0", "1"];
-
-function hash2d(x: number, y: number) {
-  let n = Math.imul(x, 374761393) + Math.imul(y, 668265263);
-  n = Math.imul(n ^ (n >>> 13), 1274126177);
-  return ((n ^ (n >>> 16)) >>> 0) / 4294967295;
-}
-
-function parseHex(hex: string): [number, number, number] {
-  const clean = hex.trim().replace("#", "");
-  return [
-    Number.parseInt(clean.slice(0, 2), 16) || 134,
-    Number.parseInt(clean.slice(2, 4), 16) || 140,
-    Number.parseInt(clean.slice(4, 6), 16) || 143,
-  ];
-}
 
 function drawBackdrop() {
   const canvas = backdropRef.value;
@@ -259,8 +237,14 @@ function drawBackdrop() {
   ctx.clearRect(0, 0, width, height);
 
   const style = getComputedStyle(document.documentElement);
-  const [mr, mg, mb] = parseHex(style.getPropertyValue("--ink-muted") || "#868c8f");
-  const [ar, ag, ab] = parseHex(style.getPropertyValue("--accent") || "#1d4ed8");
+  const [mr, mg, mb] = parseHexColour(
+    style.getPropertyValue("--ink-muted") || "#868c8f",
+    [134, 140, 143],
+  );
+  const [ar, ag, ab] = parseHexColour(
+    style.getPropertyValue("--accent") || "#1d4ed8",
+    [134, 140, 143],
+  );
   const isDark = themeStore.isDark;
 
   // 1. Subtle sparse monospace ASCII/punctuation ribbons across the board canvas

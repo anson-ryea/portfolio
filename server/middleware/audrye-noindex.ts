@@ -1,10 +1,5 @@
 import { getRequestHost, setResponseHeader } from "h3";
 
-function isAudryeHostname(host: string): boolean {
-  const hostname = host.toLowerCase().split(":")[0] ?? "";
-  return hostname.startsWith("audrye.");
-}
-
 export default defineEventHandler((event) => {
   const host = getRequestHost(event, { xForwardedHost: true });
   if (!isAudryeHostname(host)) return;

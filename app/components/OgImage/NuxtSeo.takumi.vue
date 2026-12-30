@@ -8,7 +8,7 @@
 </template>
 
 <script setup lang="ts">
-const props = defineProps({
+defineProps({
   colorMode: { type: String, required: false, default: "light" },
   title: { type: String, required: false, default: "title" },
   description: { type: String, required: false },
