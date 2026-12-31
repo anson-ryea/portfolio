@@ -1,0 +1,206 @@
+profile:
+  name: "Audrye NG"
+  email: "audrye@an5on.com"
+  website: "audrye.an5on.com"
+  section_order: [education, experience, thesis, projects, awards, skills]
+education:
+  - institution: "The Chinese University of Hong Kong (CUHK)"
+    degree: "Kandidatexamen i datavetenskap"
+    period:
+      start: null
+      end: "2027-07"
+      expected: true
+    grade: "Kumulativt GPA: 3,82/4,00"
+    highlights:
+      - "Upptagen på Dean’s List | 2023 – 2024 | 2024 – 2025"
+      - "Tilldelad 11 meritbaserade stipendier på regional och institutionell nivå."
+    tags: [Kandidat]
+  - institution: "Kungliga Tekniska högskolan (KTH)"
+    location: "Sverige"
+    degree: "Utbytesstudier, Civilingenjörsprogrammet i datateknik"
+    period:
+      start: "2026-01"
+      end: "2026-06"
+    grade: "Termins-GPA: 5,00/5,00"
+    highlights: []
+    tags: [Utbyte]
+thesis:
+  - title: "LLM-baserad autoformalisering för programspråksmetateori"
+    supervisor: "Prof. Lauren Pick"
+    period:
+      start: "2026-08"
+      end: "2027-04"
+      expected: true
+    summary: "Merparten av forskningen kring autoformalisering har fokuserat på matematiska exempel, medan liten uppmärksamhet har ägnats åt att tillämpa autoformalisering på den informella matematiken i datavetenskapliga artiklar."
+    bullets:
+      - "Bygger en benchmark-uppsättning av satser och bevis från artiklar inom programspråk och utvärderar effektiviteten hos LLM-baserade autoformaliseringstekniker på dessa."
+      - "Formaliserar befintliga omekaniserade artiklar inom programspråk i Lean 4."
+experience:
+  - title: "Forskningspraktik"
+    organization: "Kungliga Tekniska högskolan (KTH)"
+    location: "Stockholm, Sverige"
+    period:
+      start: "2026-05"
+      end: null
+    project: "Heterogeneous Scala"
+    supervisors: "Prof. Philipp Haller och Prof. Edward Lee (University of Toronto)"
+    summary: "Utforskar en heterogen programmeringsmodell i Scala som låter vanliga program sträcka sig över värd- och GPU-exekvering med bibehållen Scala-idiomatisk och enhetlig programmeringsabstraktion."
+    bullets:
+      - "Bygger ett tillägg med extra kompilatorfaser för Scalas Dotty-kompilator för att kompilera ner annoterade Scala-funktioner till SPIR-V för GPU-exekvering, samt ett program som sammanställer SPIR-V-as-Scala-klasser till binär form."
+      - "Utforskar möjligheten att använda capture tracking för omslutande värdtillstånd och externa värd–enhet-interaktioner, samt CPS-transformationer och trampolining för funktionsanrop."
+    tags: [Scala, Dotty, SPIR-V, GPU, Kompilatorer, Typsystem]
+  - title: "Forskningsassistent"
+    organization: "CUHK"
+    location: "Hongkong"
+    period:
+      start: "2026-04"
+      end: null
+    project: "Modulärt resonemang med specifikationer för AI-kodagenter"
+    supervisors: "Prof. Lauren Pick"
+    bullets:
+      - "Samarbetar i en forskargrupp för att utforska stora språkmodeller (LLM) för modulärt resonemang och maximal specifikationssyntes till stöd för agentisk kodgenerering."
+      - "Modifierade Dafnys kompilator för att stödja utmatning av funktionskontrakt och invarianter vid korskompilering till andra språk."
+      - "Designade och implementerade en utvärderingspipeline för LLM-genererad kod på DafnyBench-datamängden med en extra MiniSWEAgent-loop för att generera formella specifikationer och styra efterföljande kodgenerering."
+    tags: [Dafny, LLM, Python, "Formella metoder"]
+  - title: "Forskningsassistent"
+    organization: "CUHK"
+    location: "Hongkong"
+    period:
+      start: "2025-07"
+      end: "2025-12"
+    project: "Nästlade halvtons-QR-koder"
+    supervisors: "Dr. Hoover Yin"
+    summary: "Nästlade halvtons-QR-koder bäddar in flera lager av QR-information i en visuellt meningsfull halvtonsbild, vilket låter samma kod bära mer data samtidigt som den integreras mer estetiskt med grafik."
+    bullets:
+      - "Ledde ett team på sju grundutbildningsstudenter som undersökte effekterna av placering och färgkontrast på nästlade halvtons-QR-koder för högre informationstäthet med bibehållen avläsningssäkerhet."
+      - "Utvecklade en generator för nästlade halvtons-QR-koder i Kotlin/JVM för experiment med varierande storlekar, färger, positioner och felkorrigeringsnivåer."
+    tags: [Kotlin, JVM, Bildbehandling]
+  - title: "Forskningsassistent"
+    organization: "CUHK"
+    location: "Hongkong"
+    period:
+      start: "2024-04"
+      end: "2024-10"
+    project: "Batched Sparse Codes"
+    supervisors: "Dr. Hoover Yin"
+    summary: "Batched sparse codes bearbetar många glesa matriser, tensorer eller grafer parallellt genom att enbart operera på aktiva element, och används vanligtvis i trådlösa nätverk för att effektivt representera paket vid signalutbredning."
+    bullets:
+      - "Utvecklade en Python-simulator för att modellera trådlös kommunikation i flerhoppsnätverk med BATS-koder för paketkodning."
+      - "Genomförde experiment för att optimera batchstorlekar och buffertkapacitet i mellannoder, vilket förbättrade överföringseffektiviteten i instabila och förlustbenägna nätverk."
+    tags: [Python, Simulering, Nätverk]
+  - title: "Kursledare"
+    organization: "SKH Lam Woo Memorial Secondary School"
+    location: "Hongkong"
+    period:
+      start: "2023-07"
+      end: "2024-08"
+    bullets:
+      - "Undervisade 15 gymnasieelever i två fördjupningskurser: avancerad programmering (Python) samt datastrukturer och algoritmer (Kotlin), vilket stärkte deras programmeringsfärdigheter."
+      - "Tog fram lektionsmaterial och programmeringsövningar som fördjupade elevernas förståelse för objektorienterad programmering och algoritmik med Git för inlämning av uppgifter."
+      - "Coachade elever inför Hong Kong Olympiad in Informatics med riktad handledning, där 3 elever gick vidare till final."
+    tags: [Python, Kotlin, Algoritmer, Git, Undervisning]
+  - title: "Programmerare"
+    organization: "SKH Lam Woo Memorial Secondary School"
+    location: "Hongkong"
+    period:
+      start: "2023-07"
+      end: "2023-12"
+    bullets:
+      - "Digitaliserade ett pappersbaserat disciplinsystem med Google Suite, vilket löste sammanslagning av poster mellan avdelningar och minskade manuell datainmatning."
+      - "Utvecklade arbetsflöden i JavaScript med integration mot befintliga FoxPro-baserade administrationssystem för att hämta och uppdatera elevdata samt generera rapporter."
+    tags: [JavaScript, "Google Suite", FoxPro]
+projects:
+  - name: "Punkt"
+    tags: [Kotlin, Java, "GraalVM Native Images", "Next.js", React]
+    period:
+      start: "2025-10"
+      end: null
+    bullets:
+      - "Utvecklar ett plattformsoberoende CLI-verktyg för hantering av dotfiles i Kotlin, för enkel synkronisering av konfiguration mellan datorer utan externa beroenden."
+  - name: "Kotlin Atrium"
+    subtitle: "Testbibliotek för Kotlin"
+    tags: [Kotlin, Java, Gradle]
+    period:
+      start: "2025-07"
+      end: null
+    bullets:
+      - "Bidragsgivare till Kotlin Atrium (öppen källkod) med fokus på enhets- och integrationstester för alla stödda plattformar (Kotlin/JVM, Kotlin/Native, Kotlin/JS)."
+      - "Förbättrar testtäckningen för kärnkomponenter i biblioteket för tillförlitlig verifiering av assertionslogik."
+  - name: "RISC-V-simulator"
+    tags: [RISC-V, C]
+    period:
+      start: "2025-01"
+      end: "2025-04"
+    bullets:
+      - "Utvecklade en 32-bitars RISC-V-simulator som tolkar assemblerfiler genom översättning till kärninstruktionsformatet."
+      - "Simulerade RISC-V-datavägen genom att modellera processorns beteende, inklusive fetch-decode-execute-cykeln samt dataöverföring mellan registerfil, huvudminne och databuss för exekvering av RV32I-instruktioner."
+  - name: "Packill"
+    subtitle: "Fullstack-lärplattform online"
+    tags: ["Vue.js", "Tailwind CSS", PostgreSQL, Postman]
+    period:
+      start: "2022-12"
+      end: "2023-07"
+    bullets:
+      - "Startade Packill som ett startup-projekt för hybridkurser med Markdown, interaktiva demon och övningar, med mycket positiv respons från gymnasieelever."
+      - "Designade API-endpoints med Strapi V4 som backendramverk, PostgreSQL för datalagring och JWT-autentisering för användarhantering och kursframsteg."
+      - "Byggde en responsiv frontend och ett eget komponentbibliotek (Venust UI), vilket halverade utvecklingstiden för gränssnittet."
+      - "Anpassade Markdown-renderarens syntaxträd för att stödja inbäddade Vue-komponenter i Markdown-filer."
+skills:
+  - category: "Språk"
+    items:
+      - "Kantonesiska (modersmål)"
+      - "Engelska (IELTS 8.0)"
+      - "Mandarin (flytande)"
+      - "Svenska (A1)"
+  - category: "Programspråk och ramverk"
+    items:
+      - "Kotlin"
+      - "Scala"
+      - "C"
+      - "Java"
+      - "SQL"
+      - "Vite"
+      - "Vue.js"
+      - "Tailwind CSS"
+      - "HTML"
+      - "CSS"
+      - "JS"
+  - category: "Datorarkitektur och assembler"
+    items:
+      - "RISC-V"
+      - "SPIR-V"
+awards:
+  - title: "McCall McBain Scholars"
+    issuer: "McGill University"
+    years: [2026]
+    status: "Nominerad"
+  - title: "Yu To Sang Memorial Scholarship"
+    issuer: "CUHK"
+    years: [2025, 2026, 2027]
+  - title: "Fung Ying Seen Koon Scholarship"
+    issuer: "CW Chu College, CUHK"
+    years: [2026]
+  - title: "Chiang Chen Overseas Exchange Scholarship"
+    issuer: "Chiang Chen Industrial Charity Foundation"
+    years: [2025]
+  - title: "The KY Young & CK Ma Memorial Scholarship"
+    issuer: "CW Chu College, CUHK"
+    years: [2025]
+  - title: "CW Chu College Scholarship for Education"
+    issuer: "CW Chu College, CUHK"
+    years: [2025]
+  - title: "Professor Omar Wing Memorial Scholarship"
+    issuer: "Institutionen för datavetenskap och datateknik, CUHK"
+    years: [2024]
+  - title: "Woo Sau Wing Scholarships"
+    issuer: "CUHK"
+    years: [2024]
+  - title: "Scholarship Scheme for ELITE Stream Students"
+    issuer: "Tekniska fakulteten, CUHK"
+    years: [2024]
+  - title: "CUHK Admission Scholarship"
+    issuer: "CUHK"
+    years: [2023]
+  - title: "Dean’s Award"
+    issuer: "Tekniska fakulteten, CUHK"
+    years: [2023]
