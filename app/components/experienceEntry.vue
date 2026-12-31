@@ -78,6 +78,8 @@ const periodString = computed(() =>
   }),
 );
 
-const description = computed(() => formatExperienceDescription(experience.value));
+const description = computed(() =>
+  formatExperienceDescription(experience.value, t("dictionary.supervisedBy")),
+);
 const highlights = computed(() => getExperienceHighlights(experience.value));
 </script>

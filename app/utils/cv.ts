@@ -62,13 +62,15 @@ export function isCvPeriodCurrent(period: CvPeriod, now = new Date()): boolean {
 
 export function parseCvGpa(grade?: string): { value: string; max: string } | null {
   if (!grade) return null;
-  const match = /(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/.exec(grade);
+  const match = /(\d+(?:[.,]\d+)?)\s*\/\s*(\d+(?:[.,]\d+)?)/.exec(grade);
   if (!match) return null;
-  const maxNum = Number.parseFloat(match[2]!);
+  const maxNum = Number.parseFloat(match[2]!.replace(",", "."));
   if (Number.isNaN(maxNum)) return null;
+  const usesComma = match[1]!.includes(",") || match[2]!.includes(",");
+  const maxFormatted = maxNum.toFixed(1);
   return {
     value: match[1]!,
-    max: maxNum.toFixed(1),
+    max: usesComma ? maxFormatted.replace(".", ",") : maxFormatted,
   };
 }
 
@@ -91,17 +93,17 @@ export function isPrimaryUniversity(institution: string): boolean {
   return normalised.includes("cuhk") || normalised.includes("chinese university of hong kong");
 }
 
-export function formatExperienceDescription(experience: CvExperience): string {
+export function formatExperienceDescription(
+  experience: CvExperience,
+  supervisedByLabel = "supervised by",
+): string {
   const parts: string[] = [];
   if (experience.project) {
     parts.push(experience.project);
   }
   if (experience.supervisors) {
-    parts.push(
-      parts.length > 0
-        ? `supervised by ${experience.supervisors}`
-        : `Supervised by ${experience.supervisors}`,
-    );
+    const prefix = parts.length > 0 ? supervisedByLabel : capitalizeFirstLetter(supervisedByLabel);
+    parts.push(`${prefix} ${experience.supervisors}`);
   }
   return parts.join(", ");
 }

@@ -41,13 +41,14 @@ export function usePersonaContent() {
     const hero = `/${persona}/hero.webp`;
     const signature = "/info/signature.svg";
     const domainLabel = pt("info.url");
+    const cvPath = i18n.locale.value === "sv" ? "/sv/cv.pdf" : "/cv.pdf";
     const rootHost = requestUrl.host.replace(/^(?:audrye|www)\./i, "");
     const cvUrl =
       persona === "audrye" && !isAudryeHost
-        ? `${requestUrl.protocol}//audrye.${rootHost}/cv.pdf`
+        ? `${requestUrl.protocol}//audrye.${rootHost}${cvPath}`
         : persona === "anson" && isAudryeHost
-          ? `${requestUrl.protocol}//${rootHost}/cv.pdf`
-          : "/cv.pdf";
+          ? `${requestUrl.protocol}//${rootHost}${cvPath}`
+          : cvPath;
 
     if (persona === "audrye") {
       return {
