@@ -109,6 +109,7 @@ experience:
       - "Digitaliserade ett pappersbaserat disciplinsystem med Google Suite, vilket löste sammanslagning av poster mellan avdelningar och minskade manuell datainmatning."
       - "Utvecklade arbetsflöden i JavaScript med integration mot befintliga FoxPro-baserade administrationssystem för att hämta och uppdatera elevdata samt generera rapporter."
     tags: [JavaScript, "Google Suite", FoxPro]
+voluntary_services: []
 projects:
   - name: "Punkt"
     tags: [Kotlin, Java, "GraalVM Native Images", "Next.js", React]

@@ -109,6 +109,19 @@ experience:
       - "Converted a paper-based disciplinary system to a paperless solution using Google Suite, resolving issues with merging records from different departments and reducing manual data entry."
       - "Developed workflows with JavaScript, integrating with existing FoxPro-based administrative systems, to retrieve and update student data and generate reports."
     tags: [JavaScript, "Google Suite", FoxPro]
+voluntary_services:
+  - title: "Organiser & Instructor"
+    organization: "SKH Lam Woo Memorial Secondary School"
+    location: "Hong Kong"
+    period:
+      start: "2024-01"
+      end: "2024-06"
+    bullets:
+      - "Led three fellow university students to conduct a one-term STEM course for Form 5 students."
+      - "Featured transdisciplinary, project-based workshops (3 hours per session) fusing AI, data mining, health science, biology, and psychology into problem-based class projects."
+      - "Designed the overall course structure, prepared course materials, and taught the data mining session."
+      - "Achieved strong student and faculty reception, leading the school to adopt and continue the course structure in the following academic year."
+    tags: [STEM, "Data Mining", AI, "Project-Based Learning", Teaching]
 projects:
   - name: "Punkt"
     tags: [Kotlin, Java, "GraalVM Native Images", "Next.js", React]
